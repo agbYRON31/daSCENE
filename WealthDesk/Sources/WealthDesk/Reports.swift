@@ -29,10 +29,10 @@ struct Report {
     var generated = Date()
 
     static let disclaimer = """
-    This report is a hypothetical illustration produced by Wealth Desk from the assumptions shown, which were entered by the user. \
+    This report is a hypothetical illustration produced by SimplyWealth from the assumptions shown, which were entered by the user. \
     It is for education and discussion only. It is not investment, tax or legal advice, not a recommendation, and not a forecast or \
     guarantee of future results. Actual results will differ. Deterministic what-if scenarios show the effect of the stated assumptions \
-    and say nothing about how likely they are. Wealth Desk is an independent application and is not affiliated with, endorsed by, or \
+    and say nothing about how likely they are. SimplyWealth is an independent application and is not affiliated with, endorsed by, or \
     approved by Morgan Stanley or any other financial institution.
     """
 }
@@ -224,7 +224,7 @@ enum ReportRenderer {
         }
         let data = NSMutableData()
         var box = CGRect(origin: .zero, size: page)
-        let info = [kCGPDFContextTitle: report.title, kCGPDFContextCreator: "Wealth Desk"] as CFDictionary
+        let info = [kCGPDFContextTitle: report.title, kCGPDFContextCreator: "SimplyWealth"] as CFDictionary
         guard let consumer = CGDataConsumer(data: data as CFMutableData),
               let ctx = CGContext(consumer: consumer, mediaBox: &box, info) else { return Data() }
         for (p, items) in pages.enumerated() {
@@ -256,7 +256,7 @@ enum ReportRenderer {
     static func export(_ report: Report, state: AppState) {
         let panel = NSSavePanel()
         panel.allowedContentTypes = [.pdf]
-        panel.nameFieldStringValue = "Wealth Desk - \(report.title).pdf".replacingOccurrences(of: "/", with: "-")
+        panel.nameFieldStringValue = "SimplyWealth - \(report.title).pdf".replacingOccurrences(of: "/", with: "-")
         panel.message = "The report is saved only to the location you choose. It contains the numbers entered in this session."
         guard panel.runModal() == .OK, let url = panel.url else { return }
         let data = pdf(report)
@@ -275,7 +275,7 @@ struct ReportHeader: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(alignment: .firstTextBaseline) {
-                Text("WEALTH DESK").font(.system(size: 10, weight: .bold)).tracking(1.6).foregroundColor(Color.wealthAccent)
+                Text("SIMPLYWEALTH").font(.system(size: 10, weight: .bold)).tracking(1.6).foregroundColor(Color.wealthAccent)
                 Spacer()
                 Text(report.kind.uppercased()).font(.system(size: 8, weight: .semibold)).tracking(1).foregroundColor(.gray)
             }
@@ -295,7 +295,7 @@ struct ReportFooter: View {
         VStack(spacing: 4) {
             Rectangle().fill(Color(white: 0.8)).frame(height: 0.5)
             HStack {
-                Text("Wealth Desk · Hypothetical illustration. Not investment, tax or legal advice. Not affiliated with or endorsed by Morgan Stanley.")
+                Text("SimplyWealth · Hypothetical illustration. Not investment, tax or legal advice. Not affiliated with or endorsed by Morgan Stanley.")
                 Spacer()
                 Text("Page \(page) of \(pages)")
             }

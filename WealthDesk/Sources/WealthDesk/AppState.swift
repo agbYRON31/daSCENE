@@ -178,7 +178,7 @@ final class AppState: ObservableObject {
         defer { irsChecking = false }
         let config = URLSessionConfiguration.ephemeral
         config.timeoutIntervalForRequest = 20
-        config.httpAdditionalHeaders = ["User-Agent": "Mozilla/5.0 (Macintosh) WealthDesk"]
+        config.httpAdditionalHeaders = ["User-Agent": "Mozilla/5.0 (Macintosh) SimplyWealth"]
         let urlSession = URLSession(configuration: config)
         var found = IRSCheck.Published()
         var reached = 0
@@ -319,7 +319,7 @@ final class AppState: ObservableObject {
         let panel = NSSavePanel()
         panel.allowedContentTypes = [Self.scenarioType]
         panel.nameFieldStringValue = "\(title).wealthdesk"
-        panel.message = "Saved only to the location you choose on this Mac. Wealth Desk does not upload or sync it."
+        panel.message = "Saved only to the location you choose on this Mac. SimplyWealth does not upload or sync it."
         guard panel.runModal() == .OK, let url = panel.url else { return false }
         do {
             let file = ScenarioFile(calculatorID: calculatorID, title: title, inputs: inputs)

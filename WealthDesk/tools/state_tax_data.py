@@ -1,4 +1,4 @@
-"""State individual income tax tables for Wealth Desk (tax year 2026).
+"""State individual income tax tables for SimplyWealth (tax year 2026).
 
 Base: Tax Foundation, "State Individual Income Tax Rates and Brackets, 2026" (as of January 1,
 2026), and "State Capital Gains Tax Rates, 2026". Corrected for laws enacted after that table and

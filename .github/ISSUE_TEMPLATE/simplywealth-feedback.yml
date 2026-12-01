@@ -1,12 +1,12 @@
-name: Wealth Desk feedback
-description: Tell us how Wealth Desk worked for you, in a meeting or on your own.
+name: SimplyWealth feedback
+description: Tell us how SimplyWealth worked for you, in a meeting or on your own.
 title: "Feedback: "
 labels: ["feedback"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for trying Wealth Desk. **This page is public.** Please leave out client names, account details and anything else that could identify a person.
+        Thanks for trying SimplyWealth. **This page is public.** Please leave out client names, account details and anything else that could identify a person.
   - type: dropdown
     id: role
     attributes:

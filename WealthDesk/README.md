@@ -1,4 +1,4 @@
-# Wealth Desk 2.0
+# SimplyWealth 2.0
 
 A native macOS app for financial education and illustration. Independent software: not affiliated with, endorsed by, or approved by Morgan Stanley or any other firm.
 
@@ -14,8 +14,8 @@ Documents: `docs/QA_REPORT.md` (what was tested, what wasn't), `docs/ACCURACY_AU
 Requires only the Xcode Command Line Tools (Swift 5.9+), macOS 13+.
 
 ```bash
-./build_app.sh            # audit, universal build, self-tests, sandboxed signing, dist/Wealth Desk.app + .dmg + .zip
-open "dist/Wealth Desk.app"
+./build_app.sh            # audit, universal build, self-tests, sandboxed signing, dist/SimplyWealth.app + .dmg + .zip
+open "dist/SimplyWealth.app"
 ```
 
 During development: `swift run WealthDesk` (app) and `swift run wdcheck` (self-test).
@@ -121,4 +121,4 @@ Formula language: `+ - * / ^`, comparisons, `if(c,a,b)`, element-wise list math,
 
 ## Data and privacy
 
-Preferences only (no calculator inputs) are stored in the app's sandbox container. The only network calls are the Markets page (Treasury.gov and Yahoo Finance), the RoRo page (FRED and Yahoo), both on open or Refresh, Stock research (the looked-up symbol to Yahoo and to Wealth Desk's lookup service for SEC data, only when you look one up), and the daily IRS.gov check for newer tax figures; sources open in the browser only when clicked. Calculations only, not investment, tax or legal advice.
+Preferences only (no calculator inputs) are stored in the app's sandbox container. The only network calls are the Markets page (Treasury.gov and Yahoo Finance), the RoRo page (FRED and Yahoo), both on open or Refresh, Stock research (the looked-up symbol to Yahoo and to SimplyWealth's lookup service for SEC data, only when you look one up), and the daily IRS.gov check for newer tax figures; sources open in the browser only when clicked. Calculations only, not investment, tax or legal advice.

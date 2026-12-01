@@ -175,7 +175,7 @@ public enum RoRoFetcher {
     static let session: URLSession = {
         let c = URLSessionConfiguration.ephemeral
         c.timeoutIntervalForRequest = 30
-        c.httpAdditionalHeaders = ["User-Agent": "Mozilla/5.0 (Macintosh) WealthDesk-RoRo"]
+        c.httpAdditionalHeaders = ["User-Agent": "Mozilla/5.0 (Macintosh) SimplyWealth-RoRo"]
         return URLSession(configuration: c)
     }()
 

@@ -186,7 +186,7 @@ public final class Engine {
     /// Builds a tab-separated grid to paste at A1: inputs in column B, then each
     /// output as a live Excel formula referencing those cells.
     public func excelGrid(_ calc: Calculator, inputs: [String: String]) -> String {
-        var lines: [String] = ["\(calc.name)\tWealth Desk"]
+        var lines: [String] = ["\(calc.name)\tSimplyWealth"]
         var refs: [String: String] = [:]
         for (i, f) in calc.fields.enumerated() {
             let row = i + 2
@@ -212,7 +212,7 @@ public final class Engine {
             } else {
                 let v = eval.outputs.first { $0.id == o.id }?.value
                 let text = v.map { $0.isNaN ? "n/a" : Format.plain($0, maxDecimals: 10) } ?? ""
-                lines.append("\(o.label)\t\(text)\tvalue from Wealth Desk (no Excel formula)")
+                lines.append("\(o.label)\t\(text)\tvalue from SimplyWealth (no Excel formula)")
             }
         }
         return lines.joined(separator: "\n")

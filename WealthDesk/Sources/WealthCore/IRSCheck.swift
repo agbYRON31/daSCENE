@@ -70,9 +70,9 @@ public enum IRSCheck {
         case .upToDate:
             return "Tax figures match the newest IRS releases found on IRS.gov."
         case .newerTaxYear(let p, let l):
-            return "The IRS has published \(p) tax figures; Wealth Desk has figures through \(l). Update taxdata.json."
+            return "The IRS has published \(p) tax figures; SimplyWealth has figures through \(l). Update taxdata.json."
         case .newerLimits(let p, let l):
-            return "The IRS has published \(p) 401(k)/IRA limits; Wealth Desk uses \(l) limits. Update taxdata.json."
+            return "The IRS has published \(p) 401(k)/IRA limits; SimplyWealth uses \(l) limits. Update taxdata.json."
         }
     }
 }

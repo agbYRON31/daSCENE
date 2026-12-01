@@ -1,4 +1,4 @@
-# Wealth Desk 2.0 — QA report (2026-11-10)
+# SimplyWealth 2.0 — QA report (2026-11-10)
 
 ## Passed
 

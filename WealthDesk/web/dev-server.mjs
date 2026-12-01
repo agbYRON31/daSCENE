@@ -28,4 +28,4 @@ createServer(async (req, res) => {
     res.writeHead(200, { "Content-Type": types[extname(path) || ".html"] || "application/octet-stream" });
     res.end(body);
   } catch { res.writeHead(404); res.end("Not found"); }
-}).listen(port, () => console.log(`Wealth Desk web with stock lookup: http://localhost:${port}`));
+}).listen(port, () => console.log(`SimplyWealth web with stock lookup: http://localhost:${port}`));

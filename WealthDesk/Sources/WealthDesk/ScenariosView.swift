@@ -100,7 +100,7 @@ struct SaveScenarioSheet: View {
         VStack(alignment: .leading, spacing: 14) {
             Text("Save scenario to a file").font(.title3.weight(.semibold))
             Label {
-                Text("This writes the numbers currently in this calculator to a file on this Mac, in the place you choose. Wealth Desk doesn't upload or sync it, but anyone who can open the file can read it unless you set a password. Don't save real client figures unless your firm permits it.")
+                Text("This writes the numbers currently in this calculator to a file on this Mac, in the place you choose. SimplyWealth doesn't upload or sync it, but anyone who can open the file can read it unless you set a password. Don't save real client figures unless your firm permits it.")
                     .fixedSize(horizontal: false, vertical: true)
             } icon: {
                 Image(systemName: "exclamationmark.shield").foregroundStyle(.orange)

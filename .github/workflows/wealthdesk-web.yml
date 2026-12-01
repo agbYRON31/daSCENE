@@ -1,4 +1,4 @@
-name: Wealth Desk web
+name: SimplyWealth web
 
 # Publishes WealthDesk/web to GitHub Pages. Runs on a Mac so the app's own Swift engine can:
 #   - check every calculator in the web engine against it (web/parity.mjs),

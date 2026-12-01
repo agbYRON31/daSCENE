@@ -66,7 +66,7 @@ case "markets":
     let session: URLSession = {
         let c = URLSessionConfiguration.ephemeral
         c.timeoutIntervalForRequest = 20
-        c.httpAdditionalHeaders = ["User-Agent": "Mozilla/5.0 (Macintosh) WealthDesk"]
+        c.httpAdditionalHeaders = ["User-Agent": "Mozilla/5.0 (Macintosh) SimplyWealth"]
         return URLSession(configuration: c)
     }()
     var out: [(String, JSONValue)] = [("generated", .string(ISO8601DateFormatter().string(from: Date())))]

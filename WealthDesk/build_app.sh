@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds, tests and packages Wealth Desk. Requires only the Xcode Command Line Tools.
+# Builds, tests and packages SimplyWealth. Requires only the Xcode Command Line Tools.
 #
 #   ./build_app.sh                 full build: audit, universal app, self-tests, .app + .dmg + .zip in ./dist
 #   SKIP_AUDIT=1 ./build_app.sh    skip the 80-second independent accuracy audit
@@ -11,7 +11,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-APP="dist/Wealth Desk.app"
+APP="dist/SimplyWealth.app"
 VERSION="2.0.0"
 BUILD="20"
 IDENTITY="${SIGN_IDENTITY:--}"
@@ -37,7 +37,7 @@ if arch -x86_64 /usr/bin/true 2>/dev/null; then arch -x86_64 "$X/wdcheck" Resour
 echo "→ Bundling"
 rm -rf dist
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-lipo -create "$A/WealthDesk" "$X/WealthDesk" -output "$APP/Contents/MacOS/Wealth Desk"
+lipo -create "$A/WealthDesk" "$X/WealthDesk" -output "$APP/Contents/MacOS/SimplyWealth"
 cp Resources/catalog.json Resources/taxdata.json Resources/statetax.json Resources/roro_template.html "$APP/Contents/Resources/"
 
 ICONSET="$(mktemp -d)/WealthDesk.iconset"
@@ -55,9 +55,9 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-  <key>CFBundleDisplayName</key><string>Wealth Desk</string>
-  <key>CFBundleName</key><string>Wealth Desk</string>
-  <key>CFBundleExecutable</key><string>Wealth Desk</string>
+  <key>CFBundleDisplayName</key><string>SimplyWealth</string>
+  <key>CFBundleName</key><string>SimplyWealth</string>
+  <key>CFBundleExecutable</key><string>SimplyWealth</string>
   <key>CFBundleIdentifier</key><string>local.wealthdesk.finance</string>
   <key>CFBundleIconFile</key><string>WealthDesk</string>
   <key>CFBundlePackageType</key><string>APPL</string>
@@ -77,24 +77,24 @@ codesign --force --options runtime --entitlements Resources/WealthDesk.entitleme
 codesign --verify --deep --strict "$APP" && echo "  signature verifies"
 
 echo "→ Packaging"
-STAGE="$(mktemp -d)/Wealth Desk"
+STAGE="$(mktemp -d)/SimplyWealth"
 mkdir -p "$STAGE"
 cp -R "$APP" "$STAGE/"
 ln -s /Applications "$STAGE/Applications"
 cp docs/INSTALL.txt "$STAGE/Read Me First.txt"
-hdiutil create -quiet -volname "Wealth Desk" -srcfolder "$STAGE" -ov -format UDZO "dist/Wealth Desk.dmg"
-ditto -c -k --keepParent "$APP" "dist/Wealth Desk.zip"
-[ "$IDENTITY" != "-" ] && codesign --force --sign "$IDENTITY" "dist/Wealth Desk.dmg"
+hdiutil create -quiet -volname "SimplyWealth" -srcfolder "$STAGE" -ov -format UDZO "dist/SimplyWealth.dmg"
+ditto -c -k --keepParent "$APP" "dist/SimplyWealth.zip"
+[ "$IDENTITY" != "-" ] && codesign --force --sign "$IDENTITY" "dist/SimplyWealth.dmg"
 
 if [ -n "${NOTARY_PROFILE:-}" ] && [ "$IDENTITY" != "-" ]; then
   echo "→ Notarizing with Apple"
-  xcrun notarytool submit "dist/Wealth Desk.dmg" --keychain-profile "$NOTARY_PROFILE" --wait
-  xcrun stapler staple "dist/Wealth Desk.dmg"
+  xcrun notarytool submit "dist/SimplyWealth.dmg" --keychain-profile "$NOTARY_PROFILE" --wait
+  xcrun stapler staple "dist/SimplyWealth.dmg"
   xcrun stapler staple "$APP"
-  ditto -c -k --keepParent "$APP" "dist/Wealth Desk.zip"
+  ditto -c -k --keepParent "$APP" "dist/SimplyWealth.zip"
 else
   echo "  NOT notarized (no Developer ID credentials). Other Macs will show a Gatekeeper warning."
 fi
-lipo -archs "$APP/Contents/MacOS/Wealth Desk"
+lipo -archs "$APP/Contents/MacOS/SimplyWealth"
 ls -lh dist | tail -3
-echo "✓ Built dist/Wealth Desk.app, .dmg and .zip (version ${VERSION})"
+echo "✓ Built dist/SimplyWealth.app, .dmg and .zip (version ${VERSION})"

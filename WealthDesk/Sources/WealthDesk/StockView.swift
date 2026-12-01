@@ -3,11 +3,11 @@ import SwiftUI
 import WealthCore
 
 /// Stock research: one ticker at a time. Prices come straight from Yahoo's chart feed; SEC figures and
-/// the ticker list come through Wealth Desk's lookup service (the SEC asks automated tools to name a
+/// the ticker list come through SimplyWealth's lookup service (the SEC asks automated tools to name a
 /// contact, which is set on that server, not in this app). Only the symbol is sent. Nothing is saved.
 @MainActor
 final class StockStore: ObservableObject {
-    static let api = "https://wealthdesk-app.vercel.app/api/stock"
+    static let api = "https://simplywealth.vercel.app/api/stock"
     @Published var symbol = ""
     @Published var loading = false
     @Published var report: StockReport?
@@ -19,7 +19,7 @@ final class StockStore: ObservableObject {
     private let session: URLSession = {
         let c = URLSessionConfiguration.ephemeral
         c.timeoutIntervalForRequest = 25
-        c.httpAdditionalHeaders = ["User-Agent": "Mozilla/5.0 (Macintosh) WealthDesk"]
+        c.httpAdditionalHeaders = ["User-Agent": "Mozilla/5.0 (Macintosh) SimplyWealth"]
         return URLSession(configuration: c)
     }()
 
@@ -91,7 +91,7 @@ final class StockStore: ObservableObject {
                     note = tickersFailed ? "The SEC's company list couldn't be loaded, so fundamentals aren't shown."
                         : "This symbol isn't on the SEC's list of operating companies (funds and many foreign companies aren't), so only price data is shown."
                 } else if secO == nil {
-                    note = "Wealth Desk's lookup service for SEC data didn't answer, so fundamentals aren't shown."
+                    note = "SimplyWealth's lookup service for SEC data didn't answer, so fundamentals aren't shown."
                 } else if r.annual.isEmpty {
                     note = (secO?["factsError"] as? String) ?? "The SEC has no financial statements in XBRL for this company."
                 }
@@ -160,7 +160,7 @@ struct StockView: View {
                 } else {
                     ContentUnavailable(title: "Look up a stock", message: "Type a ticker symbol above. Suggestions come from the SEC's list of listed companies.", symbol: "magnifyingglass")
                 }
-                Text("Looking up a symbol sends only that symbol: to Yahoo Finance for prices, and to Wealth Desk's lookup service for SEC data. Nothing is saved; the result is cleared with the session.")
+                Text("Looking up a symbol sends only that symbol: to Yahoo Finance for prices, and to SimplyWealth's lookup service for SEC data. Nothing is saved; the result is cleared with the session.")
                     .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             }
             .padding(18)
