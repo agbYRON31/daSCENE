@@ -23,7 +23,7 @@ export async function scenarioFileText(calculatorID, title, inputs, password) {
 
 export async function readScenarioFile(text, password) {
   let obj;
-  try { obj = JSON.parse(text); } catch { throw new Error("That isn't a Wealth Desk scenario file."); }
+  try { obj = JSON.parse(text); } catch { throw new Error("That isn't a SimplyWealth scenario file."); }
   if (obj.format === "wealthdesk-scenario-encrypted") {
     if (!password) throw new Error("This scenario file is password-protected.");
     const box = unb64(obj.box);
@@ -33,7 +33,7 @@ export async function readScenarioFile(text, password) {
       obj = JSON.parse(new TextDecoder().decode(plain));
     } catch { throw new Error("Wrong password, or the file is damaged."); }
   }
-  if (obj.format !== "wealthdesk-scenario" || typeof obj.calculatorID !== "string") throw new Error("That isn't a Wealth Desk scenario file.");
+  if (obj.format !== "wealthdesk-scenario" || typeof obj.calculatorID !== "string") throw new Error("That isn't a SimplyWealth scenario file.");
   return obj;
 }
 

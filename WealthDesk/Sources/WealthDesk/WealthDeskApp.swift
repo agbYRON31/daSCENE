@@ -64,7 +64,7 @@ struct WealthDeskApp: App {
     @StateObject private var stock = StockStore()
 
     var body: some Scene {
-        Window("Wealth Desk", id: "main") {
+        Window("SimplyWealth", id: "main") {
             RootView()
                 .environmentObject(state)
                 .environmentObject(market)
@@ -117,7 +117,7 @@ struct SettingsView: View {
     var body: some View {
         Form {
             Section("Privacy and data") {
-                Text("Numbers typed into calculators stay in memory for the current session and are erased when Wealth Desk quits. They are never saved automatically and never sent anywhere.")
+                Text("Numbers typed into calculators stay in memory for the current session and are erased when SimplyWealth quits. They are never saved automatically and never sent anywhere.")
                     .font(.callout).fixedSize(horizontal: false, vertical: true)
                 Text("Saved on this Mac: your favorites, watchlist tickers, tax-year choice and window settings, plus downloaded market data. A scenario file or PDF report is written only when you choose Save, to the place you pick.")
                     .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
@@ -125,7 +125,7 @@ struct SettingsView: View {
                     .disabled(state.session.isEmpty)
             }
             Section("Internet connections") {
-                Text("Wealth Desk connects only to download public data. Requests contain series names or ticker symbols, never anything typed into a calculator.")
+                Text("SimplyWealth connects only to download public data. Requests contain series names or ticker symbols, never anything typed into a calculator.")
                     .font(.callout).fixedSize(horizontal: false, vertical: true)
                 VStack(alignment: .leading, spacing: 3) {
                     Text("• fred.stlouisfed.org — economic series for RoRo (Federal Reserve Bank of St. Louis)")
@@ -143,7 +143,7 @@ struct SettingsView: View {
                 Toggle("Keep the window above other apps", isOn: $state.prefs.pinned)
             }
             Section("About") {
-                Text("Wealth Desk \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "2.0"). Educational calculations and hypothetical illustrations; not investment, tax or legal advice and not a recommendation. Independent application, not affiliated with or endorsed by Morgan Stanley, and not approved by any firm for use with client information.")
+                Text("SimplyWealth \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "2.0"). Educational calculations and hypothetical illustrations; not investment, tax or legal advice and not a recommendation. Independent application, not affiliated with or endorsed by Morgan Stanley, and not approved by any firm for use with client information.")
                     .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             }
         }

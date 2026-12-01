@@ -9,7 +9,7 @@ struct RootView: View {
     var body: some View {
         Group {
             if let error = state.loadError {
-                ContentUnavailable(title: "Wealth Desk couldn't start", message: error, symbol: "exclamationmark.triangle")
+                ContentUnavailable(title: "SimplyWealth couldn't start", message: error, symbol: "exclamationmark.triangle")
             } else {
                 switch state.screen {
                 case .start: StartView()
@@ -70,7 +70,7 @@ struct StartView: View {
         VStack(spacing: compact ? 18 : 28) {
             Spacer(minLength: 0)
             VStack(spacing: 8) {
-                Text("WEALTH DESK").font(.system(size: 13, weight: .bold)).tracking(3).foregroundStyle(Color.wealthAccent)
+                Text("SIMPLYWEALTH").font(.system(size: 13, weight: .bold)).tracking(3).foregroundStyle(Color.wealthAccent)
                 Text("See how financial decisions play out").font(.system(size: compact ? 26 : 32, weight: .semibold))
                     .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
                 Text("Type in any numbers and watch the results update. Nothing is filled in for you, and nothing you type is saved or sent (Stock research sends only the ticker symbol you look up).")
@@ -91,7 +91,7 @@ struct StartView: View {
                 Label("This session lives in memory only and is cleared when you quit. Saving a scenario or a PDF happens only when you choose to.",
                       systemImage: "lock.shield")
                     .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-                Text("Educational calculations and hypothetical illustrations. Not investment, tax or legal advice. Wealth Desk is an independent application, not affiliated with or endorsed by Morgan Stanley. Don't enter real client information unless your firm has approved this tool for that use.")
+                Text("Educational calculations and hypothetical illustrations. Not investment, tax or legal advice. SimplyWealth is an independent application, not affiliated with or endorsed by Morgan Stanley. Don't enter real client information unless your firm has approved this tool for that use.")
                     .font(.caption).foregroundStyle(.tertiary).multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true).frame(maxWidth: 700)
             }
@@ -215,7 +215,7 @@ struct AdvisorHomeView: View {
             .frame(maxWidth: 980, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
-        .navigationTitle("Wealth Desk")
+        .navigationTitle("SimplyWealth")
         .navigationSubtitle("Advisor Mode")
     }
 }

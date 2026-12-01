@@ -1,4 +1,4 @@
-// Wealth Desk for the web. Mirrors the macOS app screen for screen: start screen, Advisor Mode
+// SimplyWealth for the web. Mirrors the macOS app screen for screen: start screen, Advisor Mode
 // (sidebar, calculators, Calculator, Markets, RoRo, session scenarios and history) and Client Mode.
 // The engine (engine.js) is a line-by-line port of the app's, checked against it by web/parity.mjs.
 // Calculator inputs live in memory only and are gone when the tab closes. Preferences (favorites,
@@ -299,13 +299,13 @@ function refreshToolbar() {
   const m = current.mode;
   fill(t,
     m === "advisor" ? h("button", { class: "iconbtn", title: "Show or hide the sidebar", "aria-label": "Toggle sidebar", onclick: toggleSidebar }, icon("sidebar")) : null,
-    h("a", { class: "wordmark", href: m === "advisor" ? "#/advisor" : m === "client" ? "#/client" : "#/" }, "Wealth Desk",
+    h("a", { class: "wordmark", href: m === "advisor" ? "#/advisor" : m === "client" ? "#/client" : "#/" }, "SimplyWealth",
       m ? h("small", { text: m === "advisor" ? "Advisor" : "Client" }) : null),
     current.leading ? current.leading() : null,
     h("div", { class: "tb-spacer" }),
     h("div", { class: "tb-actions" }, current.actions ? current.actions() : []),
     m ? modeSwitch(m) : null);
-  document.title = current.title === "Wealth Desk" ? "Wealth Desk" : `${current.title} · Wealth Desk`;
+  document.title = current.title === "SimplyWealth" ? "SimplyWealth" : `${current.title} · SimplyWealth`;
 }
 function toggleSidebar() {
   if (matchMedia("(max-width: 760px)").matches) { shell.split.classList.toggle("mobile-open"); return; }
@@ -449,17 +449,17 @@ const card = (title, trailing, ...kids) => h("section", { class: "card" },
   title || trailing ? h("div", { class: "card-head" }, title ? h("h3", { text: title }) : h("span"), trailing) : null, ...kids);
 const unavailable = (ic, title, message) => h("div", { class: "unavailable" }, icon(ic), h("h2", { text: title }), h("p", { text: message }));
 const printHead = (kind, title) => h("div", { class: "print-head" },
-  `Wealth Desk · ${kind} · ${title} · ${new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })} · Educational illustration, not advice.`);
+  `SimplyWealth · ${kind} · ${title} · ${new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })} · Educational illustration, not advice.`);
 
 // ---------------------------------------------------------------------------
 // Start screen
 
 function startPage() {
   return {
-    title: "Wealth Desk",
+    title: "SimplyWealth",
     body: h("div", { class: "start" },
       h("div", {},
-        h("div", { class: "eyebrow", text: "WEALTH DESK" }),
+        h("div", { class: "eyebrow", text: "SIMPLYWEALTH" }),
         h("h1", { text: "See how financial decisions play out" }),
         h("p", { class: "lede", text: "Type in any numbers and watch the results update. Nothing is filled in for you, and nothing you type is saved or sent (Stock research sends only the ticker symbol you look up)." })),
       h("div", { class: "modecards" },
@@ -472,7 +472,7 @@ function startPage() {
       h("a", { class: "tour-link", href: "./", text: "New here? Watch the one-minute tour" }),
       h("div", {},
         h("div", { class: "privacy" }, icon("lock"), "This session lives in memory only and is cleared when you close the tab. Saving a scenario or a PDF happens only when you choose to."),
-        h("p", { class: "legal", text: "Educational calculations and hypothetical illustrations. Not investment, tax or legal advice. Wealth Desk is an independent application, not affiliated with or endorsed by Morgan Stanley. Don't enter real client information unless your firm has approved this tool for that use." }))),
+        h("p", { class: "legal", text: "Educational calculations and hypothetical illustrations. Not investment, tax or legal advice. SimplyWealth is an independent application, not affiliated with or endorsed by Morgan Stanley. Don't enter real client information unless your firm has approved this tool for that use." }))),
   };
 }
 
@@ -794,7 +794,7 @@ function saveScenarioDialog(calculatorID, title, inputs) {
   const pw2 = h("input", { type: "password", placeholder: "Confirm password", autocomplete: "new-password", disabled: true });
   protect.addEventListener("change", () => { pw.disabled = pw2.disabled = !protect.checked; if (protect.checked) pw.focus(); });
   modal("Save scenario to a file", [
-    h("p", { text: "This downloads the numbers currently in this calculator to a file on your device. Wealth Desk doesn't upload or sync it, but anyone who can open the file can read it unless you set a password. Don't save real client figures unless your firm permits it." }),
+    h("p", { text: "This downloads the numbers currently in this calculator to a file on your device. SimplyWealth doesn't upload or sync it, but anyone who can open the file can read it unless you set a password. Don't save real client figures unless your firm permits it." }),
     name,
     h("label", { class: "toggle" }, protect, "Protect with a password (AES-256)"),
     pw, pw2,
@@ -1070,7 +1070,7 @@ function marketsPage() {
 // Advisor: Stock research (one ticker). Numbers from stock.js; data through the lookup service.
 
 // GitHub Pages has no server of its own, so it uses the Vercel site's lookup service.
-const STOCK_API = location.hostname.endsWith("github.io") ? "https://wealthdesk-app.vercel.app/api/stock" : "api/stock";
+const STOCK_API = location.hostname.endsWith("github.io") ? "https://www.simplywealth.website/api/stock" : "api/stock";
 const RANGES = [["1D", null], ["1M", [1, 0]], ["6M", [6, 0]], ["YTD", "ytd"], ["1Y", [0, 1]], ["5Y", [0, 5]], ["10Y", [0, 10]]];
 
 async function loadTickers() {
@@ -1224,7 +1224,7 @@ function stockPage() {
   const st = S.stock;
   const head = h("div", {}, h("h1", { class: "large", text: "Stock research" }),
     h("p", { class: "callout secondary", style: "margin:4px 0 0", text: "One company at a time: price history, risk, fundamentals from SEC filings, valuation and filings. Facts and history only. No ratings, targets or recommendations." }));
-  const privacy = h("p", { class: "note", text: "Looking up a symbol sends only that symbol to Wealth Desk's lookup service, which fetches public data from Yahoo Finance and the SEC and sends it back. Nothing is saved; the result stays in this tab's memory until you clear the session or close it." });
+  const privacy = h("p", { class: "note", text: "Looking up a symbol sends only that symbol to SimplyWealth's lookup service, which fetches public data from Yahoo Finance and the SEC and sends it back. Nothing is saved; the result stays in this tab's memory until you clear the session or close it." });
   let content = [];
   if (!st) content = [unavailable("search", "Look up a stock", "Type a ticker symbol above. Suggestions come from the SEC's list of listed companies.")];
   else if (st.loading) content = [h("div", { class: "secondary", text: `Looking up ${st.symbol}…` })];
@@ -1685,7 +1685,7 @@ let clientCalcs = () => [];   // the calculators behind the open tool, for the P
 // questions themselves are what the client reads.
 function clientHome() {
   return {
-    title: "Wealth Desk", subtitle: "Client Mode",
+    title: "SimplyWealth", subtitle: "Client Mode",
     body: h("div", { class: "ptools-page" },
       h("h1", { text: "Planning tools" }),
       h("nav", { class: "ptools", "aria-label": "Planning tools" }, TOOLS.map((t) => h("a", { href: `#/client/${t.id}` },
@@ -2376,7 +2376,7 @@ async function boot() {
     const taxData = new TaxData(withStates(taxJson, states));
     engine = new Engine(catalog, taxData, taxData.years.includes(Prefs.taxYear) ? Prefs.taxYear : undefined);
   } catch (e) {
-    fill(app, unavailable("warn", "Wealth Desk couldn't start", `The calculator data didn't load (${e.message}). Check the connection and reload.`));
+    fill(app, unavailable("warn", "SimplyWealth couldn't start", `The calculator data didn't load (${e.message}). Check the connection and reload.`));
     return;
   }
   window.addEventListener("hashchange", route);

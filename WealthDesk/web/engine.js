@@ -1,4 +1,4 @@
-// Wealth Desk engine, JavaScript port of Sources/WealthCore (Expression, Engine, Finance,
+// SimplyWealth engine, JavaScript port of Sources/WealthCore (Expression, Engine, Finance,
 // Stats, Scientific, TaxTable, Projections). Mirrors the Swift code operation for operation;
 // web/check.mjs runs every catalog example against its Python-computed expected value.
 
@@ -1313,7 +1313,7 @@ export class Engine {
     return out;
   }
   excelGrid(calc, inputs) {
-    const lines = [`${calc.name}\tWealth Desk`], refs = {};
+    const lines = [`${calc.name}\tSimplyWealth`], refs = {};
     calc.fields.forEach((f, i) => {
       const row = i + 2, raw = inputs[f.id] ?? "";
       let parsed = null;
@@ -1336,7 +1336,7 @@ export class Engine {
       else {
         const v = ev.outputs.find((x) => x.id === o.id)?.value;
         const text = v === null || v === undefined ? "" : Number.isNaN(v) ? "n/a" : Format.plain(v, 10);
-        lines.push(`${o.label}\t${text}\tvalue from Wealth Desk (no Excel formula)`);
+        lines.push(`${o.label}\t${text}\tvalue from SimplyWealth (no Excel formula)`);
       }
     }
     return lines.join("\n");

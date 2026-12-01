@@ -320,7 +320,7 @@ for calc in engine.calculators {
     }
 }
 
-print("Wealth Desk self-test • \(engine.calculators.count) calculators • tax year \(engine.tax.taxYear)")
+print("SimplyWealth self-test • \(engine.calculators.count) calculators • tax year \(engine.tax.taxYear)")
 if failures.isEmpty {
     print("PASS  \(passed) checks")
 } else {

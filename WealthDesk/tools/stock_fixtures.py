@@ -7,7 +7,7 @@ from pathlib import Path
 OUT = Path(__file__).resolve().parent.parent / "Tests" / "stock_fixtures"
 import os
 # The SEC asks automated tools to name a contact; set SEC_CONTACT in your environment (never committed).
-SEC_UA = ("WealthDesk/2.0 " + os.environ["SEC_CONTACT"]) if os.environ.get("SEC_CONTACT") else "WealthDesk/2.0 (independent research tool)"
+SEC_UA = ("SimplyWealth/2.0 " + os.environ["SEC_CONTACT"]) if os.environ.get("SEC_CONTACT") else "SimplyWealth/2.0 (independent research tool)"
 # Concepts the screen reads (from the reference implementation).
 from stock_reference import CONCEPTS as _C
 CONCEPTS = [c for v in _C.values() for c in v]
@@ -58,7 +58,7 @@ def yahoo(sym, now, intraday=False):
     else:
         p1 = now - int((10 * 365.25 + 20) * 86400)
         url = f"https://query1.finance.yahoo.com/v8/finance/chart/{quote(sym)}?period1={p1}&period2={now}&interval=1d&events=div%2Csplit&includeAdjustedClose=true"
-    return trim_chart(get(url, "Mozilla/5.0 (Macintosh) WealthDesk"))
+    return trim_chart(get(url, "Mozilla/5.0 (Macintosh) SimplyWealth"))
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)

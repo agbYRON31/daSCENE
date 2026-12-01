@@ -196,7 +196,7 @@ struct ClientModeView: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(Color.wealthPaper)
-            .navigationTitle(state.clientTool.map(ClientSpec.title) ?? "Wealth Desk")
+            .navigationTitle(state.clientTool.map(ClientSpec.title) ?? "SimplyWealth")
             .navigationSubtitle("Client Mode")
             .toolbar {
                 ToolbarItem(placement: .navigation) {
@@ -336,7 +336,7 @@ struct PlanningRow: View {
 
 struct ClientFootnote: View {
     var body: some View {
-        Text("These are educational illustrations based only on the numbers typed in. They are not advice, a recommendation or a prediction. Nothing typed here is saved or sent; it is erased when Wealth Desk quits.")
+        Text("These are educational illustrations based only on the numbers typed in. They are not advice, a recommendation or a prediction. Nothing typed here is saved or sent; it is erased when SimplyWealth quits.")
             .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: 680, alignment: .leading)
             .padding(.top, 14)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates Resources/catalog.json for Wealth Desk.
+"""Generates Resources/catalog.json for SimplyWealth.
 
 Every calculator is defined here once. The expected value for every output is
 computed by the reference implementation in this file, which is written

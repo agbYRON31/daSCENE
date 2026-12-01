@@ -81,7 +81,7 @@ public struct ScenarioFile: Codable, Equatable {
             return try decoder.decode(ScenarioFile.self, from: plain)
         }
         guard let s = try? decoder.decode(ScenarioFile.self, from: data), s.format == "wealthdesk-scenario" else {
-            throw EvalError.message("That isn't a Wealth Desk scenario file.")
+            throw EvalError.message("That isn't a SimplyWealth scenario file.")
         }
         return s
     }

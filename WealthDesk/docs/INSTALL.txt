@@ -1,4 +1,4 @@
-WEALTH DESK 2.0 — READ ME FIRST
+SIMPLYWEALTH 2.0 — READ ME FIRST
 
 What it is
   An independent financial education and illustration app: 109 calculators, a
@@ -7,7 +7,7 @@ What it is
   approved by Morgan Stanley or any other firm.
 
 Install
-  1. Drag "Wealth Desk" onto the Applications folder.
+  1. Drag "SimplyWealth" onto the Applications folder.
   2. Open it from Applications. Requires macOS 13 or later (Apple silicon or Intel).
 
 If macOS says it "cannot be opened" or "cannot verify the developer"

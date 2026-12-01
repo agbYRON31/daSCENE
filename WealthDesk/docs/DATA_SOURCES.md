@@ -1,4 +1,4 @@
-# Wealth Desk data sources
+# SimplyWealth data sources
 
 Every figure that does not come from the user's own typing comes from one of the sources below. Requests contain series names or ticker symbols only; nothing typed into a calculator is ever transmitted.
 

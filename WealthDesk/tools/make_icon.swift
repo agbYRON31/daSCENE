@@ -1,4 +1,4 @@
-// Renders the Wealth Desk app icon to a 1024×1024 PNG.
+// Renders the SimplyWealth app icon to a 1024×1024 PNG.
 // Usage: swift tools/make_icon.swift out.png
 import AppKit
 

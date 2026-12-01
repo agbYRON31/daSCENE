@@ -14,7 +14,7 @@ final class MarketStore: ObservableObject {
     private let session: URLSession = {
         let c = URLSessionConfiguration.ephemeral
         c.timeoutIntervalForRequest = 15
-        c.httpAdditionalHeaders = ["User-Agent": "Mozilla/5.0 (Macintosh) WealthDesk"]
+        c.httpAdditionalHeaders = ["User-Agent": "Mozilla/5.0 (Macintosh) SimplyWealth"]
         return URLSession(configuration: c)
     }()
 
