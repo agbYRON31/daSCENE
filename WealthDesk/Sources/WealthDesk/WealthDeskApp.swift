@@ -50,9 +50,29 @@ extension NSColor {
 extension Font {
     /// Display type for titles and figures (the system font, so it reads like a native tool).
     static func wealthSerif(_ size: CGFloat, _ weight: Font.Weight = .semibold) -> Font { .system(size: size, weight: weight) }
-    /// The serif used for the wordmark and the one-sentence answers (New York, the system serif).
-    /// Source Serif 4 is used on the web; it isn't bundled here, so the Mac app uses the system serif.
-    static func wealthAnswer(_ size: CGFloat, _ weight: Font.Weight = .medium) -> Font { .system(size: size, weight: weight, design: .serif) }
+    /// The serif used for the one-sentence answers: Libre Caslon Text, as on the web (bundled under
+    /// Resources/Fonts, SIL Open Font License). Falls back to the system serif if the file is missing.
+    static func wealthAnswer(_ size: CGFloat, _ weight: Font.Weight = .regular) -> Font {
+        BrandFont.available ? .custom(BrandFont.family, size: size).weight(weight) : .system(size: size, weight: weight, design: .serif)
+    }
+}
+
+/// Registers the bundled Libre Caslon Text for this process the first time it's needed.
+enum BrandFont {
+    static let family = "Libre Caslon Text"
+    static let file = "LibreCaslonText[wght].ttf"
+
+    static let available: Bool = {
+        var urls: [URL] = []
+        if let r = Bundle.main.resourceURL { urls.append(r.appendingPathComponent(file)) }
+        // Development (`swift run`): Resources/Fonts beside catalog.json.
+        if let (catalog, _) = try? AppState.resourceURLs() {
+            urls.append(catalog.deletingLastPathComponent().appendingPathComponent("Fonts/\(file)"))
+        }
+        guard let url = urls.first(where: { FileManager.default.fileExists(atPath: $0.path) }) else { return false }
+        CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
+        return NSFont(name: family, size: 12) != nil || NSFontManager.shared.availableMembers(ofFontFamily: family) != nil
+    }()
 }
 
 @main

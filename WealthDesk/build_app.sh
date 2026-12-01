@@ -39,6 +39,7 @@ rm -rf dist
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 lipo -create "$A/WealthDesk" "$X/WealthDesk" -output "$APP/Contents/MacOS/SimplyWealth"
 cp Resources/catalog.json Resources/taxdata.json Resources/statetax.json Resources/roro_template.html "$APP/Contents/Resources/"
+cp Resources/Fonts/*.ttf Resources/Fonts/OFL.txt "$APP/Contents/Resources/"
 
 ICONSET="$(mktemp -d)/WealthDesk.iconset"
 mkdir -p "$ICONSET"
