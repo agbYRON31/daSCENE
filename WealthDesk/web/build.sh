@@ -27,8 +27,9 @@ if command -v python3 >/dev/null; then node web/stock-check.mjs --no-mac; fi
 out=dist/web
 rm -rf "$out"
 mkdir -p "$out/data"
-cp web/index.html web/styles.css web/app.js web/engine.js web/scenario.js web/client_market.js web/stock.js "$out/"
+cp web/index.html web/welcome.html web/styles.css web/app.js web/engine.js web/scenario.js web/client_market.js web/stock.js "$out/"
 cp Resources/catalog.json Resources/taxdata.json Resources/statetax.json "$out/data/"
+cp -R web/media "$out/media"
 touch "$out/.nojekyll"
 
 if [[ $full == 1 ]]; then
