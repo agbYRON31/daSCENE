@@ -7,7 +7,7 @@
 // Nothing is stored or logged.
 import { generateText } from "ai";
 
-const ORIGINS = new Set(["https://agbyron31.github.io", "https://da-scene.vercel.app"]);
+const ORIGINS = new Set(["https://agbyron31.github.io", "https://www.simplywealth.website", "https://simplywealth.website"]);
 const MODEL = "google/gemini-2.5-flash-lite";
 const MAX_PROMPT = 2000;      // characters
 const MAX_REPLY = 800;        // tokens
