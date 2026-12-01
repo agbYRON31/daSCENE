@@ -8,7 +8,7 @@
 // The SEC asks automated tools to name a contact: set SEC_CONTACT in the Vercel project settings.
 import { trimChart, trimFacts, trimSubs } from "../WealthDesk/web/stock.js";
 
-const ORIGINS = new Set(["https://agbyron31.github.io", "https://da-scene.vercel.app"]);
+const ORIGINS = new Set(["https://agbyron31.github.io", "https://wealthdesk-app.vercel.app", "https://da-scene.vercel.app"]);
 const YAHOO_UA = "Mozilla/5.0 (Macintosh) WealthDesk";
 const secUA = () => `WealthDesk/2.0 ${process.env.SEC_CONTACT || "(independent research tool)"}`;
 const memo = new Map(); // short-lived, in this instance's memory only: { key: [expires, value] }
