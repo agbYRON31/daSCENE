@@ -7,7 +7,7 @@ import WealthCore
 /// contact, which is set on that server, not in this app). Only the symbol is sent. Nothing is saved.
 @MainActor
 final class StockStore: ObservableObject {
-    static let api = "https://simplywealth.vercel.app/api/stock"
+    static let api = "https://www.simplywealth.website/api/stock"
     @Published var symbol = ""
     @Published var loading = false
     @Published var report: StockReport?

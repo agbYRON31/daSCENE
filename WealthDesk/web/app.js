@@ -1070,7 +1070,7 @@ function marketsPage() {
 // Advisor: Stock research (one ticker). Numbers from stock.js; data through the lookup service.
 
 // GitHub Pages has no server of its own, so it uses the Vercel site's lookup service.
-const STOCK_API = location.hostname.endsWith("github.io") ? "https://simplywealth.vercel.app/api/stock" : "api/stock";
+const STOCK_API = location.hostname.endsWith("github.io") ? "https://www.simplywealth.website/api/stock" : "api/stock";
 const RANGES = [["1D", null], ["1M", [1, 0]], ["6M", [6, 0]], ["YTD", "ytd"], ["1Y", [0, 1]], ["5Y", [0, 5]], ["10Y", [0, 10]]];
 
 async function loadTickers() {
