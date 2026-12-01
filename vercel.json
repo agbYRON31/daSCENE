@@ -6,6 +6,7 @@
   "outputDirectory": "WealthDesk/dist/web",
   "rewrites": [
     { "source": "/welcome", "destination": "/welcome.html" },
+    { "source": "/app", "destination": "/app.html" },
     { "source": "/data/roro.json", "destination": "https://agbyron31.github.io/daSCENE/data/roro.json" },
     { "source": "/data/roro_meta.json", "destination": "https://agbyron31.github.io/daSCENE/data/roro_meta.json" },
     { "source": "/data/markets.json", "destination": "https://agbyron31.github.io/daSCENE/data/markets.json" },
