@@ -1,5 +1,5 @@
 #!/bin/bash
-# Assembles the web version into dist/web: the page, the engine, and the same
+# Assembles the web version into dist/web: the landing page, the app page, the engine, and the same
 # catalog.json / taxdata.json the macOS app ships. Runs the engine self-test first.
 #   web/build.sh             build only
 #   web/build.sh --full      also: parity test against the Swift engine, live RoRo model,
@@ -27,7 +27,11 @@ if command -v python3 >/dev/null; then node web/stock-check.mjs --no-mac; fi
 out=dist/web
 rm -rf "$out"
 mkdir -p "$out/data"
-cp web/index.html web/welcome.html web/styles.css web/app.js web/engine.js web/scenario.js web/client_market.js web/stock.js "$out/"
+cp web/styles.css web/app.js web/engine.js web/scenario.js web/client_market.js web/stock.js "$out/"
+# The landing page is the site's front door (index.html, also at welcome.html); the app is app.html.
+cp web/welcome.html "$out/index.html"
+cp web/welcome.html "$out/welcome.html"
+cp web/index.html "$out/app.html"
 cp Resources/catalog.json Resources/taxdata.json Resources/statetax.json "$out/data/"
 cp -R web/media "$out/media"
 touch "$out/.nojekyll"

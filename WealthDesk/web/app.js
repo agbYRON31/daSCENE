@@ -469,7 +469,7 @@ function startPage() {
         h("a", { class: "modecard", href: "#/advisor" }, icon("squares"), h("h2", { text: "Advisor Mode" }),
           h("p", { text: `The full workspace: ${engine.calculators.length} calculators with formulas and methodology, market data and the RoRo Composite.` }),
           h("span", { class: "go" }, "Open Advisor Mode", icon("chevron")))),
-      h("a", { class: "tour-link", href: "welcome.html", text: "New here? Watch the one-minute tour" }),
+      h("a", { class: "tour-link", href: "./", text: "New here? Watch the one-minute tour" }),
       h("div", {},
         h("div", { class: "privacy" }, icon("lock"), "This session lives in memory only and is cleared when you close the tab. Saving a scenario or a PDF happens only when you choose to."),
         h("p", { class: "legal", text: "Educational calculations and hypothetical illustrations. Not investment, tax or legal advice. Wealth Desk is an independent application, not affiliated with or endorsed by Morgan Stanley. Don't enter real client information unless your firm has approved this tool for that use." }))),

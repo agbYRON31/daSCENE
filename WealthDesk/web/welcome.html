@@ -4,6 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Wealth Desk</title>
+  <script>
+    // This page is the site's front door; the app lives at app.html. Old links into the app
+    // (the site root with #/advisor, #/client/growth and so on) go straight to it.
+    if (location.hash.startsWith("#/")) location.replace("app.html" + location.hash);
+  </script>
   <meta name="description" content="Show clients what changes. 115 calculators, a plain-language client view and a daily market reading, in one browser tab. Nothing you type is saved or sent.">
   <meta property="og:title" content="Wealth Desk">
   <meta property="og:description" content="Built for advisors. Simple for clients. 115 calculators, a plain-language client view and a daily market reading, in one browser tab.">
@@ -121,8 +126,8 @@
 <body>
   <header>
     <div class="wrap">
-      <a class="wordmark" href="./welcome.html">Wealth Desk</a>
-      <a class="btn primary small" href="./#/advisor">Open the app</a>
+      <a class="wordmark" href="./">Wealth Desk</a>
+      <a class="btn primary small" href="app.html#/advisor">Open the app</a>
     </div>
   </header>
 
@@ -132,8 +137,8 @@
       <h1>Show clients what changes.</h1>
       <p class="lede">115 calculators, a plain-language view for clients and a daily market reading, in one browser tab. Nothing to install, no account, and nothing you type is saved or sent.</p>
       <div class="ctas">
-        <a class="btn primary" href="./#/advisor">Open Advisor Mode</a>
-        <a class="btn ghost" href="./#/client">See the client view</a>
+        <a class="btn primary" href="app.html#/advisor">Open Advisor Mode</a>
+        <a class="btn ghost" href="app.html#/client">See the client view</a>
       </div>
     </section>
 
@@ -200,7 +205,7 @@
         </div>
         <div class="actions">
           <a class="btn primary" href="https://github.com/agbYRON31/daSCENE/issues/new?template=wealth-desk-feedback.yml" target="_blank" rel="noopener">Share feedback</a>
-          <a class="btn ghost" href="./#/advisor">Open the app</a>
+          <a class="btn ghost" href="app.html#/advisor">Open the app</a>
         </div>
       </div>
     </section>
