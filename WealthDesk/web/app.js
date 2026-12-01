@@ -50,6 +50,10 @@ function h(tag, props, ...kids) {
   }
   return add(el, kids);
 }
+// A grey placeholder in the shape of the content that's loading. `shape` lists line widths;
+// "big" is a large figure. Screen readers hear the label instead.
+const skeleton = (label, shape = ["big", "w80", "w60", "w40"]) =>
+  h("div", { class: "skel", role: "status", "aria-label": label }, shape.map((w) => h("span", { class: w })));
 function add(el, kids) {
   for (const k of [kids].flat(Infinity)) {
     if (k === null || k === undefined || k === false) continue;
@@ -472,7 +476,8 @@ function startPage() {
       h("a", { class: "tour-link", href: "./", text: "New here? Watch the one-minute tour" }),
       h("div", {},
         h("div", { class: "privacy" }, icon("lock"), "This session lives in memory only and is cleared when you close the tab. Saving a scenario or a PDF happens only when you choose to."),
-        h("p", { class: "legal", text: "Educational calculations and hypothetical illustrations. Not investment, tax or legal advice. SimplyWealth is an independent application, not affiliated with or endorsed by Morgan Stanley. Don't enter real client information unless your firm has approved this tool for that use." }))),
+        h("p", { class: "legal", text: "Educational calculations and hypothetical illustrations. Not investment, tax or legal advice. SimplyWealth is an independent application, not affiliated with or endorsed by Morgan Stanley. Don't enter real client information unless your firm has approved this tool for that use." }),
+        h("p", { class: "legal" }, h("a", { href: "privacy.html", text: "Privacy" }), " · ", h("a", { href: "terms.html", text: "Terms" })))),
   };
 }
 
@@ -502,7 +507,7 @@ function advisorHome() {
   if (data.roro === undefined) loadRoRo().then(() => { if (location.hash === "#/advisor" || location.hash === "#/advisor/") route(); });
   const m = data.roro;
   let brief;
-  if (m === undefined) brief = h("p", { class: "secondary", text: "Loading the latest market reading…" });
+  if (m === undefined) brief = skeleton("Loading the latest market reading");
   else if (!m?.horizons?.length) brief = [h("p", { class: "secondary", text: "The RoRo reading isn't available right now. It is published each weekday after the US close." }),
     h("a", { class: "callout", href: "#/advisor/markets", text: "Treasury yields & quotes" })];
   else {
@@ -1036,8 +1041,9 @@ function marketsPage() {
       h("div", { class: "caption tertiary", text: "Click a maturity to price a bond at that yield." }),
       h("p", { class: "note", text: `Source: U.S. Department of the Treasury, daily par yield curve rates (official). Observation date ${m.curve.date}; end-of-day figures, not real-time.` }));
   } else {
-    curveCard = card("Treasury yield curve", null, h("div", { class: "secondary", style: "display:flex;gap:8px;align-items:center" }, icon("wifi"),
-      m === null ? "The market snapshot isn't available right now. No figures are shown rather than stale ones." : "Loading…"));
+    curveCard = card("Treasury yield curve", null, m === undefined ? skeleton("Loading the yield curve", ["w80", "w80", "w60"])
+      : h("div", { class: "secondary", style: "display:flex;gap:8px;align-items:center" }, icon("wifi"),
+        "The market snapshot isn't available right now. No figures are shown rather than stale ones."));
   }
   const quotes = m?.quotes || [];
   const watch = card("Watchlist", null,
@@ -1053,7 +1059,7 @@ function marketsPage() {
         q.error ? null : h("button", { class: "px", title: "Open Position gain/loss at this price", onclick: () => openCalculator("position_pl", { price: Format.plain(q.price, 4) }) },
           h("div", { class: "p", text: f2(q.price) }),
           h("div", { class: "caption tnum " + (ch >= 0 ? "up" : "down"), text: `${ch >= 0 ? "+" : ""}${ch.toFixed(2)} (${pct >= 0 ? "+" : ""}${(pct * 100).toFixed(2)}%)` })));
-    })) : h("div", { class: "secondary", text: m === undefined ? "Loading…" : "No quotes in this snapshot." }),
+    })) : m === undefined ? skeleton("Loading quotes", ["w60", "w60", "w60", "w60"]) : h("div", { class: "secondary", text: "No quotes in this snapshot." }),
     h("div", { class: "caption tertiary", text: "Click a price to open Position gain/loss with it filled in." }),
     h("p", { class: "note", text: "Source: Yahoo Finance chart feed (unofficial and unlicensed; quotes are delayed). On the web this is a snapshot published with the site each weekday after the close, because browsers can't reach these feeds directly; the Mac app fetches live and lets you add any symbol." }));
   return {
@@ -1535,7 +1541,7 @@ function roroPage() {
   const st = roroStatus(m);
   const tabs = ["Overview", "Factors", "Scenarios & history", "Data status", "Full report"];
   let content;
-  if (m === undefined) content = h("div", { class: "unavailable" }, h("p", { text: "Loading the latest published RoRo data…" }));
+  if (m === undefined) content = skeleton("Loading the latest published RoRo data", ["big", "w80", "w80", "w60", "w40"]);
   else if (m === null) content = unavailable("gauge", "RoRo Composite", "The RoRo data hasn't been published yet, or couldn't be loaded. It is rebuilt every weekday after the market close.");
   else if (S.roroTab === 4) content = h("iframe", { class: "report-frame", src: "roro_report.html", title: "RoRo full report" });
   else content = h("div", { class: "page xwide", style: "gap:16px" },
@@ -2191,7 +2197,7 @@ function marketTool(tool) {
   const sum = clientMarketSummary(m);
   let content;
   if (m === undefined) {
-    content = [h("p", { class: "secondary", text: "Loading the latest published market data…" })];
+    content = [skeleton("Loading the latest published market data")];
   } else if (!sum) {
     content = [h("p", { class: "plain-lead", text: "Market data isn't available right now." }),
       h("p", { class: "plain-sub", text: "It is published every weekday after the US market close. Try again later." }),
