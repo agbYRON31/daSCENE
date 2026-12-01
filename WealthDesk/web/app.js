@@ -1005,15 +1005,26 @@ async function loadJSON(path) {
   if (!r.ok) throw new Error(String(r.status));
   return r.json();
 }
+// Published data files: retried before giving up, and a failed reload keeps whatever is already
+// on screen, so a brief network hiccup never blanks the Market Brief, RoRo or Markets pages.
+async function loadPublished(path) {
+  for (let i = 0; ; i++) {
+    try { return await loadJSON(path); } catch (e) {
+      if (i >= 2) throw e;
+      await new Promise((r) => setTimeout(r, 800 * (i + 1)));
+    }
+  }
+}
 async function loadMarkets(force) {
   if (data.markets !== undefined && !force) return;
-  try { data.markets = await loadJSON("data/markets.json"); } catch { data.markets = null; }
+  try { data.markets = await loadPublished("data/markets.json"); } catch { if (!data.markets) data.markets = null; }
 }
 async function loadRoRo(force) {
   if (data.roro !== undefined && !force) return;
   try {
-    [data.roro, data.meta] = await Promise.all([loadJSON("data/roro.json"), loadJSON("data/roro_meta.json").catch(() => null)]);
-  } catch { data.roro = null; }
+    const [roro, meta] = await Promise.all([loadPublished("data/roro.json"), loadPublished("data/roro_meta.json").catch(() => null)]);
+    data.roro = roro; data.meta = meta ?? data.meta;
+  } catch { if (!data.roro) data.roro = null; }
 }
 
 function openCalculator(id, setting) {

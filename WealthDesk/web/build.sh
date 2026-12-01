@@ -49,6 +49,9 @@ if [[ $full == 1 ]]; then
   cache=dist/roro_cache
   mkdir -p "$cache"
   # A model that couldn't be scored (for example the download got nothing) counts as unavailable.
+  # Copies a file from the currently published site (before this build replaces it) into $out.
+  PUBLISHED="${PUBLISHED_URL:-https://agbyron31.github.io/daSCENE}"
+  last_published() { curl -fsSL --retry 3 --max-time 60 "$PUBLISHED/$1" -o "$out/$1" && [ -s "$out/$1" ] || { rm -f "${out:?}/${1:?}"; return 1; }; }
   scored() { node -e 'process.exit(require(require("path").resolve(process.argv[1])).horizons ? 0 : 1)' "$1" 2>/dev/null; }
   if .build/release/roro fetch "$cache" && .build/release/roro build "$cache" "$out/data/roro.json" && scored "$out/data/roro.json"; then
     .build/release/roro meta "$out/data/roro_meta.json"
@@ -62,11 +65,23 @@ if [[ $full == 1 ]]; then
     # Client Mode's market summary must read today's model correctly.
     node web/client-market-check.mjs Tests/roro_expected.json Tests/roro_expected_2022-06-16.json "$out/data/roro.json"
   else
-    rm -f "$out/data/roro.json"
-    echo "RoRo data unavailable this run; publishing without it." >&2
+    # Today's update failed: keep serving the last published reading (the app labels it with its
+    # date) rather than publishing the site without one.
+    rm -f "$out/data/roro.json" "$out/data/roro_meta.json" "$out/roro_report.html"
+    if last_published data/roro.json && scored "$out/data/roro.json"; then
+      last_published data/roro_meta.json || true
+      last_published roro_report.html || true
+      echo "RoRo update failed this run; kept the last published reading." >&2
+    else
+      rm -f "$out/data/roro.json"
+      echo "RoRo update failed and no earlier reading could be fetched; publishing without it." >&2
+    fi
   fi
-  .build/release/roro markets "$out/data/markets.json" SPY VTI BND AGG QQQ IWM EFA TLT GLD ^GSPC ^VIX \
-    || echo "Markets snapshot unavailable this run." >&2
+  if ! .build/release/roro markets "$out/data/markets.json" SPY VTI BND AGG QQQ IWM EFA TLT GLD ^GSPC ^VIX; then
+    rm -f "$out/data/markets.json"
+    if last_published data/markets.json; then echo "Markets update failed this run; kept the last published snapshot." >&2
+    else echo "Markets snapshot unavailable this run." >&2; fi
+  fi
 fi
 echo "Built $out"
 
