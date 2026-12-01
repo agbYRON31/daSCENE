@@ -201,7 +201,7 @@ final class AppState: ObservableObject {
 
     // MARK: Resources
 
-    static func resourceURLs() throws -> (URL, URL) {
+    nonisolated static func resourceURLs() throws -> (URL, URL) {
         if let c = Bundle.main.url(forResource: "catalog", withExtension: "json"),
            let t = Bundle.main.url(forResource: "taxdata", withExtension: "json") {
             return (c, t)

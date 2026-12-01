@@ -26,7 +26,7 @@
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.06);
   --font: "Source Sans 3", "Source Sans Pro", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
   --rounded: ui-rounded, -apple-system, "SF Pro Rounded", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
-  --serif: "Source Serif 4", "Source Serif Pro", "New York", ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --serif: "Libre Caslon Text", "New York", ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --neutral: #8e8e93;
   /* Text versions of the accent and status colors: same hues, shaded so words in them stay readable
      on the gray backgrounds (WCAG AA, 4.5:1). Fills, bars and charts keep the brighter colors. */
@@ -169,7 +169,7 @@ svg.i.fill { fill: currentColor; stroke: none; }
 .btn.primary { background: var(--accent); color: #fff; }
 .btn.danger { color: var(--neg-text); }
 h1.large { font-size: 26px; font-weight: 650; margin: 0; letter-spacing: -.01em; }
-h1.serif { font: 600 26px/1.25 var(--serif); margin: 0; }
+h1.serif { font: 400 26px/1.25 var(--serif); margin: 0; }
 
 input[type="text"], input[type="password"], input[type="search"], select, textarea {
   background: var(--control); border: 0; box-shadow: inset 0 0 0 1px var(--fill-3); border-radius: 6px; padding: 4px 8px; font-size: 13.5px;
@@ -180,7 +180,7 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--accent-18);
 /* ---------- Start screen ---------- */
 .start { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 32px 20px; background: var(--window); text-align: center; }
 .start .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .23em; color: var(--accent); }
-.start h1 { font: 600 34px/1.2 var(--serif); margin: 8px 0; }
+.start h1 { font: 400 34px/1.2 var(--serif); margin: 8px 0; }
 .start .lede { font-size: 17px; color: var(--secondary); max-width: 620px; margin: 0 auto; }
 .modecards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 100%; max-width: 760px; text-align: left; }
 .modecard {
@@ -349,7 +349,7 @@ table.grid tbody tr + tr td { border-top: 1px solid var(--fill-2); }
 
 /* ---------- Client Mode ---------- */
 .home { max-width: 1000px; margin: 0 auto; padding: 28px; display: flex; flex-direction: column; align-items: center; gap: 26px; text-align: center; }
-.home h1 { font: 600 30px/1.2 var(--serif); margin: 18px 0 8px; }
+.home h1 { font: 400 30px/1.2 var(--serif); margin: 18px 0 8px; }
 .qcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; width: 100%; text-align: left; }
 .qcard { display: flex; flex-direction: column; gap: 10px; padding: 22px; min-height: 150px; border-radius: 16px; background: var(--control); box-shadow: 0 0 0 1px var(--hair); color: var(--text); text-decoration: none; }
 .qcard:hover { box-shadow: 0 0 0 1.5px var(--accent); text-decoration: none; }
@@ -579,7 +579,7 @@ h1.large, .calc-head h1, h1.serif { font-size: 24px; }
    Instrument redesign: wordmark toolbar, Planning tools list, Growth answer, Market Brief score.
    Thin rules and alignment instead of cards; one number per screen gets the size. */
 .tb { background: var(--content); min-height: 56px; padding: 8px 20px; }
-.wordmark { font: 600 21px/1 var(--serif); letter-spacing: -.01em; color: var(--text); display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+.wordmark { font: 400 21px/1 var(--serif); letter-spacing: -.01em; color: var(--text); display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
 .wordmark:hover { text-decoration: none; color: var(--text); }
 .wordmark small { font: 600 12px/1 var(--font); color: var(--secondary); letter-spacing: .08em; text-transform: uppercase; }
 .tb .seg { background: none; box-shadow: inset 0 0 0 1px var(--rule-strong); border-radius: 6px; padding: 2px; }
@@ -624,7 +624,7 @@ h1.large, .calc-head h1, h1.serif { font-size: 24px; }
 .gscale { display: flex; justify-content: space-between; font-size: 12px; color: var(--tertiary); font-variant-numeric: tabular-nums; }
 .link.addwd { padding: 14px 0; font-weight: 600; font-size: 15px; text-align: left; color: var(--accent-text); }
 .link.quiet { padding: 8px 0 0; font-size: 13px; color: var(--secondary); text-align: left; }
-.answer-head { font: 500 40px/1.12 var(--serif); letter-spacing: -.015em; margin: 4px 0 0; text-wrap: balance; font-variant-numeric: lining-nums; }
+.answer-head { font: 400 40px/1.12 var(--serif); letter-spacing: -.015em; margin: 4px 0 0; text-wrap: balance; font-variant-numeric: lining-nums; }
 .answer-sub { font-size: 18px; color: var(--secondary); margin: 2px 0 0; max-width: 48ch; }
 .answer-sub strong { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
 .gchart { width: 100%; margin-top: 14px; min-height: 220px; }
@@ -684,7 +684,7 @@ h1.large, .calc-head h1, h1.serif { font-size: 24px; }
 
 /* Client market view */
 .plain-page { max-width: 1000px; }
-.plain-lead { font: 500 44px/1.1 var(--serif); letter-spacing: -.015em; margin: 6px 0 0; text-wrap: balance; }
+.plain-lead { font: 400 44px/1.1 var(--serif); letter-spacing: -.015em; margin: 6px 0 0; text-wrap: balance; }
 .plain-sub { font-size: 19px; color: var(--secondary); max-width: 58ch; margin: 0; }
 .plain-sub strong { color: var(--text); font-variant-numeric: tabular-nums; }
 .plain-rows { margin: 10px 0 0; border-top: 1px solid var(--ink); }
