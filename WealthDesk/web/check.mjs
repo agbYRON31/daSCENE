@@ -101,6 +101,13 @@ for (const t of taxData.tables) {
   }
 }
 
+// Present to client: suffixed dollar amounts reach the client's money boxes as the same number.
+expect(Engine.amountText("1.2m") === "1200000", "amountText 1.2m");
+expect(Engine.amountText("100k") === "100000", "amountText 100k");
+expect(Engine.amountText("$2,500.50") === "2500.5", "amountText $2,500.50");
+expect(Engine.amountText("750000") === "750000", "amountText plain");
+expect(Engine.amountText("abc") === "abc", "amountText leaves unparseable text alone");
+
 if (failures.length) {
   console.log(`FAILED ${failures.length} of ${passed + failures.length} checks:`);
   for (const f of failures) console.log("  ✗ " + f);

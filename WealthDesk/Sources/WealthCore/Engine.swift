@@ -91,6 +91,12 @@ public final class Engine {
         f.isPercent ? Format.percent(v) : Format.plain(v)
     }
 
+    /// A typed dollar amount as a plain number: "1.2m" → "1,200,000". Unparseable text comes back unchanged.
+    public static func amountText(_ raw: String) -> String {
+        guard let v = try? parseNumber(raw, percent: false), v.isFinite else { return raw }
+        return Format.plain((v * 100).rounded() / 100, maxDecimals: 2)
+    }
+
     public static func parseNumber(_ raw: String, percent: Bool) throws -> Double {
         var s = raw.replacingOccurrences(of: "−", with: "-")
             .replacingOccurrences(of: ",", with: "")

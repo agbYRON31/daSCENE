@@ -51,6 +51,10 @@ func expect(_ cond: Bool, _ msg: String) { if cond { passed += 1 } else { failur
 let dollar = Field(id: "x", label: "x", unit: "$", example: "1", hint: "", min: 0, max: nil, integer: nil, options: nil)
 let pct = Field(id: "p", label: "p", unit: "%", example: "1", hint: "", min: nil, max: 1, integer: nil, options: nil)
 expect((try? Engine.parse("250k", field: dollar)) == .number(250_000), "250k should parse")
+// Present to client: suffixed dollar amounts reach the client's money boxes as the same number.
+expect(Engine.amountText("1.2m") == "1,200,000", "amountText 1.2m")
+expect(Engine.amountText("100k") == "100,000", "amountText 100k")
+expect(Engine.amountText("abc") == "abc", "amountText leaves unparseable text alone")
 expect((try? Engine.parse("$1.2m", field: dollar)) == .number(1_200_000), "$1.2m should parse")
 expect((try? Engine.parse("1,500", field: dollar)) == .number(1500), "1,500 should parse")
 expect((try? Engine.parse("7", field: pct)) == .number(0.07), "7 in a % field is 7%")

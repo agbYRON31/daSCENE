@@ -1227,6 +1227,15 @@ export class Engine {
     return v;
   }
 
+  // A typed dollar amount as a plain number string: "1.2m" → "1200000", "$2,500.50" → "2500.5".
+  // Anything that doesn't parse is returned unchanged (the calculator reports it).
+  static amountText(raw) {
+    try {
+      const v = Engine.parseNumber(raw, false);
+      return Number.isFinite(v) ? String(Math.round(v * 100) / 100) : String(raw);
+    } catch { return String(raw); }
+  }
+
   static parseNumber(raw, percent) {
     let s = String(raw).replaceAll("−", "-").replaceAll(",", "").replaceAll("$", "").replaceAll("_", "").replaceAll(" ", "");
     let negative = false;
