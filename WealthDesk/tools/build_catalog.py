@@ -705,6 +705,16 @@ def ref_eval(expr, scope):
 
 # --- projections -----------------------------------------------------------
 
+def cents(x):
+    """Money to the cent, rounding half up (as the app engines do)."""
+    return math.floor(x * 100 + 0.5)
+
+
+def short_of(need, have):
+    """A shortfall only if at least one more cent is needed than is there."""
+    return cents(need) > cents(have)
+
+
 def proj_retirement(v):
     a0, ar, ae = int(v["age"]), int(v["retire"]), int(v["plan"])
     bal = v["bal"]
@@ -725,9 +735,9 @@ def proj_retirement(v):
         other = v["other"] * (1 + v["infl"]) ** t if (age >= ar and age >= v["oage"]) else 0.0
         w = max(0.0, need - other) / keep   # grossed up so spending after tax is met
         if w > start + contrib:
-            w = start + contrib
-            if depletion < 0:
+            if short_of(w, start + contrib) and depletion < 0:
                 depletion = float(age)
+            w = start + contrib
         if age == ar:
             first_w = w
         r = v["rpre"] if age < ar else v["rpost"]
@@ -793,11 +803,11 @@ def proj_montecarlo(v):
         for _y in range(years):
             z = rng.normal()
             if not failed:
-                if bal < w:
+                if short_of(w, bal):
                     bal = 0.0
                     failed = True
                 else:
-                    bal -= w
+                    bal = max(0.0, bal - w)
                     bal = max(0.0, bal * (1 + v["mean"] + v["sd"] * z))
                     w *= 1 + v["infl"]
             path.append(bal)
@@ -841,7 +851,7 @@ def proj_retirement_mc(v):
                 need = v["spend"] * (1 + v["infl"]) ** t if age >= ar else 0.0
                 other = v["other"] * (1 + v["infl"]) ** t if (age >= ar and age >= v["oage"]) else 0.0
                 w = max(0.0, need - other) / keep
-                if w > bal + contrib:
+                if short_of(w, bal + contrib):
                     bal = 0.0
                     failed = True
                 else:
@@ -1138,14 +1148,14 @@ calc("pv_goal", "Present value of a future goal", G,
 
 calc("savings_needed", "Annual savings to reach a goal", G,
      [F("g", "Goal amount", "$", "1000000"), F("p", "Saved so far", "$", "150000"),
-      F("r", "Annual return", "%", "6", min=0.0001), F("n", "Years", "years", "20")],
-     [O("0", "Required annual savings", "max(0,(g-p*(1+r)^n)*r/((1+r)^n-1))", "currency",
+      F("r", "Annual return", "%", "6", min=-0.99), F("n", "Years", "years", "20")],
+     [O("0", "Required annual savings", "if(r==0,max(0,(g-p)/n),max(0,(g-p*(1+r)^n)*r/((1+r)^n-1)))", "currency",
         "=MAX(0,-PMT({r},{n},-{p},{g}))"),
-      O("1", "Monthly equivalent (÷12)", "max(0,(g-p*(1+r)^n)*r/((1+r)^n-1))/12", "currency",
+      O("1", "Monthly equivalent (÷12)", "if(r==0,max(0,(g-p)/n),max(0,(g-p*(1+r)^n)*r/((1+r)^n-1)))/12", "currency",
         "=MAX(0,-PMT({r},{n},-{p},{g}))/12")],
-     "(Goal − current × (1+r)^n) × r ÷ ((1+r)^n − 1)",
+     "(Goal − current × (1+r)^n) × r ÷ ((1+r)^n − 1); at a 0% return, (goal − current) ÷ years",
      "Level end-of-year saving that closes the gap between what you have and a goal.",
-     "sinking fund how much to save", rules=[R("r", ">", "0", "Return must be greater than zero.")])
+     "sinking fund how much to save", rules=[R("n", ">", "0", "Years must be more than zero.")])
 
 calc("years_to_goal", "Years to reach a goal", G,
      [F("p", "Current balance", "$", "200000"), F("c", "Contribution each year", "$", "20000"),
@@ -1365,6 +1375,7 @@ calc("retirement_timeline", "Retirement timeline", RET,
      "projection cash flow plan retirement income timeline", common=True, projection="retirement",
      rules=[R("plan", ">", "age", "Plan age must exceed current age."),
             R("retire", ">=", "age", "Retirement age can't be before current age."),
+            R("retire", "<=", "plan", "Retirement age must be no later than the plan's end age."),
             R("plan-age", "<=", "100", "Projection is limited to 100 years.")],
      assumptions="Saving is added and withdrawals taken at the start of each year, then the year's return applies. Spending and other income are in today's dollars and grow with inflation; other income only offsets spending once retired. With a tax rate on withdrawals, each withdrawal is grossed up so the spending entered is what is left after tax; one flat rate applies to every withdrawal (no brackets, state tax, or tax on other income). With 0%, taxes are excluded.",
      excelNotes="This is a year-by-year table, not a single formula. Use Copy table and paste into Excel.")
@@ -1391,6 +1402,7 @@ calc("retirement_mc", "Retirement Monte Carlo (full plan)", RET,
      "monte carlo retirement probability success simulation plan", projection="retirementmc",
      rules=[R("plan", ">", "age", "Plan age must exceed current age."),
             R("retire", ">=", "age", "Retirement age can't be before current age."),
+            R("retire", "<=", "plan", "Retirement age must be no later than the plan's end age."),
             R("plan-age", "<=", "100", "Projection is limited to 100 years.")],
      assumptions="Same cash-flow rules as the Retirement timeline (saving added and withdrawals taken at the start of each year, grossed up for the tax rate on withdrawals). Annual returns are independent normal draws; real markets have fatter tails and streaks. Fees are excluded.",
      interpretation="The success rate summarizes simulated outcomes under the assumptions entered. It is not a forecast or a guarantee, and it is not a recommendation.",
@@ -1437,20 +1449,20 @@ calc("portfolio_stress", "Portfolio stress test", PF,
       F("infl", "Inflation over the period", "%", "3", min=-0.2, max=1),
       F("w", "Withdrawal during the period", "$", "0")],
      [O("0", "Change in stock holdings", "v*we*eq", "currency", "={v}*{we}*{eq}"),
-      O("1", "Change in bond holdings", "v*wb*(-dur*dy)", "currency", "={v}*{wb}*(-{dur}*{dy})"),
-      O("2", "Total change in value", "v*we*eq+v*wb*(-dur*dy)", "currency", "={v}*{we}*{eq}+{v}*{wb}*(-{dur}*{dy})"),
-      O("3", "Total change (%)", "we*eq+wb*(-dur*dy)", "percent", "={we}*{eq}+{wb}*(-{dur}*{dy})"),
-      O("4", "Value after the scenario and withdrawal", "v*(1+we*eq+wb*(-dur*dy))-w", "currency", "={v}*(1+{we}*{eq}+{wb}*(-{dur}*{dy}))-{w}"),
-      O("5", "Purchasing power after inflation", "(v*(1+we*eq+wb*(-dur*dy))-w)/(1+infl)", "currency", "=({v}*(1+{we}*{eq}+{wb}*(-{dur}*{dy}))-{w})/(1+{infl})"),
-      O("6", "Stock weight after the move", "v*we*(1+eq)/(v*(1+we*eq+wb*(-dur*dy)))", "percent", "={v}*{we}*(1+{eq})/({v}*(1+{we}*{eq}+{wb}*(-{dur}*{dy})))"),
-      O("7", "Rebalance: buy (+) / sell (−) stocks", "we*(v*(1+we*eq+wb*(-dur*dy))-w)-v*we*(1+eq)", "currency", "={we}*({v}*(1+{we}*{eq}+{wb}*(-{dur}*{dy}))-{w})-{v}*{we}*(1+{eq})"),
-      O("8", "Rebalance: buy (+) / sell (−) bonds", "wb*(v*(1+we*eq+wb*(-dur*dy))-w)-v*wb*(1-dur*dy)", "currency", "={wb}*({v}*(1+{we}*{eq}+{wb}*(-{dur}*{dy}))-{w})-{v}*{wb}*(1-{dur}*{dy})")],
-     "Stocks × market change + bonds × (−duration × rate change); cash unchanged",
+      O("1", "Change in bond holdings", "v*wb*max(-1,-dur*dy)", "currency", "={v}*{wb}*MAX(-1,-{dur}*{dy})"),
+      O("2", "Total change in value", "v*we*eq+v*wb*max(-1,-dur*dy)", "currency", "={v}*{we}*{eq}+{v}*{wb}*MAX(-1,-{dur}*{dy})"),
+      O("3", "Total change (%)", "we*eq+wb*max(-1,-dur*dy)", "percent", "={we}*{eq}+{wb}*MAX(-1,-{dur}*{dy})"),
+      O("4", "Value after the scenario and withdrawal", "v*(1+we*eq+wb*max(-1,-dur*dy))-w", "currency", "={v}*(1+{we}*{eq}+{wb}*MAX(-1,-{dur}*{dy}))-{w}"),
+      O("5", "Purchasing power after inflation", "(v*(1+we*eq+wb*max(-1,-dur*dy))-w)/(1+infl)", "currency", "=({v}*(1+{we}*{eq}+{wb}*MAX(-1,-{dur}*{dy}))-{w})/(1+{infl})"),
+      O("6", "Stock weight after the move", "v*we*(1+eq)/(v*(1+we*eq+wb*max(-1,-dur*dy)))", "percent", "={v}*{we}*(1+{eq})/({v}*(1+{we}*{eq}+{wb}*MAX(-1,-{dur}*{dy})))"),
+      O("7", "Rebalance: buy (+) / sell (−) stocks", "we*(v*(1+we*eq+wb*max(-1,-dur*dy))-w)-v*we*(1+eq)", "currency", "={we}*({v}*(1+{we}*{eq}+{wb}*MAX(-1,-{dur}*{dy}))-{w})-{v}*{we}*(1+{eq})"),
+      O("8", "Rebalance: buy (+) / sell (−) bonds", "wb*(v*(1+we*eq+wb*max(-1,-dur*dy))-w)-v*wb*(1+max(-1,-dur*dy))", "currency", "={wb}*({v}*(1+{we}*{eq}+{wb}*MAX(-1,-{dur}*{dy}))-{w})-{v}*{wb}*(1+MAX(-1,-{dur}*{dy}))")],
+     "Stocks × market change + bonds × (−duration × rate change, no worse than −100%); cash unchanged",
      "Deterministic what-if: the immediate effect of a market move you specify on a stock/bond/cash mix.",
      "stress test scenario market decline crash rates allocation 60/40 shock what if", common=True,
      rules=[R("we+wb", "<=", "1", "Stocks and bonds can't exceed 100%; the rest is cash."),
-            R("w", "<=", "v*(1+we*eq+wb*(-dur*dy))", "The withdrawal is larger than the portfolio after the scenario.")],
-     assumptions="An instantaneous, user-specified shock, not a forecast. Bond prices move by −duration × rate change (a first-order approximation that ignores convexity, coupon income and credit spreads). Cash is unaffected. Rebalancing restores the target stock and bond weights after the withdrawal, with the remainder in cash.",
+            R("w", "<=", "v*(1+we*eq+wb*max(-1,-dur*dy))", "The withdrawal is larger than the portfolio after the scenario.")],
+     assumptions="An instantaneous, user-specified shock, not a forecast. Bond prices move by −duration × rate change (a first-order approximation that ignores convexity, coupon income and credit spreads), capped so a bond holding can lose at most its full value; a move that large is outside what the approximation describes. Cash is unaffected. Rebalancing restores the target stock and bond weights after the withdrawal, with the remainder in cash.",
      interpretation="This shows what happens if the scenario you enter occurs. It says nothing about how likely that scenario is. For probabilities, use the Monte Carlo tools.")
 
 calc("monte_carlo", "Monte Carlo withdrawal test", RET,

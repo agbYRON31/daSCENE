@@ -18,6 +18,10 @@ public enum Projections {
         }
     }
 
+    /// Money compared to the cent: a shortfall only if at least one more cent is needed than is there.
+    static func cents(_ x: Double) -> Double { (x * 100 + 0.5).rounded(.down) }
+    static func shortOf(_ need: Double, _ have: Double) -> Bool { cents(need) > cents(have) }
+
     static func retirement(_ v: [String: Double]) -> ProjectionResult {
         let a0 = Int(v["age"]!), ar = Int(v["retire"]!), ae = Int(v["plan"]!)
         let c = v["c"]!, cg = v["cg"]!, rpre = v["rpre"]!, rpost = v["rpost"]!
@@ -40,8 +44,8 @@ public enum Projections {
                 let oth = (age >= ar && Double(age) >= oage) ? other * pow(1 + infl, t) : 0.0
                 var w = max(0.0, need - oth) / keep   // grossed up so spending after tax is met
                 if w > start + contrib {
+                    if shortOf(w, start + contrib) && depletion < 0 { depletion = Double(age) }
                     w = start + contrib
-                    if depletion < 0 { depletion = Double(age) }
                 }
                 if age == ar { firstW = w }
                 let r = age < ar ? rpre : rpost
@@ -103,11 +107,11 @@ public enum Projections {
             for _ in 0..<years {
                 let z = rng.normal()
                 if !failed {
-                    if bal < w {
+                    if shortOf(w, bal) {
                         bal = 0
                         failed = true
                     } else {
-                        bal -= w
+                        bal = max(0.0, bal - w)
                         bal = max(0.0, bal * (1 + mean + sd * z))
                         w *= 1 + infl
                     }
@@ -159,7 +163,7 @@ public enum Projections {
                         let need = age >= ar ? spend * pow(1 + infl, t) : 0.0
                         let oth = (age >= ar && Double(age) >= oage) ? other * pow(1 + infl, t) : 0.0
                         let w = max(0.0, need - oth) / keep
-                        if w > bal + contrib {
+                        if shortOf(w, bal + contrib) {
                             bal = 0
                             failed = true
                         } else {

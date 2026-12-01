@@ -298,6 +298,23 @@ func evalCalc(_ id: String, _ inputs: [String: String]) -> Evaluation? { engine.
 expect(evalCalc("fv_lump", ["p": "100000", "r": "0", "n": "30"])?.outputs.first?.value == 100_000, "0% growth leaves the amount unchanged")
 expect(evalCalc("fv_lump", ["p": "abc", "r": "7", "n": "20"])?.fieldErrors["p"] != nil, "non-numeric input is rejected")
 expect(evalCalc("fv_lump", ["p": "", "r": "7", "n": "20"])?.isComplete == false, "blank input produces no result")
+// Regression cases from a live test report.
+func outValue(_ id: String, _ inputs: [String: String], _ o: String = "0") -> Double? { evalCalc(id, inputs)?.outputs.first { $0.id == o }?.value }
+let retiree = ["age": "65", "retire": "65", "plan": "66", "c": "0", "cg": "0", "rpre": "0", "rpost": "0", "spend": "68000",
+               "infl": "0", "other": "0", "oage": "65", "wtax": "32"]
+for (bal, ok) in [("99999.99", 0.0), ("100000", 1.0), ("100000.01", 1.0)] {
+    expect(outValue("retirement_mc", retiree.merging(["bal": bal, "sd": "0", "sims": "100", "seed": "1"]) { $1 }) == ok, "retirement_mc success with " + bal)
+    expect(outValue("retirement_timeline", retiree.merging(["bal": bal]) { $1 }, "3") == (ok == 1 ? -1 : 65), "retirement_timeline depletion with " + bal)
+}
+for id in ["retirement_timeline", "retirement_mc"] {
+    let e = evalCalc(id, ["age": "45", "retire": "65", "plan": "55", "bal": "100000", "c": "10000", "cg": "0", "rpre": "0", "rpost": "0", "spend": "0",
+                          "infl": "0", "other": "0", "oage": "65", "wtax": "0", "sd": "0", "sims": "100", "seed": "1"])
+    expect(e?.ruleErrors.isEmpty == false, id + " rejects retirement after the plan ends")
+}
+let stress = ["v": "100000", "we": "80", "wb": "20", "eq": "0", "dy": "10", "dur": "20", "infl": "0", "w": "0"]
+expect(outValue("portfolio_stress", stress, "1") == -20000, "stress: bond loss capped at the holding")
+expect(outValue("portfolio_stress", stress, "6").map { abs($0 - 1) < 1e-12 } == true, "stress: stock weight is 100%, not 133%")
+expect(outValue("savings_needed", ["g": "20000", "p": "10000", "r": "0", "n": "5"]) == 2000, "savings goal at 0% = 2,000 a year")
 expect(evalCalc("cagr", ["s": "0", "e": "100", "n": "5"])?.fieldErrors["s"] != nil, "CAGR rejects a zero starting value")
 expect(evalCalc("years_to_goal", ["p": "0", "c": "0", "g": "100", "r": "5"])?.outputs.first?.error != nil, "impossible goal shows an error, not a number")
 expect(evalCalc("longevity", ["b": "1000000", "w": "30000", "r": "5"])?.ruleErrors.isEmpty == false, "withdrawals below the return never deplete (rule)")

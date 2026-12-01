@@ -958,7 +958,7 @@
     "unit": "%",
     "example": "6",
     "hint": "Enter 7 for 7%, or type 7%.",
-    "min": 0.0001
+    "min": -0.99
    },
    {
     "id": "n",
@@ -973,7 +973,7 @@
    {
     "id": "0",
     "label": "Required annual savings",
-    "expression": "max(0,(g-p*(1+r)^n)*r/((1+r)^n-1))",
+    "expression": "if(r==0,max(0,(g-p)/n),max(0,(g-p*(1+r)^n)*r/((1+r)^n-1)))",
     "format": "currency",
     "excel": "=MAX(0,-PMT({r},{n},-{p},{g}))",
     "expected": 14106.873430323694
@@ -981,13 +981,13 @@
    {
     "id": "1",
     "label": "Monthly equivalent (÷12)",
-    "expression": "max(0,(g-p*(1+r)^n)*r/((1+r)^n-1))/12",
+    "expression": "if(r==0,max(0,(g-p)/n),max(0,(g-p*(1+r)^n)*r/((1+r)^n-1)))/12",
     "format": "currency",
     "excel": "=MAX(0,-PMT({r},{n},-{p},{g}))/12",
     "expected": 1175.572785860308
    }
   ],
-  "math": "(Goal − current × (1+r)^n) × r ÷ ((1+r)^n − 1)",
+  "math": "(Goal − current × (1+r)^n) × r ÷ ((1+r)^n − 1); at a 0% return, (goal − current) ÷ years",
   "summary": "Level end-of-year saving that closes the gap between what you have and a goal.",
   "aliases": "sinking fund how much to save",
   "acronym": "",
@@ -996,10 +996,10 @@
   "excelNotes": "Enter percentages in Excel as 7% or 0.07. Excel's PV/FV/PMT treat money paid out as negative, so some formulas carry a minus sign to show a positive result.",
   "rules": [
    {
-    "left": "r",
+    "left": "n",
     "relation": ">",
     "right": "0",
-    "message": "Return must be greater than zero."
+    "message": "Years must be more than zero."
    }
   ],
   "common": false,
@@ -2724,6 +2724,12 @@
     "message": "Retirement age can't be before current age."
    },
    {
+    "left": "retire",
+    "relation": "<=",
+    "right": "plan",
+    "message": "Retirement age must be no later than the plan's end age."
+   },
+   {
     "left": "plan-age",
     "relation": "<=",
     "right": "100",
@@ -3009,6 +3015,12 @@
     "relation": ">=",
     "right": "age",
     "message": "Retirement age can't be before current age."
+   },
+   {
+    "left": "retire",
+    "relation": "<=",
+    "right": "plan",
+    "message": "Retirement age must be no later than the plan's end age."
    },
    {
     "left": "plan-age",
@@ -3455,73 +3467,73 @@
    {
     "id": "1",
     "label": "Change in bond holdings",
-    "expression": "v*wb*(-dur*dy)",
+    "expression": "v*wb*max(-1,-dur*dy)",
     "format": "currency",
-    "excel": "={v}*{wb}*(-{dur}*{dy})",
+    "excel": "={v}*{wb}*MAX(-1,-{dur}*{dy})",
     "expected": -48000.0
    },
    {
     "id": "2",
     "label": "Total change in value",
-    "expression": "v*we*eq+v*wb*(-dur*dy)",
+    "expression": "v*we*eq+v*wb*max(-1,-dur*dy)",
     "format": "currency",
-    "excel": "={v}*{we}*{eq}+{v}*{wb}*(-{dur}*{dy})",
+    "excel": "={v}*{we}*{eq}+{v}*{wb}*MAX(-1,-{dur}*{dy})",
     "expected": -288000.0
    },
    {
     "id": "3",
     "label": "Total change (%)",
-    "expression": "we*eq+wb*(-dur*dy)",
+    "expression": "we*eq+wb*max(-1,-dur*dy)",
     "format": "percent",
-    "excel": "={we}*{eq}+{wb}*(-{dur}*{dy})",
+    "excel": "={we}*{eq}+{wb}*MAX(-1,-{dur}*{dy})",
     "expected": -0.144
    },
    {
     "id": "4",
     "label": "Value after the scenario and withdrawal",
-    "expression": "v*(1+we*eq+wb*(-dur*dy))-w",
+    "expression": "v*(1+we*eq+wb*max(-1,-dur*dy))-w",
     "format": "currency",
-    "excel": "={v}*(1+{we}*{eq}+{wb}*(-{dur}*{dy}))-{w}",
+    "excel": "={v}*(1+{we}*{eq}+{wb}*MAX(-1,-{dur}*{dy}))-{w}",
     "expected": 1712000.0
    },
    {
     "id": "5",
     "label": "Purchasing power after inflation",
-    "expression": "(v*(1+we*eq+wb*(-dur*dy))-w)/(1+infl)",
+    "expression": "(v*(1+we*eq+wb*max(-1,-dur*dy))-w)/(1+infl)",
     "format": "currency",
-    "excel": "=({v}*(1+{we}*{eq}+{wb}*(-{dur}*{dy}))-{w})/(1+{infl})",
+    "excel": "=({v}*(1+{we}*{eq}+{wb}*MAX(-1,-{dur}*{dy}))-{w})/(1+{infl})",
     "expected": 1662135.922330097
    },
    {
     "id": "6",
     "label": "Stock weight after the move",
-    "expression": "v*we*(1+eq)/(v*(1+we*eq+wb*(-dur*dy)))",
+    "expression": "v*we*(1+eq)/(v*(1+we*eq+wb*max(-1,-dur*dy)))",
     "format": "percent",
-    "excel": "={v}*{we}*(1+{eq})/({v}*(1+{we}*{eq}+{wb}*(-{dur}*{dy})))",
+    "excel": "={v}*{we}*(1+{eq})/({v}*(1+{we}*{eq}+{wb}*MAX(-1,-{dur}*{dy})))",
     "expected": 0.5607476635514018
    },
    {
     "id": "7",
     "label": "Rebalance: buy (+) / sell (−) stocks",
-    "expression": "we*(v*(1+we*eq+wb*(-dur*dy))-w)-v*we*(1+eq)",
+    "expression": "we*(v*(1+we*eq+wb*max(-1,-dur*dy))-w)-v*we*(1+eq)",
     "format": "currency",
-    "excel": "={we}*({v}*(1+{we}*{eq}+{wb}*(-{dur}*{dy}))-{w})-{v}*{we}*(1+{eq})",
+    "excel": "={we}*({v}*(1+{we}*{eq}+{wb}*MAX(-1,-{dur}*{dy}))-{w})-{v}*{we}*(1+{eq})",
     "expected": 67200.0
    },
    {
     "id": "8",
     "label": "Rebalance: buy (+) / sell (−) bonds",
-    "expression": "wb*(v*(1+we*eq+wb*(-dur*dy))-w)-v*wb*(1-dur*dy)",
+    "expression": "wb*(v*(1+we*eq+wb*max(-1,-dur*dy))-w)-v*wb*(1+max(-1,-dur*dy))",
     "format": "currency",
-    "excel": "={wb}*({v}*(1+{we}*{eq}+{wb}*(-{dur}*{dy}))-{w})-{v}*{wb}*(1-{dur}*{dy})",
+    "excel": "={wb}*({v}*(1+{we}*{eq}+{wb}*MAX(-1,-{dur}*{dy}))-{w})-{v}*{wb}*(1+MAX(-1,-{dur}*{dy}))",
     "expected": -67200.0
    }
   ],
-  "math": "Stocks × market change + bonds × (−duration × rate change); cash unchanged",
+  "math": "Stocks × market change + bonds × (−duration × rate change, no worse than −100%); cash unchanged",
   "summary": "Deterministic what-if: the immediate effect of a market move you specify on a stock/bond/cash mix.",
   "aliases": "stress test scenario market decline crash rates allocation 60/40 shock what if",
   "acronym": "",
-  "assumptions": "An instantaneous, user-specified shock, not a forecast. Bond prices move by −duration × rate change (a first-order approximation that ignores convexity, coupon income and credit spreads). Cash is unaffected. Rebalancing restores the target stock and bond weights after the withdrawal, with the remainder in cash.",
+  "assumptions": "An instantaneous, user-specified shock, not a forecast. Bond prices move by −duration × rate change (a first-order approximation that ignores convexity, coupon income and credit spreads), capped so a bond holding can lose at most its full value; a move that large is outside what the approximation describes. Cash is unaffected. Rebalancing restores the target stock and bond weights after the withdrawal, with the remainder in cash.",
   "interpretation": "This shows what happens if the scenario you enter occurs. It says nothing about how likely that scenario is. For probabilities, use the Monte Carlo tools.",
   "excelNotes": "Enter percentages in Excel as 7% or 0.07. Excel's PV/FV/PMT treat money paid out as negative, so some formulas carry a minus sign to show a positive result.",
   "rules": [
@@ -3534,7 +3546,7 @@
    {
     "left": "w",
     "relation": "<=",
-    "right": "v*(1+we*eq+wb*(-dur*dy))",
+    "right": "v*(1+we*eq+wb*max(-1,-dur*dy))",
     "message": "The withdrawal is larger than the portfolio after the scenario."
    }
   ],
