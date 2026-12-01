@@ -15,7 +15,8 @@ const PER_MINUTE = 10;        // calls per visitor per minute, per server instan
 const recent = new Map();     // ip -> [timestamps], in this instance's memory only
 
 function allowedOrigin(origin) {
-  return origin && (ORIGINS.has(origin) || /^http:\/\/localhost(:\d+)?$/.test(origin));
+  return origin && (ORIGINS.has(origin) || /^http:\/\/localhost(:\d+)?$/.test(origin)
+    || /^https:\/\/simplywealth-[a-z0-9-]+-agb14\.vercel\.app$/.test(origin)); // this project's preview deploys
 }
 function tooMany(ip) {
   const now = Date.now(), list = (recent.get(ip) || []).filter((t) => now - t < 60e3);
