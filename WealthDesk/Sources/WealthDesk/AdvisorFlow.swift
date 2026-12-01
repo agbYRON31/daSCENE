@@ -22,8 +22,11 @@ extension AppState {
     /// Opens the matching Client Mode tool with the numbers typed in this calculator.
     func presentToClient(_ calcID: String) {
         guard let p = AdvisorFlow.present[calcID] else { return }
+        // Dollar amounts go across as plain numbers ("1.2m" → "1,200,000") so the client's money boxes
+        // show the same amount the calculator used.
+        let dollars = Set(calculator(calcID)?.fields.filter { $0.unit == "$" }.map(\.id) ?? [])
         for (k, v) in session.working[calcID] ?? [:] where !v.trimmingCharacters(in: .whitespaces).isEmpty {
-            session.working[p.key, default: [:]][k] = v
+            session.working[p.key, default: [:]][k] = dollars.contains(k) ? Engine.amountText(v) : v
         }
         showClient(p.tool)
     }

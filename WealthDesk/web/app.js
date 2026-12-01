@@ -647,7 +647,11 @@ const PRESENT = {
 };
 function presentToClient(calc, vals) {
   const p = PRESENT[calc.id];
-  const typed = Object.fromEntries(Object.entries(vals).filter(([, v]) => String(v ?? "").trim() !== ""));
+  // Dollar amounts go across as plain numbers ("1.2m" → "1200000") so the client's money boxes,
+  // which keep only digits, show the same amount the calculator used.
+  const unit = (id) => calc.fields.find((f) => f.id === id)?.unit;
+  const typed = Object.fromEntries(Object.entries(vals).filter(([, v]) => String(v ?? "").trim() !== "")
+    .map(([k, v]) => [k, unit(k) === "$" ? Engine.amountText(v) : v]));
   S.client[p.key] = { ...(S.client[p.key] || {}), ...typed };
   location.hash = `#/client/${p.tool}`;
 }
@@ -1615,7 +1619,7 @@ const TOOLS = [
 ];
 
 const raw = (key, id) => S.client[key]?.[id] ?? "";
-const setRaw = (key, id, v) => { (S.client[key] ||= {})[id] = v; };
+const setRaw = (key, id, v) => { const o = (S.client[key] ||= {}); o[id] = v; if (id !== "_sample") delete o._sample; };
 
 function clientRun(key, calcID, fields, overrides = {}) {
   const calc = engine.calculator(calcID);
@@ -1757,7 +1761,7 @@ function moneyBox(key, id, label, suffix, on, autofocus) {
     const dec = dot < 0 ? "" : "." + clean.slice(dot + 1).replace(/\./g, "").slice(0, 2);
     return (intPart ? Number(intPart).toLocaleString("en-US") : (dec ? "0" : "")) + dec;
   };
-  const input = h("input", { type: "text", id: fid, inputmode: "decimal", autocomplete: "off", placeholder: "0", value: fmt(String(raw(key, id))),
+  const input = h("input", { type: "text", id: fid, inputmode: "decimal", autocomplete: "off", placeholder: "0", value: fmt(/[kmb]/i.test(String(raw(key, id))) ? Engine.amountText(raw(key, id)) : String(raw(key, id))),
     oninput: () => {
       const caretDigits = input.value.slice(0, input.selectionStart ?? input.value.length).replace(/[^0-9.]/g, "").length;
       const v = fmt(input.value);
@@ -1867,6 +1871,7 @@ function growthTool(tool) {
     }
     return [
       eyebrow,
+      raw(GKEY, "_sample") ? h("p", { class: "sample-note", text: "Sample numbers for a demo. Drag the Years slider or change any amount to see what changes." }) : null,
       h("p", { class: "answer-head" }, head),
       h("p", { class: "answer-sub" }, sub),
       agrees ? growthChart(sim) : h("p", { class: "note", text: "The month-by-month chart is unavailable for these inputs." }),
@@ -2349,8 +2354,16 @@ function socialSecurityTool(tool) {
 
 const ADVISOR_PAGES = { roro: roroPage, markets: marketsPage, stock: stockPage, calculators: calculatorsPage, calculator: padPage, scenarios: scenariosPage, history: historyPage };
 
+// The landing page's "Try a client scenario": a labeled sample in "How much could I save?".
+const SAMPLE = { "client.growth": { p: "50,000", m: "500", r: "6", y: "20", wd: "", infl: "" } };
 function route() {
-  const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean).map(decodeURIComponent);
+  const [path, query] = location.hash.split("?");
+  if (query === "sample" && path === "#/client/growth") {
+    S.client["client.growth"] = { ...SAMPLE["client.growth"], _sample: "1" };
+    location.replace(path);
+    return;
+  }
+  const parts = path.replace(/^#\/?/, "").split("/").filter(Boolean).map(decodeURIComponent);
   const [mode, sub] = parts;
   if (mode === "calc") { location.replace("#/advisor/calculator"); return; }
   if (mode === "advisor") {

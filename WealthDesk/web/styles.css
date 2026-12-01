@@ -623,6 +623,7 @@ h1.large, .calc-head h1, h1.serif { font-size: 24px; }
 .gscale { display: flex; justify-content: space-between; font-size: 12px; color: var(--tertiary); font-variant-numeric: tabular-nums; }
 .link.addwd { padding: 14px 0; font-weight: 600; font-size: 15px; text-align: left; color: var(--accent-text); }
 .link.quiet { padding: 8px 0 0; font-size: 13px; color: var(--secondary); text-align: left; }
+.sample-note { margin: 0 0 6px; padding: 8px 12px; background: var(--fill-2); border-radius: 2px; font-size: 14px; color: var(--secondary); }
 .answer-head { font: 400 40px/1.12 var(--serif); letter-spacing: -.015em; margin: 4px 0 0; text-wrap: balance; font-variant-numeric: lining-nums; }
 .answer-sub { font-size: 18px; color: var(--secondary); margin: 2px 0 0; max-width: 48ch; }
 .answer-sub strong { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
