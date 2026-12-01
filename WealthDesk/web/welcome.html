@@ -63,7 +63,7 @@
     header { border-bottom: 1px solid var(--hair); }
     header .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
     .wordmark { font: 400 20px/1 var(--serif); color: var(--text); text-decoration: none; }
-    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 11px 20px; border-radius: 9px; font: 600 16px/1 var(--font);
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 11px 20px; border-radius: 3px; font: 600 16px/1 var(--font);
       text-decoration: none; border: 1px solid transparent; white-space: nowrap; }
     .btn.primary { background: var(--accent); color: var(--on-accent); }
     .btn.primary:hover { filter: brightness(1.08); }
@@ -79,7 +79,7 @@
     .ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 
     .film { padding-block: 24px 72px; }
-    .film video { width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; background: #000; box-shadow: 0 0 0 1px var(--shot-edge), 0 24px 60px -20px rgba(0, 0, 0, .35); }
+    .film video { width: 100%; aspect-ratio: 16 / 9; border-radius: 2px; background: #000; outline: 1px solid var(--shot-edge); }
     .film figcaption { text-align: center; color: var(--secondary); font-size: 14.5px; margin-top: 12px; }
 
     .feature { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: center; padding-block: 56px; border-top: 1px solid var(--hair); }
@@ -90,16 +90,17 @@
     .feature ul { margin: 12px 0 0; padding: 0; list-style: none; }
     .feature li { padding: 9px 0; border-top: 1px solid var(--hair); }
     .feature li:last-child { border-bottom: 1px solid var(--hair); }
-    .shot { border-radius: 10px; box-shadow: 0 0 0 1px var(--shot-edge), 0 18px 44px -18px rgba(0, 0, 0, .4); width: 100%; height: auto; }
+    .shot { border-radius: 2px; outline: 1px solid var(--shot-edge); width: 100%; height: auto; }
 
     .privacy { border-top: 1px solid var(--hair); padding-block: 56px; }
     .privacy h2, .pilot h2 { font: 400 clamp(26px, 3.2vw, 34px)/1.15 var(--serif); margin: 0 0 26px; letter-spacing: -.01em; }
-    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-    .grid3 h3 { font: 600 18px/1.3 var(--font); margin: 0 0 6px; }
-    .grid3 p { margin: 0; color: var(--secondary); font-size: 16px; }
-
+    .ledger { margin: 0; border-top: 1px solid var(--text); }
+    .ledger div { display: grid; grid-template-columns: 220px 1fr; gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--hair); }
+    .ledger dt { font-weight: 600; }
+    .ledger dd { margin: 0; color: var(--secondary); max-width: 46em; }
+    
     .pilot { padding-block: 56px 64px; border-top: 1px solid var(--hair); }
-    .pilot .card { background: var(--surface); border: 1px solid var(--hair); border-radius: 14px; padding: 36px; display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: center; }
+    .pilot .card { border-top: 2px solid var(--text); padding-top: 28px; display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: start; }
     .pilot h2 { margin-bottom: 10px; }
     .pilot p { margin: 0 0 8px; color: var(--secondary); }
     .pilot .note { font-size: 14.5px; }
@@ -107,15 +108,17 @@
 
     footer { border-top: 1px solid var(--hair); padding-block: 28px 48px; color: var(--secondary); font-size: 13.5px; }
     footer p { margin: 0 0 8px; max-width: 62em; }
+    footer .links { margin-top: 14px; }
+    footer .links a { color: var(--text); }
 
     @media (max-width: 820px) {
       .hero { padding-block: 48px 28px; }
       .feature, .feature.flip { grid-template-columns: 1fr; gap: 24px; padding-block: 40px; }
       .feature.flip .copy { order: 0; }
-      .grid3 { grid-template-columns: 1fr; gap: 22px; }
-      .pilot .card { grid-template-columns: 1fr; padding: 24px; }
+      .ledger div { grid-template-columns: 1fr; gap: 4px; }
+      .pilot .card { grid-template-columns: 1fr; }
       .film { padding-block-end: 48px; }
-      .film video { border-radius: 10px; }
+      .film video { border-radius: 2px; }
     }
     @media (max-width: 480px) {
       .wrap { padding-inline: 16px; }
@@ -184,18 +187,18 @@
           <li>FRED: 18 economic, rate and credit series</li>
           <li>Yahoo Finance: 42 delayed closing prices</li>
         </ul>
-        <p style="margin-top:12px">It's a structured summary of conditions, not a forecast or a recommendation.</p>
+        <p style="margin-top:12px">Use it as context for the conversation. The model hasn't been tested as a predictor of returns.</p>
       </div>
       <img class="shot" src="media/roro_data.jpg" width="1400" height="875" loading="lazy" alt="RoRo Composite data status: where the data comes from, and every FRED and Yahoo Finance series with its latest date.">
     </section>
 
     <section class="wrap privacy" aria-labelledby="p-head">
       <h2 id="p-head">Private by design</h2>
-      <div class="grid3">
-        <div><h3>Nothing stored</h3><p>Inputs live in the browser tab's memory and are cleared when you close it. Saving a scenario or a PDF happens only when you choose to.</p></div>
-        <div><h3>Nothing sent</h3><p>Calculations run on your device. Nothing you type leaves the browser, except a ticker symbol you look up in Stock research.</p></div>
-        <div><h3>No accounts, no tracking</h3><p>No sign-up, no client records and no analytics. It isn't a CRM and doesn't ask for anyone's personal details.</p></div>
-      </div>
+      <dl class="ledger">
+        <div><dt>Nothing stored</dt><dd>Inputs live in the browser tab's memory and are cleared when you close it. Saving a scenario or a PDF happens only when you choose to.</dd></div>
+        <div><dt>Nothing sent</dt><dd>Calculations run on your device. Nothing you type leaves the browser, except a ticker symbol you look up in Stock research.</dd></div>
+        <div><dt>No accounts or tracking</dt><dd>No sign-up, no client records and no analytics. SimplyWealth doesn't ask for anyone's personal details. <a href="privacy.html">Privacy policy</a></dd></div>
+      </dl>
     </section>
 
     <section class="wrap pilot" aria-labelledby="pilot-head">
@@ -217,6 +220,7 @@
     <div class="wrap">
       <p>Educational calculations and hypothetical illustrations. Not investment, tax or legal advice, and not a recommendation or a prediction. Market data is delayed or latest published, never real-time.</p>
       <p>SimplyWealth is an independent application, not affiliated with or endorsed by Morgan Stanley. Don't enter real client information unless your firm has approved this tool for that use.</p>
+      <p class="links"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="https://docs.google.com/forms/d/e/1FAIpQLSd9pwNGDNPZE5okau1qjA346jg9yXmZCPUEXfle9TfNMwCfdw/viewform" target="_blank" rel="noopener">Feedback</a></p>
     </div>
   </footer>
 </body>

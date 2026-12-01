@@ -952,7 +952,7 @@ HINTS = {
 
 SRC = {
     "compound": {"title": "Investor.gov • Compound interest calculator", "url": "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator"},
-    "fees": {"title": "SEC • How fees and expenses affect your portfolio", "url": "https://www.sec.gov/investor/alerts/ib_investmentfees.pdf"},
+    "fees": {"title": "SEC Investor.gov • How Fees and Expenses Affect Your Investment Portfolio", "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/updated"},
     "brackets": {"title": "IRS • Federal income tax rates and brackets", "url": "https://www.irs.gov/filing/federal-income-tax-rates-and-brackets"},
     "capgains": {"title": "IRS • Topic 409, Capital gains and losses", "url": "https://www.irs.gov/taxtopics/tc409"},
     "states": {"title": "Tax Foundation • State Individual Income Tax Rates and Brackets, 2026 (state tables; official sources noted per state)", "url": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/"},

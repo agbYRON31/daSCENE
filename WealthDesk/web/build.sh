@@ -31,6 +31,7 @@ cp web/styles.css web/app.js web/engine.js web/scenario.js web/client_market.js 
 # The landing page is the site's front door (index.html, also at welcome.html); the app is app.html.
 cp web/welcome.html "$out/index.html"
 cp web/welcome.html "$out/welcome.html"
+cp web/privacy.html web/terms.html web/legal.css "$out/"
 cp web/index.html "$out/app.html"
 cp Resources/catalog.json Resources/taxdata.json Resources/statetax.json "$out/data/"
 cp -R web/media "$out/media"
