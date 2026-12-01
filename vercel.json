@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "",
+  "installCommand": "npm ci",
   "buildCommand": "bash WealthDesk/web/build.sh",
   "outputDirectory": "WealthDesk/dist/web",
   "rewrites": [
