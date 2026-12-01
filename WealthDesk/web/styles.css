@@ -193,6 +193,8 @@ input:focus, select:focus, textarea:focus { outline: 3px solid var(--accent-18);
 .modecard p { margin: 0; color: var(--secondary); flex: 1; }
 .modecard .go { color: var(--accent-text); font-weight: 650; display: flex; align-items: center; gap: 6px; }
 .start .privacy { display: flex; gap: 8px; align-items: center; justify-content: center; color: var(--secondary); font-size: 13.5px; }
+.start .tour-link { color: var(--accent-text); font-size: 15px; font-weight: 600; text-decoration: none; }
+.start .tour-link:hover { text-decoration: underline; }
 .start .legal { font-size: 12px; color: var(--secondary); max-width: 700px; margin: 6px auto 0; }
 
 /* ---------- Advisor home ---------- */

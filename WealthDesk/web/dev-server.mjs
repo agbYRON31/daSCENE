@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import handler from "../../api/stock.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url)), site = join(here, "..", "dist", "web");
-const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml" };
+const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".png": "image/png", ".mp4": "video/mp4" };
 const port = Number(process.argv[2] || process.env.PORT || 8766);
 createServer(async (req, res) => {
   // Without SEC_CONTACT the SEC's ticker list can't be fetched; locally, fall back to the companies

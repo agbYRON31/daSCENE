@@ -1,0 +1,36 @@
+name: Wealth Desk feedback
+description: Tell us how Wealth Desk worked for you, in a meeting or on your own.
+title: "Feedback: "
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for trying Wealth Desk. **This page is public.** Please leave out client names, account details and anything else that could identify a person.
+  - type: dropdown
+    id: role
+    attributes:
+      label: How did you use it?
+      options:
+        - With a client in a meeting
+        - On my own, preparing for a meeting
+        - Just exploring
+    validations:
+      required: true
+  - type: textarea
+    id: used
+    attributes:
+      label: Which tools did you open?
+      placeholder: e.g. Retirement timeline, Client Mode growth tool, Market Brief
+  - type: textarea
+    id: worked
+    attributes:
+      label: What worked?
+  - type: textarea
+    id: stuck
+    attributes:
+      label: Where did you get stuck, or what was missing?
+  - type: textarea
+    id: client
+    attributes:
+      label: Did the client view make sense to the client?
