@@ -8,6 +8,10 @@ const fail = (m) => { throw new EvalError(m); };
 // Swift's Double.rounded(): half away from zero.
 const roundHalfAway = (x) => (x < 0 ? -Math.round(-x) : Math.round(x));
 const trunc = Math.trunc;
+// Money compared to the cent: a withdrawal is a shortfall only if it needs at least one more cent than
+// is there. Floating-point noise ($100,000.00000000001 vs $100,000) is not a shortfall.
+const cents = (x) => Math.floor(x * 100 + 0.5);
+const shortOf = (need, have) => cents(need) > cents(have);
 
 // ---------------------------------------------------------------------------
 // Special functions (erfc, lgamma) not built into JS
@@ -1013,7 +1017,7 @@ export const Projections = {
       const need = age >= ar ? spend * Math.pow(1 + infl, t) : 0;
       const oth = (age >= ar && age >= oage) ? other * Math.pow(1 + infl, t) : 0;
       let w = Math.max(0, need - oth) / keep;   // grossed up so spending after tax is met
-      if (w > start + contrib) { w = start + contrib; if (depletion < 0) depletion = age; }
+      if (w > start + contrib) { if (shortOf(w, start + contrib) && depletion < 0) depletion = age; w = start + contrib; }
       if (age === ar) firstW = w;
       const r = age < ar ? rpre : rpost;
       const base = start + contrib - w, end = base * (1 + r);
@@ -1038,8 +1042,8 @@ export const Projections = {
       for (let y = 0; y < years; y++) {
         const z = rng.normal();
         if (!failed) {
-          if (bal < w) { bal = 0; failed = true; }
-          else { bal -= w; bal = Math.max(0, bal * (1 + mean + sd * z)); w *= 1 + infl; }
+          if (shortOf(w, bal)) { bal = 0; failed = true; }
+          else { bal = Math.max(0, bal - w); bal = Math.max(0, bal * (1 + mean + sd * z)); w *= 1 + infl; }
         }
         path[y] = bal;
       }
@@ -1076,7 +1080,7 @@ export const Projections = {
           const need = age >= ar ? spend * Math.pow(1 + infl, t) : 0;
           const oth = (age >= ar && age >= oage) ? other * Math.pow(1 + infl, t) : 0;
           const w = Math.max(0, need - oth) / keep;
-          if (w > bal + contrib) { bal = 0; failed = true; }
+          if (shortOf(w, bal + contrib)) { bal = 0; failed = true; }
           else { const m = age < ar ? rpre : rpost; bal = Math.max(0, (bal + contrib - w) * (1 + m + sd * z)); }
         }
         path[t] = bal;

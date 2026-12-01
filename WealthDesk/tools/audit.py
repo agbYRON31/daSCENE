@@ -25,6 +25,7 @@ import math
 import os
 import statistics as st
 import sys
+from decimal import Decimal, ROUND_HALF_UP
 from fractions import Fraction
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -33,6 +34,11 @@ spec = importlib.util.spec_from_file_location("build_catalog", os.path.join(HERE
 bc = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(bc)
 CATALOG = {c["id"]: c for c in json.load(open(os.path.join(ROOT, "Resources", "catalog.json")))}
+
+
+def to_cent(x):
+    """Rounds money to the cent with exact decimal arithmetic (half up), independent of the engines."""
+    return Decimal(repr(float(x))).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
 
 
 class V(dict):
@@ -394,7 +400,8 @@ def _(v):
 ind("fv_monthly", "Month-by-month simulation", cases=[dict(r=0.0), dict(r=-0.06), dict(y=50)])(
     lambda v: [accumulate(v.p, v.m, v.r / 12, v.y * 12), v.p + v.m * 12 * v.y])
 ind("pv_goal", SOLVE, cases=[dict(r=0.0), dict(n=60)])(lambda v: [bisect(lambda x: grow(x, v.r, v.n) - v.g, 0, v.g * 1e3 + 1)])
-@ind("savings_needed", "Bisection on a year-by-year simulation", cases=[dict(p=0.0), dict(n=45), dict(p=900000.0)])
+@ind("savings_needed", "Bisection on a year-by-year simulation", cases=[dict(p=0.0), dict(n=45), dict(p=900000.0),
+     dict(g=20000.0, p=10000.0, r=0.0, n=5.0), dict(r=0.0), dict(r=-0.02)])
 def _(v):
     c = max(0.0, bisect(lambda c: accumulate(v.p, c, v.r, v.n) - v.g, -1e9, 1e9))
     return [c, c / 12]
@@ -491,8 +498,9 @@ def timeline(v):
         # Gross withdrawal g must satisfy g − rate·g = spending gap.
         draw = max(0.0, need - income) / (1 - rate)
         if draw > bal + add:
+            if to_cent(draw) > to_cent(bal + add):   # short by at least a cent
+                dep = float(age) if dep < 0 else dep
             draw = bal + add
-            dep = float(age) if dep < 0 else dep
         if age == int(v.retire):
             first = draw
         bal = (bal + add - draw) * (1 + (v.rpre if working else v.rpost))
@@ -533,11 +541,12 @@ def _(v):
     stock_part = sum(w[0] * w[j] * cov[0][j] for j in range(2))
     return [math.sqrt(var), v.v * math.sqrt(var), stock_part / var if var > 0 else 0.0]
 @ind("portfolio_stress", "Position-by-position accounting", cases=[
-    dict(we=0.4, wb=0.6), dict(eq=-0.5), dict(eq=0.25, dy=-0.02), dict(we=0.5, wb=0.3, w=100000.0), dict(we=1.0, wb=0.0), dict(we=0.0, wb=0.0), dict(dy=0.0, infl=0.0)])
+    dict(we=0.4, wb=0.6), dict(eq=-0.5), dict(eq=0.25, dy=-0.02), dict(we=0.5, wb=0.3, w=100000.0), dict(we=1.0, wb=0.0), dict(we=0.0, wb=0.0), dict(dy=0.0, infl=0.0),
+    dict(we=0.8, wb=0.2, eq=0.0, dur=20.0, dy=0.10, w=0.0), dict(we=0.8, wb=0.2, eq=0.0, dur=10.0, dy=0.10, w=0.0)])
 def _(v):
     stocks, bonds = v.v * v.we, v.v * v.wb
     cash = v.v - stocks - bonds
-    s2, b2 = stocks * (1 + v.eq), bonds * (1 - v.dur * v.dy)
+    s2, b2 = stocks * (1 + v.eq), max(0.0, bonds * (1 - v.dur * v.dy))   # a holding can't go below zero
     total = s2 + b2 + cash
     after = total - v.w
     return [s2 - stocks, b2 - bonds, total - v.v, (total - v.v) / v.v, after, after / (1 + v.infl), s2 / total, v.we * after - s2, v.wb * after - b2]
@@ -917,16 +926,23 @@ def custom_checks():
     def check(name, ok, detail=""):
         out.append((name, bool(ok), detail))
 
+    # Retirement success is decided to the cent: $68,000 after a 32% tax needs exactly $100,000.
+    for bal, want in ((99999.99, 0.0), (100000.0, 1.0), (100000.01, 1.0)):
+        v = V(age=65, retire=65, plan=66, bal=bal, c=0.0, cg=0.0, rpre=0.0, rpost=0.0, sd=0.0, spend=68000.0, infl=0.0,
+              other=0.0, oage=65, sims=100.0, seed=1.0, wtax=0.32)
+        got = app_eval(CATALOG["retirement_mc"], v)[0]
+        check(f"Retirement success with {bal:,.2f} for a 100,000 need", got == want, f"{got} vs {want}")
+
     mc, rmc = CATALOG["monte_carlo"], CATALOG["retirement_mc"]
     # 1. With zero volatility the simulation must equal a plain deterministic projection.
     for label, over in (("sustainable", dict(w=60000.0)), ("depleting", dict(w=200000.0))):
         v = example_inputs(mc); v.update(sd=0.0, sims=200.0, **over)
         bal, w, ok = v.bal, v.w, True
         for _ in range(int(v.years)):
-            if bal < w:
+            if to_cent(bal) < to_cent(w):
                 bal, ok = 0.0, False
                 break
-            bal = (bal - w) * (1 + v.mean)
+            bal = max(0.0, bal - w) * (1 + v.mean)
             w *= 1 + v.infl
         got = app_eval(mc, v)
         want = [1.0 if ok else 0.0, bal, bal, bal]

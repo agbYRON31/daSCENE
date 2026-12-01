@@ -101,6 +101,28 @@ for (const t of taxData.tables) {
   }
 }
 
+// Regression cases from a live test report.
+const outOf = (id, inputs, o = "0") => { const c = engine.calculator(id), ev = engine.evaluate(c, inputs); return { v: ev.outputs.find((x) => x.id === o)?.value, ev }; };
+const retiree = { age: "65", retire: "65", plan: "66", c: "0", cg: "0", rpre: "0", rpost: "0", spend: "68000", infl: "0", other: "0", oage: "65", wtax: "32" };
+// 1. $68,000 after a 32% tax needs exactly $100,000: compared to the cent, not to floating-point noise.
+for (const [bal, ok] of [["99999.99", 0], ["100000", 1], ["100000.01", 1]]) {
+  expect(outOf("retirement_mc", { ...retiree, bal, sd: "0", sims: "100", seed: "1" }).v === ok, "retirement_mc success with " + bal);
+  expect(outOf("retirement_timeline", { ...retiree, bal }, "3").v === (ok ? -1 : 65), "retirement_timeline depletion with " + bal);
+}
+// 2. A retirement age after the end of the plan is rejected rather than reporting an unsimulated balance.
+for (const id of ["retirement_timeline", "retirement_mc"]) {
+  const { ev } = outOf(id, { age: "45", retire: "65", plan: "55", bal: "100000", c: "10000", cg: "0", rpre: "0", rpost: "0", spend: "0", infl: "0", other: "0", oage: "65", wtax: "0", sd: "0", sims: "100", seed: "1" });
+  expect(ev.ruleErrors.length > 0, id + " rejects retirement after the plan ends");
+}
+// 3. A bond holding can lose at most its full value.
+{
+  const s = { v: "100000", we: "80", wb: "20", eq: "0", dy: "10", dur: "20", infl: "0", w: "0" };
+  expect(outOf("portfolio_stress", s, "1").v === -20000, "stress: bond loss capped at the holding");
+  expect(Math.abs(outOf("portfolio_stress", s, "6").v - 1) < 1e-12, "stress: stock weight is 100%, not 133%");
+}
+// 4. Savings goal at a 0% return.
+expect(outOf("savings_needed", { g: "20000", p: "10000", r: "0", n: "5" }).v === 2000, "savings goal at 0% = 2,000 a year");
+
 // Present to client: suffixed dollar amounts reach the client's money boxes as the same number.
 expect(Engine.amountText("1.2m") === "1200000", "amountText 1.2m");
 expect(Engine.amountText("100k") === "100000", "amountText 100k");
