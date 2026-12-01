@@ -1,6 +1,6 @@
 // AI text (Vercel function). Sends a short prompt to a model through the Vercel AI Gateway
-// and returns the reply. The key stays on the server: set AI_GATEWAY_API_KEY in the Vercel
-// project settings (locally it comes from .env.local).
+// and returns the reply. On Vercel the gateway signs in with the deployment's own OIDC token;
+// locally (or to override that) set AI_GATEWAY_API_KEY, e.g. in .env.local.
 //   POST /api/ai   body: { "prompt": "..." }   ->   { "text": "..." }
 // Guardrails, since every call costs money: only the site's own pages may call it, prompts and
 // replies are capped in length, and each visitor gets a small number of calls per minute.
@@ -48,7 +48,8 @@ export default async function handler(req, res) {
   }
   if (req.method !== "POST") return send(405, { error: "POST only." });
   if (!allowedOrigin(origin)) return send(403, { error: "Only the site's own pages can use this." });
-  if (!process.env.AI_GATEWAY_API_KEY) return send(503, { error: "AI isn't set up on the server (AI_GATEWAY_API_KEY)." });
+  // On Vercel the gateway can sign in with the deployment's own OIDC token, so the key is optional there.
+  if (!process.env.AI_GATEWAY_API_KEY && !process.env.VERCEL) return send(503, { error: "AI isn't set up on the server (AI_GATEWAY_API_KEY)." });
 
   const ip = String(req.headers["x-forwarded-for"] || req.socket?.remoteAddress || "?").split(",")[0].trim();
   if (tooMany(ip)) return send(429, { error: "Too many requests. Wait a minute and try again." });
