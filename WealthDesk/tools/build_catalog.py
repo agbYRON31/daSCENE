@@ -968,6 +968,8 @@ SRC = {
     "401k": {"title": "IRS • 401(k) contribution limits", "url": "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-401k-and-profit-sharing-plan-contribution-limits"},
     "ira": {"title": "IRS • IRA contribution limits", "url": "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-ira-contribution-limits"},
     "ss": {"title": "SSA • Benefit reduction for early retirement", "url": "https://www.ssa.gov/benefits/retirement/planner/agereduction.html"},
+    "ss_delay": {"title": "SSA • Delayed retirement credits", "url": "https://www.ssa.gov/benefits/retirement/planner/delayret.html"},
+    "ss_fra": {"title": "SSA • Full retirement age by year of birth", "url": "https://www.ssa.gov/benefits/retirement/planner/ageincrease.html"},
     "estate": {"title": "IRS • Estate tax", "url": "https://www.irs.gov/businesses/small-businesses-self-employed/estate-tax"},
     "treasury": {"title": "U.S. Treasury • Daily par yield curve rates", "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve"},
     "tbills": {"title": "TreasuryDirect • Treasury bills", "url": "https://www.treasurydirect.gov/marketable-securities/treasury-bills/"},
@@ -1257,6 +1259,47 @@ calc("ss_breakeven", "Social Security claiming break-even", RET,
             R("a2", ">", "a1", "Later benefit must exceed earlier benefit.")],
      assumptions="Ignores cost-of-living increases, taxes, investment returns on early benefits, and spousal or survivor benefits.",
      sources=["ss"])
+
+# Social Security retirement benefit at a chosen claiming age, from the benefit at full retirement
+# age (the primary insurance amount on the SSA statement). SSA's rules for people born 1943 or later:
+#   full retirement age 66 (born 1943–54), rising two months a year to 67 (born 1960 or later);
+#   claiming early: −5/9 of 1% for each of the first 36 months, −5/12 of 1% for each month beyond;
+#   claiming late: +2/3 of 1% a month (8% a year), with no further increase after age 70.
+SS_FRA = "if(b<=1954,792,if(b>=1960,804,792+2*(b-1954)))"     # full retirement age, in months
+SS_D = f"(c*12+cm-{SS_FRA})"                                    # months after (−: before) full retirement age
+SS_FACTOR = f"if({SS_D}<0,1-min(-{SS_D},36)*5/900-max(-{SS_D}-36,0)*5/1200,1+min({SS_D},840-{SS_FRA})/150)"
+
+
+def ss_excel(expr):
+    """The same formula with Excel's function names and {field} references."""
+    x = re.sub(r"\b(b|c|cm|pia)\b", r"{\1}", expr)
+    return "=" + x.replace("if(", "IF(").replace("min(", "MIN(").replace("max(", "MAX(")
+
+
+calc("ss_claiming", "Social Security benefit by claiming age", RET,
+     [F("b", "Year of birth", "x", "1962", min=1943, max=2010, integer=True,
+        hint="Four-digit year. Born on January 1? Use the year before: Social Security treats you as born in it."),
+      F("pia", "Monthly benefit at full retirement age", "$", "2400",
+        hint="The full-retirement-age amount on the Social Security statement (ssa.gov/myaccount)."),
+      F("c", "Claiming age (years)", "age", "62", min=62, max=70),
+      F("cm", "…and months", "count", "0", min=0, max=11, default="0",
+        hint="Extra months past the claiming age, 0 to 11.")],
+     [O("0", "Monthly benefit at this age", f"pia*{SS_FACTOR}", "currency", ss_excel(f"pia*{SS_FACTOR}")),
+      O("1", "Share of the full-retirement-age benefit", SS_FACTOR, "percent", ss_excel(SS_FACTOR)),
+      O("2", "Full retirement age", f"{SS_FRA}/12", "number", ss_excel(f"{SS_FRA}/12")),
+      O("3", "Months before (−) or after full retirement age", SS_D, "number", ss_excel(SS_D)),
+      O("4", "Yearly benefit at this age", f"12*pia*{SS_FACTOR}", "currency", ss_excel(f"12*pia*{SS_FACTOR}"))],
+     "Benefit at full retirement age × (1 − 5/9% a month for the first 36 months early − 5/12% a month beyond, or + 2/3% a month late, up to 70)",
+     "The monthly retirement benefit at any claiming age from 62 to 70, from the benefit at full retirement age.",
+     "social security claiming age early late delayed retirement credit full retirement age fra pia reduction",
+     acronym="FRA",
+     rules=[R("c*12+cm", "<=", "840", "Benefits stop growing at 70; use a claiming age of 70 or less.")],
+     assumptions="For people born in 1943 or later, claiming their own retirement benefit. In today's dollars: cost-of-living raises would increase every amount. "
+                 "Ignores the earnings test before full retirement age, spousal and survivor benefits, taxes and the Medicare premium taken out of the check. "
+                 "Social Security rounds each check down to the whole dollar; amounts here aren't rounded.",
+     interpretation="Shows how the benefit changes with the claiming age under Social Security's rules. It isn't a recommendation of when to claim; "
+                    "that depends on health, other income, a spouse's benefits and how long the money is needed.",
+     sources=["ss", "ss_delay", "ss_fra"])
 
 calc("pension_value", "Pension: lump sum vs. monthly annuity", RET,
      [F("b", "Monthly pension", "$", "3000"), F("n", "Years of payments expected", "years", "25", min=1),

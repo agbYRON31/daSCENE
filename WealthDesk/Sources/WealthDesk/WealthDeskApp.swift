@@ -177,6 +177,7 @@ enum QAHooks {
             "client.taxdrag": ["a": "100000", "r": "7", "t": "24", "n": "20"],
             "client.incometax": ["ti": "250000", "st": "5"],
             "client.medicare": ["magi": "240,000", "status": "2", "n": "2", "plan": "45", "mb": "24", "md": "14"],
+            "client.ss": ["b": "1962", "pia": "2,400", "c": "62", "c2": "70"],
         ]
         for (k, v) in fill { for (id, x) in v { state.setClient(k, id, x) } }
         var failures = 0
@@ -205,6 +206,7 @@ enum QAHooks {
         }
         png(AnyView(GrowthTool()), "growth"); png(AnyView(RetirementTool()), "retirement"); png(AnyView(RiskTool()), "risk")
         png(AnyView(DecisionsTool()), "decisions"); png(AnyView(TaxesTool()), "taxes"); png(AnyView(MedicareTool()), "medicare")
+        png(AnyView(SocialSecurityTool()), "socialsecurity")
         // A blank session must show no numbers anywhere.
         let blank = AppState()
         for tool in ClientTool.allCases where ClientReports.calcs(for: tool, state: blank).contains(where: { $0.1.ok }) {
@@ -251,6 +253,8 @@ enum QAHooks {
         let med = MedicareTool.key
         for (k, v) in ["magi": "240,000", "status": "2", "n": "2", "plan": "45"] { state.setClient(med, k, v) }
         shot("medicare", AnyView(MedicareTool()), height: 1400)
+        for (k, v) in ["b": "1962", "pia": "2,400", "c": "62", "c2": "70"] { state.setClient(SocialSecurityTool.key, k, v) }
+        shot("socialsecurity", AnyView(SocialSecurityTool()), height: 1700)
         shot("market-brief-narrow", AnyView(MarketBriefView().frame(width: 600)), height: 1300)
         // Stress: the smallest window and extreme numbers.
         shot("min-client-home", AnyView(ClientHome()), width: 600, height: 440)

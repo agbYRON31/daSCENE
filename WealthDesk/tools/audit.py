@@ -431,6 +431,36 @@ ind("longevity", SOLVE, cases=[dict(w=200000.0), dict(r=0.01)])(
 ind("growing_annuity", "Sum of each year's discounted payment", cases=[dict(g=0.05), dict(g=0.0), dict(r=0.0, g=0.02), dict(n=60)])(
     lambda v: [sum(v.s * (1 + v.g) ** (k - 1) / (1 + v.r) ** k for k in range(1, int(v.n) + 1))])
 ind("ss_breakeven", SOLVE)(lambda v: [bisect(lambda x: v.a1 * 12 * (x - v.e) - v.a2 * 12 * (x - v.l), v.l, 500), v.a1 * 12 * (v.l - v.e)])
+# SSA's printed tables: full retirement age (years, months) and the benefit as a share of it at 62 and at 70.
+SS_TABLE = {1943: ((66, 0), 75.0, 132.0), 1954: ((66, 0), 75.0, 132.0), 1955: ((66, 2), 74.17, 130.67), 1956: ((66, 4), 73.33, 129.33),
+            1957: ((66, 6), 72.5, 128.0), 1958: ((66, 8), 71.67, 126.67), 1959: ((66, 10), 70.83, 125.33), 1960: ((67, 0), 70.0, 124.0),
+            1975: ((67, 0), 70.0, 124.0)}
+def ss_fra_months(b):
+    """Full retirement age in months, stepped year by year from SSA's schedule."""
+    fra = 66 * 12
+    for year in range(1955, int(b) + 1):
+        if year <= 1960:
+            fra += 2
+    return fra
+def ss_share(b, months):
+    """Walks month by month from the claiming month to full retirement age (or to 70), as SSA counts."""
+    fra, share = ss_fra_months(b), Fraction(1)
+    if months < fra:
+        for k in range(1, fra - months + 1):
+            share -= Fraction(5, 900) if k <= 36 else Fraction(5, 1200)
+    else:
+        for _ in range(min(months, 840) - fra):
+            share += Fraction(2, 300)
+    return float(share)
+for _b, ((_y, _m), _p62, _p70) in SS_TABLE.items():
+    assert ss_fra_months(_b) == _y * 12 + _m, _b
+    assert abs(ss_share(_b, 744) * 100 - _p62) < 0.005 and abs(ss_share(_b, 840) * 100 - _p70) < 0.005, _b
+@ind("ss_claiming", "Month-by-month count of SSA's reduction and delayed-credit rules; SSA's printed tables at 62 and 70 for every birth year 1943–1960+",
+     cases=[dict(b=b, c=c, cm=m) for b in SS_TABLE for c in range(62, 71) for m in ((0, 5, 11) if c < 70 else (0,))])
+def _(v):
+    months = int(v.c) * 12 + int(v.cm)
+    s = ss_share(v.b, months)
+    return [v.pia * s, s, ss_fra_months(v.b) / 12, float(months - ss_fra_months(v.b)), 12 * v.pia * s]
 @ind("pension_value", "Sum of discounted monthly payments; bisection for the implied return", tol=1e-8, cases=[dict(r=0.0), dict(n=40)])
 def _(v):
     pv = annuity_pv(v.b, v.r / 12, v.n * 12)

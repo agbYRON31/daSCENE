@@ -2034,6 +2034,145 @@
   }
  },
  {
+  "id": "ss_claiming",
+  "name": "Social Security benefit by claiming age",
+  "category": "Retirement & income",
+  "fields": [
+   {
+    "id": "b",
+    "label": "Year of birth",
+    "unit": "x",
+    "example": "1962",
+    "hint": "Four-digit year. Born on January 1? Use the year before: Social Security treats you as born in it.",
+    "min": 1943,
+    "max": 2010,
+    "integer": true
+   },
+   {
+    "id": "pia",
+    "label": "Monthly benefit at full retirement age",
+    "unit": "$",
+    "example": "2400",
+    "hint": "The full-retirement-age amount on the Social Security statement (ssa.gov/myaccount).",
+    "min": 0
+   },
+   {
+    "id": "c",
+    "label": "Claiming age (years)",
+    "unit": "age",
+    "example": "62",
+    "hint": "Age in whole years.",
+    "min": 62,
+    "max": 70,
+    "integer": true
+   },
+   {
+    "id": "cm",
+    "label": "…and months",
+    "unit": "count",
+    "example": "0",
+    "hint": "Extra months past the claiming age, 0 to 11.",
+    "default": "0",
+    "min": 0,
+    "max": 11,
+    "integer": true
+   }
+  ],
+  "outputs": [
+   {
+    "id": "0",
+    "label": "Monthly benefit at this age",
+    "expression": "pia*if((c*12+cm-if(b<=1954,792,if(b>=1960,804,792+2*(b-1954))))<0,1-min(-(c*12+cm-if(b<=1954,792,if(b>=1960,804,792+2*(b-1954)))),36)*5/900-max(-(c*12+cm-if(b<=1954,792,if(b>=1960,804,792+2*(b-1954))))-36,0)*5/1200,1+min((c*12+cm-if(b<=1954,792,if(b>=1960,804,792+2*(b-1954)))),840-if(b<=1954,792,if(b>=1960,804,792+2*(b-1954))))/150)",
+    "format": "currency",
+    "excel": "={pia}*IF(({c}*12+{cm}-IF({b}<=1954,792,IF({b}>=1960,804,792+2*({b}-1954))))<0,1-MIN(-({c}*12+{cm}-IF({b}<=1954,792,IF({b}>=1960,804,792+2*({b}-1954)))),36)*5/900-MAX(-({c}*12+{cm}-IF({b}<=1954,792,IF({b}>=1960,804,792+2*({b}-1954))))-36,0)*5/1200,1+MIN(({c}*12+{cm}-IF({b}<=1954,792,IF({b}>=1960,804,792+2*({b}-1954)))),840-IF({b}<=1954,792,IF({b}>=1960,804,792+2*({b}-1954))))/150)",
+    "expected": 1680.0000000000002
+   },
+   {
+    "id": "1",
+    "label": "Share of the full-retirement-age benefit",
+    "expression": "if((c*12+cm-if(b<=1954,792,if(b>=1960,804,792+2*(b-1954))))<0,1-min(-(c*12+cm-if(b<=1954,792,if(b>=1960,804,792+2*(b-1954)))),36)*5/900-max(-(c*12+cm-if(b<=1954,792,if(b>=1960,804,792+2*(b-1954))))-36,0)*5/1200,1+min((c*12+cm-if(b<=1954,792,if(b>=1960,804,792+2*(b-1954)))),840-if(b<=1954,792,if(b>=1960,804,792+2*(b-1954))))/150)",
+    "format": "percent",
+    "excel": "=IF(({c}*12+{cm}-IF({b}<=1954,792,IF({b}>=1960,804,792+2*({b}-1954))))<0,1-MIN(-({c}*12+{cm}-IF({b}<=1954,792,IF({b}>=1960,804,792+2*({b}-1954)))),36)*5/900-MAX(-({c}*12+{cm}-IF({b}<=1954,792,IF({b}>=1960,804,792+2*({b}-1954))))-36,0)*5/1200,1+MIN(({c}*12+{cm}-IF({b}<=1954,792,IF({b}>=1960,804,792+2*({b}-1954)))),840-IF({b}<=1954,792,IF({b}>=1960,804,792+2*({b}-1954))))/150)",
+    "expected": 0.7000000000000001
+   },
+   {
+    "id": "2",
+    "label": "Full retirement age",
+    "expression": "if(b<=1954,792,if(b>=1960,804,792+2*(b-1954)))/12",
+    "format": "number",
+    "excel": "=IF({b}<=1954,792,IF({b}>=1960,804,792+2*({b}-1954)))/12",
+    "expected": 67.0
+   },
+   {
+    "id": "3",
+    "label": "Months before (−) or after full retirement age",
+    "expression": "(c*12+cm-if(b<=1954,792,if(b>=1960,804,792+2*(b-1954))))",
+    "format": "number",
+    "excel": "=({c}*12+{cm}-IF({b}<=1954,792,IF({b}>=1960,804,792+2*({b}-1954))))",
+    "expected": -60.0
+   },
+   {
+    "id": "4",
+    "label": "Yearly benefit at this age",
+    "expression": "12*pia*if((c*12+cm-if(b<=1954,792,if(b>=1960,804,792+2*(b-1954))))<0,1-min(-(c*12+cm-if(b<=1954,792,if(b>=1960,804,792+2*(b-1954)))),36)*5/900-max(-(c*12+cm-if(b<=1954,792,if(b>=1960,804,792+2*(b-1954))))-36,0)*5/1200,1+min((c*12+cm-if(b<=1954,792,if(b>=1960,804,792+2*(b-1954)))),840-if(b<=1954,792,if(b>=1960,804,792+2*(b-1954))))/150)",
+    "format": "currency",
+    "excel": "=12*{pia}*IF(({c}*12+{cm}-IF({b}<=1954,792,IF({b}>=1960,804,792+2*({b}-1954))))<0,1-MIN(-({c}*12+{cm}-IF({b}<=1954,792,IF({b}>=1960,804,792+2*({b}-1954)))),36)*5/900-MAX(-({c}*12+{cm}-IF({b}<=1954,792,IF({b}>=1960,804,792+2*({b}-1954))))-36,0)*5/1200,1+MIN(({c}*12+{cm}-IF({b}<=1954,792,IF({b}>=1960,804,792+2*({b}-1954)))),840-IF({b}<=1954,792,IF({b}>=1960,804,792+2*({b}-1954))))/150)",
+    "expected": 20160.000000000004
+   }
+  ],
+  "math": "Benefit at full retirement age × (1 − 5/9% a month for the first 36 months early − 5/12% a month beyond, or + 2/3% a month late, up to 70)",
+  "summary": "The monthly retirement benefit at any claiming age from 62 to 70, from the benefit at full retirement age.",
+  "aliases": "social security claiming age early late delayed retirement credit full retirement age fra pia reduction",
+  "acronym": "FRA",
+  "assumptions": "For people born in 1943 or later, claiming their own retirement benefit. In today's dollars: cost-of-living raises would increase every amount. Ignores the earnings test before full retirement age, spousal and survivor benefits, taxes and the Medicare premium taken out of the check. Social Security rounds each check down to the whole dollar; amounts here aren't rounded.",
+  "interpretation": "Shows how the benefit changes with the claiming age under Social Security's rules. It isn't a recommendation of when to claim; that depends on health, other income, a spouse's benefits and how long the money is needed.",
+  "excelNotes": "Enter percentages in Excel as 7% or 0.07. Excel's PV/FV/PMT treat money paid out as negative, so some formulas carry a minus sign to show a positive result.",
+  "rules": [
+   {
+    "left": "c*12+cm",
+    "relation": "<=",
+    "right": "840",
+    "message": "Benefits stop growing at 70; use a claiming age of 70 or less."
+   }
+  ],
+  "common": false,
+  "sources": [
+   {
+    "title": "SSA • Benefit reduction for early retirement",
+    "url": "https://www.ssa.gov/benefits/retirement/planner/agereduction.html"
+   },
+   {
+    "title": "SSA • Delayed retirement credits",
+    "url": "https://www.ssa.gov/benefits/retirement/planner/delayret.html"
+   },
+   {
+    "title": "SSA • Full retirement age by year of birth",
+    "url": "https://www.ssa.gov/benefits/retirement/planner/ageincrease.html"
+   }
+  ],
+  "explain": {
+   "why": "Social Security pays the full benefit at full retirement age. Claiming earlier permanently lowers it a little for every month early; waiting past it raises it every month until 70.",
+   "parts": [
+    {
+     "term": "Full retirement age",
+     "meaning": "66 for people born 1943–1954, rising two months a year to 67 for those born in 1960 or later."
+    },
+    {
+     "term": "5/9% a month",
+     "meaning": "The cut for each of the first 36 months claimed early: 20% for three years."
+    },
+    {
+     "term": "5/12% a month beyond",
+     "meaning": "The smaller cut for each month earlier than that, up to five more years."
+    },
+    {
+     "term": "+ 2/3% a month",
+     "meaning": "The delayed retirement credit: 8% a year for waiting past full retirement age, stopping at 70."
+    }
+   ]
+  }
+ },
+ {
   "id": "pension_value",
   "name": "Pension: lump sum vs. monthly annuity",
   "category": "Retirement & income",

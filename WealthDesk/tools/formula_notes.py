@@ -157,6 +157,12 @@ note("ss_breakeven",
      ("benefit × age", "Total collected by a given age, before adjusting for when payments start."),
      ("Later … − earlier …", "The head start the earlier claim has to be overcome."),
      ("÷ (later − earlier benefit)", "Divided by how much more each year of the later benefit pays, giving the age where totals meet."))
+note("ss_claiming",
+     "Social Security pays the full benefit at full retirement age. Claiming earlier permanently lowers it a little for every month early; waiting past it raises it every month until 70.",
+     ("Full retirement age", "66 for people born 1943–1954, rising two months a year to 67 for those born in 1960 or later."),
+     ("5/9% a month", "The cut for each of the first 36 months claimed early: 20% for three years."),
+     ("5/12% a month beyond", "The smaller cut for each month earlier than that, up to five more years."),
+     ("+ 2/3% a month", "The delayed retirement credit: 8% a year for waiting past full retirement age, stopping at 70."))
 note("pension_value",
      "A pension is a stream of monthly payments. Its value today is the sum of each payment discounted back to the present at a chosen rate.",
      ("monthly payments", "The pension amount received each month."),
