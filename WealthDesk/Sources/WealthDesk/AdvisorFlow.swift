@@ -14,6 +14,7 @@ enum AdvisorFlow {
         "retirement_mc": (.retirement, "client.retirement"),
         "portfolio_stress": (.risk, "client.risk"),
         "growth_schedule": (.growth, "client.growth"),
+        "ss_claiming": (.socialSecurity, "client.ss"),
     ]
 }
 

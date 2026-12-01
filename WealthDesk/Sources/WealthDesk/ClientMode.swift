@@ -2,7 +2,7 @@ import Charts
 import SwiftUI
 import WealthCore
 
-// Client Mode: seven plain-language tools. Every number shown comes from the same audited
+// Client Mode: eight plain-language tools. Every number shown comes from the same audited
 // catalog calculators Advisor Mode uses; this file only chooses which inputs to show, how to
 // label them, and how to draw the result. Nothing is pre-filled: amounts start empty.
 
@@ -138,6 +138,7 @@ enum ClientSpec {
         switch t {
         case .growth: return "How much could I save?"
         case .retirement: return "Am I on track for retirement?"
+        case .socialSecurity: return "When should I claim Social Security?"
         case .risk: return "What if markets fall?"
         case .decisions: return "Compare two plans"
         case .taxes: return "Taxes & purchasing power"
@@ -150,6 +151,7 @@ enum ClientSpec {
         switch t {
         case .growth: return "See what regular saving and compound growth can add up to."
         case .retirement: return "Project savings to and through retirement, and how long they could last."
+        case .socialSecurity: return "What the monthly benefit would be at each claiming age, and when waiting catches up."
         case .risk: return "See what a market drop or a rate change would do to a portfolio mix."
         case .decisions: return "Compare two choices side by side: retire earlier, save more, spend less."
         case .taxes: return "See what inflation does to buying power and what taxes take from growth."
@@ -162,6 +164,7 @@ enum ClientSpec {
         switch t {
         case .growth: return "chart.line.uptrend.xyaxis"
         case .retirement: return "figure.walk"
+        case .socialSecurity: return "calendar"
         case .risk: return "shield.lefthalf.filled"
         case .decisions: return "arrow.triangle.branch"
         case .taxes: return "percent"
@@ -183,6 +186,7 @@ struct ClientModeView: View {
                 case nil: ClientHome()
                 case .growth?: GrowthTool()
                 case .retirement?: RetirementTool()
+                case .socialSecurity?: SocialSecurityTool()
                 case .risk?: RiskTool()
                 case .decisions?: DecisionsTool()
                 case .taxes?: TaxesTool()
@@ -249,6 +253,9 @@ enum ClientReports {
                    ("Option B", DecisionsTool.optionB(state))]
         case .market:
             out = []
+        case .socialSecurity:
+            out = [("Social Security benefit by claiming age", SocialSecurityTool.run(state))]
+            if let p = SocialSecurityTool.pair(state) { out.append(("Claiming break-even", p.be)) }
         case .medicare:
             // The penalty calculator is complete even when empty (its inputs default to 0), so it only joins the
             // report once the premium inputs are filled in.
@@ -595,7 +602,7 @@ struct HowItWorks: View {
     }
 }
 
-private func moneyAxis() -> some AxisContent {
+func moneyAxis() -> some AxisContent {
     AxisMarks { v in
         AxisGridLine()
         AxisValueLabel { if let d = v.as(Double.self) { Text(Money.compact(d)) } }
@@ -699,7 +706,8 @@ struct SliderBox: View {
     let field: ClientField
     let unit: String
 
-    private func scale(_ v: Double) -> String { Format.plain(v, maxDecimals: 2) + (unit == "%" ? "%" : "") }
+    // A unitless whole number (a year) prints without a thousands separator: "1943", not "1,943".
+    private func scale(_ v: Double) -> String { unit.isEmpty ? String(Int(v)) : Format.plain(v, maxDecimals: 2) + (unit == "%" ? "%" : "") }
 
     var body: some View {
         let r = field.range

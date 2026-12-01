@@ -216,7 +216,7 @@ function chart(type, chartData, o = {}) {
           y: { stacked: o.stacked, grid: { display: false }, ticks: { color: muted } },
         } : {
           x: {
-            type: o.xType || "category", stacked: o.stacked, grid: { color: grid },
+            type: o.xType || "category", stacked: o.stacked, grid: { color: grid }, min: o.xMin, max: o.xMax,
             ticks: { color: muted, precision: 0, autoSkip: true, maxTicksLimit: o.maxXTicks || 12, maxRotation: 0,
               ...(o.xFormat ? { callback(v) { return o.xFormat(this.getLabelForValue(v)); } } : {}) },
             title: o.xTitle ? { display: true, text: o.xTitle, color: muted } : undefined,
@@ -464,7 +464,7 @@ function startPage() {
         h("p", { class: "lede", text: "Type in any numbers and watch the results update. Nothing is filled in for you, and nothing you type is saved or sent (Stock research sends only the ticker symbol you look up)." })),
       h("div", { class: "modecards" },
         h("a", { class: "modecard", href: "#/client" }, icon("people"), h("h2", { text: "Client Mode" }),
-          h("p", { text: "Seven plain-language tools with sliders and charts: growth, retirement, risk, decisions, taxes and inflation, market conditions, and Medicare." }),
+          h("p", { text: "Eight plain-language tools with sliders and charts: growth, retirement, Social Security, risk, decisions, taxes and inflation, market conditions, and Medicare." }),
           h("span", { class: "go" }, "Open Client Mode", icon("chevron"))),
         h("a", { class: "modecard", href: "#/advisor" }, icon("squares"), h("h2", { text: "Advisor Mode" }),
           h("p", { text: `The full workspace: ${engine.calculators.length} calculators with formulas and methodology, market data and the RoRo Composite.` }),
@@ -638,6 +638,7 @@ const PRESENT = {
   retirement_mc: { tool: "retirement", key: "client.retirement" },
   portfolio_stress: { tool: "risk", key: "client.risk" },
   growth_schedule: { tool: "growth", key: "client.growth" },
+  ss_claiming: { tool: "socialsecurity", key: "client.ss" },
 };
 function presentToClient(calc, vals) {
   const p = PRESENT[calc.id];
@@ -1590,12 +1591,16 @@ const Spec = {
   medicare: [F("magi", "Income two years ago (modified AGI)", 0, 2e6, 5000), F("status", "Tax return", 1, 2, 1), F("n", "People on Medicare", 1, 2, 1),
     F("plan", "Drug plan premium per person", 0, 500, 5, "0")],
   medicarePenalty: [F("mb", "Months you could have had Part B but didn't", 0, 240, 1, "0"), F("md", "Months without drug coverage", 0, 240, 1, "0")],
+  ss: [F("b", "Year you were born", 1943, 2000, 1), F("pia", "Monthly benefit at full retirement age", 0, 6000, 10),
+    F("c", "Claim at age", 62, 70, 1), F("cm", "…and months", 0, 11, 1, "0")],
+  ssCompare: F("c2", "Compare with age", 62, 70, 1),
 };
 Spec.retirement = [...Spec.retirementYou, ...Spec.retirementAssumptions];
 
 const TOOLS = [
   { id: "growth", title: "How much could I save?" },
   { id: "retirement", title: "Am I on track for retirement?" },
+  { id: "socialsecurity", title: "When should I claim Social Security?" },
   { id: "risk", title: "What if markets fall?" },
   { id: "decisions", title: "Compare two plans" },
   { id: "taxes", title: "Taxes & purchasing power" },
@@ -2234,6 +2239,105 @@ function marketTool(tool) {
   };
 }
 
+// "When should I claim Social Security?": the monthly benefit at every claiming age from 62 to 70 and,
+// for a second age, the lifetime totals and the age where waiting catches up. Every benefit comes from
+// the audited ss_claiming calculator; the catch-up age and the benefits given up come from ss_breakeven.
+// Ages are whole years here (Advisor Mode's calculator also takes months).
+const SKEY = "client.ss";
+// 80.37 → "80 and 4 months"; 67 → "67".
+const ageWords = (x) => {
+  let y = Math.floor(x + 1e-9), m = Math.round((x - y) * 12);
+  if (m === 12) { y += 1; m = 0; }
+  return m ? `${y} and ${m} month${m === 1 ? "" : "s"}` : String(y);
+};
+// 60 → "5 years"; 26 → "2 years and 2 months".
+const monthsWords = (mo) => {
+  const y = Math.floor(mo / 12), m = Math.round(mo % 12);
+  return [y ? `${y} year${y === 1 ? "" : "s"}` : "", m ? `${m} month${m === 1 ? "" : "s"}` : ""].filter(Boolean).join(" and ");
+};
+function socialSecurityTool(tool) {
+  const f = Object.fromEntries(Spec.ss.map((x) => [x.id, x]));
+  const run = (age) => clientRun(SKEY, "ss_claiming", Spec.ss, age === undefined ? { cm: "0" } : { c: String(age), cm: "0" });
+  const compareAge = () => { try { const v = Engine.parseNumber(raw(SKEY, "c2"), false); return v >= 62 && v <= 70 ? Math.round(v) : null; } catch { return null; } };
+  const catchUp = (early, eAge, late, lAge) => clientRun("client.ss.be", "ss_breakeven", [],
+    { e: String(eAge), a1: String(early.v(0)), l: String(lAge), a2: String(late.v(0)) });
+  const pair = () => {
+    const c = run(), age2 = compareAge();
+    if (!c?.ok || age2 === null) return null;
+    const age1 = Number(c.inputs.c);
+    if (age2 === age1) return null;
+    const k = run(age2);
+    if (!k?.ok) return null;
+    const [early, eAge, late, lAge] = age1 < age2 ? [c, age1, k, age2] : [k, age2, c, age1];
+    return { early, eAge, late, lAge, be: catchUp(early, eAge, late, lAge) };
+  };
+  return toolPage(tool, (on) => [
+    h("div", { class: "ginputs" },
+      sliderBox(SKEY, f.b, "", on),
+      moneyBox(SKEY, "pia", "Monthly benefit at full retirement age", "/ mo", on),
+      h("p", { class: "note", text: "It's on the Social Security statement, at ssa.gov/myaccount." }),
+      sliderBox(SKEY, f.c, "yrs", on),
+      sliderBox(SKEY, Spec.ssCompare, "yrs", on)),
+  ], () => {
+    const c = run();
+    const eyebrow = h("div", { class: "eyebrow", text: tool.title });
+    if (!c?.ok) {
+      return [eyebrow, h("p", { class: "answer-head", text: "Type in your numbers to see the answer." }), needsInput(c),
+        h("button", { class: "btn no-print", text: "Use an example: born 1962, $2,400 at full retirement age, 62 or 70", onclick: () => {
+          Object.entries({ b: "1962", pia: "2,400", c: "62", c2: "70" }).forEach(([k, v]) => setRaw(SKEY, k, v));
+          route();
+        } })];
+    }
+    const age1 = Number(c.inputs.c), born = Number(c.inputs.b), fra = c.v(2);
+    let pia = 0;
+    try { pia = Engine.parseNumber(c.inputs.pia, false); } catch { /* shown by the calculator */ }
+    const ladder = [62, 63, 64, 65, 66, 67, 68, 69, 70].map((a) => ({ a, r: run(a) })).filter((x) => x.r?.ok);
+    const p = pair(), age2 = compareAge();
+    const A = cssVar("--accent"), O = cssVar("--orange");
+    const when = c.v(3) < 0 ? "before" : c.v(3) > 0 ? "after" : "at";
+    const head = `Claiming at ${age1} would pay about ${usd0(c.v(0))} a month.`;
+    const sub = [`That's `, h("strong", { text: Format.percent(c.v(1)) }), ` of the `, h("strong", { text: usd0(pia) }), ` full benefit, which starts at `,
+      h("strong", { text: ageWords(fra) }), ` for someone born in ${born}`,
+      when === "at" ? "." : `, so ${age1} is ${monthsWords(Math.abs(c.v(3)))} ${when} it.`];
+    const out = [eyebrow, h("p", { class: "answer-head" }, head), h("p", { class: "answer-sub" }, sub)];
+    out.push(chartCard("Monthly benefit by claiming age", `Each bar is the monthly benefit for claiming at that age. Full retirement age for someone born in ${born} is ${ageWords(fra)}. Claiming later never pays more after 70.`,
+      chart("bar", { labels: ladder.map((x) => String(x.a)), datasets: [{ label: "Monthly benefit", data: ladder.map((x) => x.r.v(0)),
+        backgroundColor: ladder.map((x) => (x.a === age1 ? A : x.a === age2 ? O : rgba(A, 0.28))) }] },
+      { legend: false, size: "h220", xTitle: "Claiming age", tooltipTitle: (l) => `Claim at ${l}` })));
+    if (p) {
+      const { early, eAge, late, lAge, be } = p;
+      const total = (r, start, age) => r.v(0) * 12 * Math.max(0, age - start);
+      const xs = Array.from({ length: 34 }, (_, i) => 62 + i);
+      const colorOf = (age) => (age === age1 ? A : O);
+      const evenAge = be?.ok ? be.v(0) : NaN;
+      out.push(h("p", { class: "answer-sub" }, `Waiting until ${lAge} instead of ${eAge} pays `, h("strong", { text: usd0(late.v(0) - early.v(0)) }),
+        ` more a month. It gives up `, h("strong", { text: usd0(be?.ok ? be.v(1) : early.v(0) * 12 * (lAge - eAge)) }),
+        ` of checks first, and catches up in total at about age `, h("strong", { text: Number.isFinite(evenAge) ? ageWords(evenAge) : "—" }), `.`));
+      out.push(chartCard("Total collected by age", "Total benefits received by each age, before taxes and without cost-of-living raises. Where the lines cross, both choices have paid the same; past that age the later claim has paid more in total, before it the earlier one has.",
+        chart("line", { datasets: [
+          { label: `Claim at ${eAge}`, data: xs.map((x) => ({ x, y: total(early, eAge, x) })), borderColor: colorOf(eAge), backgroundColor: colorOf(eAge), borderWidth: 2.5 },
+          { label: `Claim at ${lAge}`, data: xs.map((x) => ({ x, y: total(late, lAge, x) })), borderColor: colorOf(lAge), backgroundColor: colorOf(lAge), borderWidth: 2.5 },
+        ] }, { xType: "linear", xTitle: "Age", xMin: 62, xMax: 95, size: "h280", lines: Number.isFinite(evenAge) ? { x: [{ value: evenAge, label: "Even" }] } : {} })));
+      out.push(h("section", { class: "plain-section" },
+        h("h2", { class: "eyebrow", text: "Total collected by age" }),
+        h("table", { class: "tiers" },
+          h("thead", {}, h("tr", {}, h("th", { text: "By age" }), h("th", { class: "r", text: `Claim at ${eAge}` }), h("th", { class: "r", text: `Claim at ${lAge}` }))),
+          h("tbody", {}, [75, 80, 85, 90, 95].map((a) => {
+            const x = total(early, eAge, a), y = total(late, lAge, a);
+            return h("tr", {}, h("td", { text: String(a) }),
+              h("td", { class: "r tnum", style: x > y ? "font-weight:600" : null, text: usd0(x) }),
+              h("td", { class: "r tnum", style: y > x ? "font-weight:600" : null, text: usd0(y) }));
+          })))));
+    } else if (age2 === null) {
+      out.push(h("p", { class: "note", text: "Choose an age to compare with to see the total collected over a lifetime and where waiting catches up." }));
+    }
+    out.push(h("details", { class: "gmore" }, h("summary", { text: "What this leaves out, and how it's calculated" }),
+      h("p", { class: "note", text: "Amounts are in today's dollars: cost-of-living raises would lift every one of them. Not included: taxes on benefits, the Medicare premium taken out of each check, the earnings test that holds back benefits for people still working before full retirement age, and spousal and survivor benefits, which can change the picture for married couples. Social Security rounds each check down to the dollar." }),
+      howItWorks([c, ...(p?.be?.ok ? [p.be] : [])])));
+    return out;
+  }, () => { const p = pair(); return [run(), ...(p?.be ? [p.be] : [])]; });
+}
+
 // ---------------------------------------------------------------------------
 // Router
 
@@ -2259,7 +2363,7 @@ function route() {
     const tool = TOOLS.find((t) => t.id === sub);
     if (!tool) return show(clientHome(), { mode });
     if (tool.id === "market" && data.roro === undefined) loadRoRo().then(route);
-    const make = { growth: growthTool, retirement: retirementTool, risk: riskTool, decisions: decisionsTool, taxes: taxesTool, market: marketTool, medicare: medicareTool }[tool.id];
+    const make = { growth: growthTool, retirement: retirementTool, risk: riskTool, decisions: decisionsTool, taxes: taxesTool, market: marketTool, medicare: medicareTool, socialsecurity: socialSecurityTool }[tool.id];
     return show(make(tool), { mode });
   }
   show(startPage());
