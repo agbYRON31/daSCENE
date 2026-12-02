@@ -342,7 +342,7 @@ function sidebar(selected) {
   const paint = () => {
     const q = searchText.trim();
     if (q) {
-      const hits = search(q, engine.calculators);
+      const hits = search(q, listedCalcs());
       // Pages match by name or keyword too (RoRo, Treasury yields, stocks…), not just calculators.
       const ql = q.toLowerCase();
       const pages = [...SIDE, ...SIDE_TOOLS.map(([id, label, ic]) => [id, label, ic, `#/advisor/${id}`])]
@@ -471,7 +471,7 @@ function startPage() {
           h("p", { text: "Eight plain-language tools with sliders and charts: growth, retirement, Social Security, risk, decisions, taxes and inflation, market conditions, and Medicare." }),
           h("span", { class: "go" }, "Open Client Mode", icon("chevron"))),
         h("a", { class: "modecard", href: "#/advisor" }, icon("squares"), h("h2", { text: "Advisor Mode" }),
-          h("p", { text: `The full workspace: ${engine.calculators.length} calculators with formulas and methodology, market data and the RoRo Composite.` }),
+          h("p", { text: `The full workspace: ${listedCalcs().length} calculators with formulas and methodology, market data and the RoRo Composite.` }),
           h("span", { class: "go" }, "Open Advisor Mode", icon("chevron")))),
       h("a", { class: "tour-link", href: "./", text: "New here? Watch the one-minute tour" }),
       h("div", {},
@@ -488,6 +488,11 @@ function startPage() {
 const FREQUENT = ["retirement_timeline", "retirement_mc", "portfolio_stress", "fee_drag", "rmd", "income_tax", "roth_conversion", "ltcg_tax"];
 // Shown last and folded away on the Calculators page (still searchable).
 const TUCKED = ["Everyday math"];
+// Classroom calculators kept in the catalog (and the audit) but left out of the advisor's list and
+// search; a direct link still opens them.
+const UNLISTED = new Set(["tip_split", "weighted_avg", "grade_needed", "elasticity", "market_equilibrium", "gdp_deflator", "multiplier",
+  "money", "labor_market", "okun", "monopoly", "costs", "hhi", "cobb_douglas", "comparative_advantage"]);
+const listedCalcs = () => engine.calculators.filter((c) => !UNLISTED.has(c.id));
 
 // A −100…+100 meter with the ±20 Offense / Defense lines; stretches to the page width.
 function scoreMeter(v) {
@@ -530,8 +535,8 @@ function advisorHome() {
         h("section", { class: "movers" },
           h("h2", { class: "eyebrow", text: "What moved the score" }),
           movers.length ? h("ol", {}, movers.map((b) => h("li", {},
-            h("div", {}, h("strong", { text: b.name }), h("p", { text: `Bucket score ${b.wow < 0 ? "fell" : b.wow > 0 ? "rose" : "held"} to ${signed(b.score)} since ${since}.` })),
-            h("div", { class: "pts c-" + (b.wow > 0 ? "pos" : b.wow < 0 ? "neg" : ""), text: signed(b.wow) }))))
+            h("div", {}, h("strong", { text: b.name }), h("p", { text: b.wow ? `${b.wow < 0 ? "Fell" : "Rose"} ${Math.abs(b.wow)} ${Math.abs(b.wow) === 1 ? "point" : "points"} since ${since}, to ${signed(b.score)}.` : `Held at ${signed(b.score)} since ${since}.` })),
+            h("div", { class: "pts c-" + (b.wow > 0 ? "pos" : b.wow < 0 ? "neg" : ""), text: `${signed(b.wow)} pts`, title: "Change since the last reading" }))))
             : h("p", { class: "secondary", text: "No bucket changes are available for this reading." }),
           h("a", { class: "callout", href: "#/advisor/roro", text: "All factors, history and methodology" })),
         h("section", { class: "for-client" },
@@ -558,7 +563,7 @@ const marketWordFor = (v) => (v === null || v === undefined || Number.isNaN(v) ?
 // Every calculator matching a keyword, grouped by category, each with its formula, so a word like
 // "medicare" or "tax" pulls up the equations themselves. Click one to open it.
 function formulaList(q) {
-  const hits = search(q, engine.calculators);
+  const hits = search(q, listedCalcs());
   if (!hits.length) return h("p", { class: "secondary", text: "No calculator matches that. Try a shorter word." });
   const groups = [];
   for (const c of hits) {
@@ -588,14 +593,14 @@ function calculatorsPage() {
     }
     const frequent = FREQUENT.map((id) => engine.calculator(id)).filter(Boolean);
     const favs = Prefs.favorites.map((id) => engine.calculator(id)).filter(Boolean);
-    const cats = categories(engine.calculators);
+    const listed = listedCalcs(), cats = categories(listed);
     fill(results,
       h("div", { class: "cat" }, h("h2", { text: "Frequently used" }), h("div", { class: "catgrid" }, frequent.map(link))),
       favs.length ? h("div", { class: "cat" }, h("h2", { text: "Favorites" }), h("div", { class: "catgrid" }, favs.map(link))) : null,
       cats.filter((c) => !TUCKED.includes(c)).map((cat) => h("div", { class: "cat" }, h("h2", { text: cat }),
-        h("div", { class: "catgrid" }, engine.calculators.filter((c) => c.category === cat).map(link)))),
-      cats.filter((c) => TUCKED.includes(c)).map((cat) => h("details", { class: "cat tucked" }, h("summary", {}, h("h2", { text: `${cat} (${engine.calculators.filter((c) => c.category === cat).length})` })),
-        h("div", { class: "catgrid" }, engine.calculators.filter((c) => c.category === cat).map(link)))));
+        h("div", { class: "catgrid" }, listed.filter((c) => c.category === cat).map(link)))),
+      cats.filter((c) => TUCKED.includes(c)).map((cat) => h("details", { class: "cat tucked" }, h("summary", {}, h("h2", { text: `${cat} (${listed.filter((c) => c.category === cat).length})` })),
+        h("div", { class: "catgrid" }, listed.filter((c) => c.category === cat).map(link)))));
   };
   const input = h("input", { type: "search", placeholder: `Type a keyword (medicare, tax, bond…) to list its formulas`, "aria-label": "Search calculators and formulas",
     value: calcQuery, oninput: () => paint(input.value) });
@@ -616,13 +621,18 @@ function calculatorsPage() {
 
 function taxBanner(onChange) {
   const t = engine.tax;
+  // The source line and notes belong to the selected year, so they're rewritten when it changes
+  // (the calculator page keeps this banner while it recalculates).
+  const verified = (t) => `· verified ${prettyDate(t.verifiedOn)} against ${t.sources[0]?.title.split(" (")[0] ?? "IRS publications"}`;
+  const noteRows = (t) => t.notes.map((n) => h("div", { class: "row caption secondary" }, icon("info"), n));
+  const line = h("span", { class: "secondary", text: verified(t) });
+  const notes = h("div", {}, noteRows(t));
   const sel = h("select", { "aria-label": "Tax year", onchange: () => {
-    Prefs.taxYear = Number(sel.value); savePrefs(); engine.selectTaxYear(Prefs.taxYear); onChange?.();
+    Prefs.taxYear = Number(sel.value); savePrefs(); engine.selectTaxYear(Prefs.taxYear);
+    line.textContent = verified(engine.tax); notes.replaceChildren(...noteRows(engine.tax).flat());
+    onChange?.();
   } }, engine.taxData.years.map((y) => h("option", { value: y, selected: y === t.taxYear, text: y })));
-  return h("div", { class: "taxbanner" },
-    h("div", { class: "row" }, icon("seal"), "IRS figures for tax year", sel,
-      h("span", { class: "secondary", text: `· verified ${prettyDate(t.verifiedOn)} against ${t.sources[0]?.title.split(" (")[0] ?? "IRS publications"}` })),
-    t.notes.map((n) => h("div", { class: "row caption secondary" }, icon("info"), n)));
+  return h("div", { class: "taxbanner" }, h("div", { class: "row" }, icon("seal"), "IRS figures for tax year", sel, line), notes);
 }
 
 const unitSuffix = (f) => ({ "%": "%", years: "years", age: "years old" })[f.unit] ?? null;
@@ -1107,6 +1117,7 @@ function tickerMatches(q) {
   if (out.length < 8 && Q.length >= 3) for (const k in t) { if (out.length >= 8) break; if (!out.includes(k) && t[k][1].toUpperCase().includes(Q)) out.push(k); }
   return out;
 }
+const stockMemo = new Map(); // this tab only: { url: [expires, body] }, ticker lookups for 10 minutes
 async function lookupStock(sym) {
   sym = sym.trim().toUpperCase().replace(/\./g, "-");
   if (!sym) return;
@@ -1115,9 +1126,19 @@ async function lookupStock(sym) {
   await loadTickers();
   const cik = data.tickers?.[sym]?.[0];
   try {
-    const r = await fetch(`${STOCK_API}?t=${encodeURIComponent(sym)}${cik ? `&cik=${cik}` : ""}`, { cache: "no-store" });
-    const body = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(body.error || `The lookup service answered ${r.status}.`);
+    const url = `${STOCK_API}?t=${encodeURIComponent(sym)}${cik ? `&cik=${cik}` : ""}`;
+    const hit = stockMemo.get(url);
+    let body;
+    if (hit && hit[0] > Date.now()) body = hit[1];
+    else {
+      // The server marks lookups cacheable for 10 minutes; let the browser and this tab reuse them
+      // instead of downloading the same ~500KB again on every lookup.
+      const r = await fetch(url);
+      body = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(body.error || `The lookup service answered ${r.status}.`);
+      if (stockMemo.size >= 20) stockMemo.delete(stockMemo.keys().next().value);
+      stockMemo.set(url, [Date.now() + 600e3, body]);
+    }
     S.stock = { ...S.stock, _studyCache: {}, loading: false, result: analyze(body), noFacts: !body.facts, factsError: body.factsError, inMap: !!cik };
   } catch (e) {
     S.stock = { ...S.stock, loading: false, error: e.message === "Failed to fetch" ? "Couldn't reach the lookup service. Check the connection and try again." : e.message };
@@ -1633,6 +1654,7 @@ const raw = (key, id) => S.client[key]?.[id] ?? "";
 // Any edit ends the labeled sample: the numbers are the user's own from then on.
 const setRaw = (key, id, v) => { (S.client[key] ||= {})[id] = v; S.sampleTool = null; };
 
+const RETURN_LIMIT = [-20, 30]; // percent a year, for typed return boxes in Client Mode
 function clientRun(key, calcID, fields, overrides = {}) {
   const calc = engine.calculator(calcID);
   if (!calc) return null;
@@ -1644,11 +1666,17 @@ function clientRun(key, calcID, fields, overrides = {}) {
   }
   const labels = Object.fromEntries(fields.map((x) => [x.id, x.label]));
   const ev = engine.evaluate(calc, inputs);
+  // A typed return outside a plausible range (the slider stops at 12%) gives meaningless 40-digit
+  // answers, so the box is held to RETURN_LIMIT and says so.
+  const outOfRange = fields.filter((x) => /return/i.test(x.label) && calc.fields.some((f) => f.id === x.id)).filter((x) => {
+    const n = Number(String(inputs[x.id] ?? "").replace(/[,%\s]/g, "").replace("−", "-"));
+    return Number.isFinite(n) && !blank(inputs[x.id]) && (n < RETURN_LIMIT[0] || n > RETURN_LIMIT[1]);
+  }).map((x) => `${x.label}: use a number from −${-RETURN_LIMIT[0]}% to ${RETURN_LIMIT[1]}%.`);
   return {
-    calc, inputs, ev, labels, ok: Engine.isComplete(ev),
+    calc, inputs, ev, labels, ok: Engine.isComplete(ev) && !outOfRange.length,
     v: (i) => ev.outputs[i]?.value ?? NaN,
     missing: calc.fields.filter((f) => ev.fieldErrors[f.id] && blank(inputs[f.id])).map((f) => labels[f.id] ?? f.label),
-    problems: [...calc.fields.filter((f) => ev.fieldErrors[f.id] && !blank(inputs[f.id])).map((f) => `${labels[f.id] ?? f.label}: ${ev.fieldErrors[f.id]}`), ...ev.ruleErrors],
+    problems: [...calc.fields.filter((f) => ev.fieldErrors[f.id] && !blank(inputs[f.id])).map((f) => `${labels[f.id] ?? f.label}: ${ev.fieldErrors[f.id]}`), ...ev.ruleErrors, ...outOfRange],
   };
 }
 
@@ -1719,12 +1747,21 @@ const crumb = () => h("a", { class: "crumb no-print", href: "#/client" }, h("spa
 
 function toolPage(tool, inputPanel, renderResults, calcsForReport) {
   const results = h("div", { class: "tool-out-inner" });
+  // On a phone the inputs stack above the answer, so the answer sentence also rides in a bar pinned
+  // to the bottom of the screen until the answer itself scrolls into view; tapping it goes there.
+  const peek = h("button", { type: "button", class: "answer-peek no-print", hidden: true, onclick: () => results.scrollIntoView({ behavior: "smooth", block: "start" }) });
+  let seen = null;
+  const watch = "IntersectionObserver" in window ? new IntersectionObserver((es) => { for (const e of es) peek.classList.toggle("away", e.isIntersecting); }) : null;
   const refresh = () => schedule(() => {
     destroyCharts();
     fill(results, printHead("Client illustration", tool.title), h("h1", { class: "serif", text: tool.title }),
       S.sampleTool === tool.id ? h("p", { class: "sample-note no-print", text: "Sample numbers for a demo. Change any of them to see what changes." }) : null,
       renderResults(), footnote());
     mountCharts(results);
+    const head = results.querySelector(".answer-head, .plain-lead, .headline .big") || results.querySelector(".needs .prob");
+    peek.textContent = head?.textContent ?? "";
+    peek.hidden = !head;
+    if (watch) { if (seen) watch.unobserve(seen); if (head) watch.observe(head); seen = head; }
   });
   const panel = h("aside", { class: "tool-in" });
   const refill = () => fill(panel, crumb(), inputPanel(refresh, refill));
@@ -1737,7 +1774,7 @@ function toolPage(tool, inputPanel, renderResults, calcsForReport) {
         { help: "Print, or choose Save as PDF in the print dialog" }),
       tbtn("eraser", "Clear", clearSession, { help: "Erase everything typed this session" }),
     ],
-    body: h("div", { class: "tool" }, panel, h("section", { class: "tool-out" }, results)),
+    body: h("div", { class: "tool" }, panel, h("section", { class: "tool-out" }, results), peek),
     mounted: refresh,
   };
 }
@@ -2227,7 +2264,7 @@ function marketTool(tool) {
     content = [
       h("div", { class: "eyebrow" }, `Market conditions · ${sum.asof ?? ""}`, h("span", { class: "statuspill " + st.cls, text: st.label })),
       h("p", { class: "plain-lead" }, "Market conditions look ", h("span", { class: "c-" + marketTone(ov.value), text: ov.word.toLowerCase() }), " right now."),
-      h("p", { class: "plain-sub" }, `Our gauge combines ${sum.indicators} public economic and market indicators. It reads `, h("strong", { text: signed(ov.value) }),
+      h("p", { class: "plain-sub" }, `Our gauge combines ${sum.indicators} indicators${m.health?.length ? `, built from ${m.health.length} public economic and market data series` : " built from public economic and market data"}. It reads `, h("strong", { text: signed(ov.value) }),
         " on a scale from −100 (stressed) to +100 (supportive). It describes conditions today. It does not predict returns."),
       h("dl", { class: "plain-rows" }, sum.horizons.map((z) => h("div", {},
         h("dt", {}, z.name, h("small", { text: z.desc })),
