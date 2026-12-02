@@ -1630,7 +1630,8 @@ const TOOLS = [
 ];
 
 const raw = (key, id) => S.client[key]?.[id] ?? "";
-const setRaw = (key, id, v) => { const o = (S.client[key] ||= {}); o[id] = v; if (id !== "_sample") delete o._sample; };
+// Any edit ends the labeled sample: the numbers are the user's own from then on.
+const setRaw = (key, id, v) => { (S.client[key] ||= {})[id] = v; S.sampleTool = null; };
 
 function clientRun(key, calcID, fields, overrides = {}) {
   const calc = engine.calculator(calcID);
@@ -1720,7 +1721,9 @@ function toolPage(tool, inputPanel, renderResults, calcsForReport) {
   const results = h("div", { class: "tool-out-inner" });
   const refresh = () => schedule(() => {
     destroyCharts();
-    fill(results, printHead("Client illustration", tool.title), h("h1", { class: "serif", text: tool.title }), renderResults(), footnote());
+    fill(results, printHead("Client illustration", tool.title), h("h1", { class: "serif", text: tool.title }),
+      S.sampleTool === tool.id ? h("p", { class: "sample-note no-print", text: "Sample numbers for a demo. Change any of them to see what changes." }) : null,
+      renderResults(), footnote());
     mountCharts(results);
   });
   const panel = h("aside", { class: "tool-in" });
@@ -1882,7 +1885,6 @@ function growthTool(tool) {
     }
     return [
       eyebrow,
-      raw(GKEY, "_sample") ? h("p", { class: "sample-note", text: "Sample numbers for a demo. Drag the Years slider or change any amount to see what changes." }) : null,
       h("p", { class: "answer-head" }, head),
       h("p", { class: "answer-sub" }, sub),
       agrees ? growthChart(sim) : h("p", { class: "note", text: "The month-by-month chart is unavailable for these inputs." }),
@@ -2365,12 +2367,26 @@ function socialSecurityTool(tool) {
 
 const ADVISOR_PAGES = { roro: roroPage, markets: marketsPage, stock: stockPage, calculators: calculatorsPage, calculator: padPage, scenarios: scenariosPage, history: historyPage };
 
-// The landing page's "Try a client scenario": a labeled sample in "How much could I save?".
-const SAMPLE = { "client.growth": { p: "50,000", m: "500", r: "6", y: "20", wd: "", infl: "" } };
+// The landing page's question list: each client tool opens with labeled sample numbers. The landing
+// page shows answers computed from exactly these inputs, so keep the two in step.
+const RETIRE_SAMPLE = { age: "45", retire: "65", bal: "750,000", c: "30,000", spend: "110,000", other: "45,000", rpre: "6", rpost: "5",
+  infl: "2.5", plan: "95", oage: "67", cg: "0", wtax: "0", sd: "" };
+const SAMPLES = {
+  growth: { "client.growth": { p: "50,000", m: "500", r: "6", y: "20", wd: "", infl: "" } },
+  retirement: { "client.retirement": RETIRE_SAMPLE },
+  socialsecurity: { "client.ss": { b: "1962", pia: "2,400", c: "62", cm: "", c2: "70" } },
+  risk: { "client.risk": { v: "2,000,000", we: "60", wb: "40", eq: "-20", dy: "1", dur: "6", infl: "0", w: "0" } },
+  decisions: { "client.retirement": RETIRE_SAMPLE, "client.decisions.B": { retire: "62" } },
+  taxes: { "client.inflation": { c: "80,000", i: "3", n: "20" } },
+  medicare: { [MKEY]: { magi: "120,000", status: "1", n: "1", plan: "40" } },
+};
 function route() {
   const [path, query] = location.hash.split("?");
-  if (query === "sample" && path === "#/client/growth") {
-    S.client["client.growth"] = { ...SAMPLE["client.growth"], _sample: "1" };
+  const sampleTool = path.match(/^#\/client\/([a-z]+)$/)?.[1];
+  if (query === "sample" && SAMPLES[sampleTool]) {
+    for (const [key, values] of Object.entries(SAMPLES[sampleTool])) S.client[key] = { ...values };
+    if (sampleTool === "taxes") S.taxTab = 0;
+    S.sampleTool = sampleTool;
     location.replace(path);
     return;
   }

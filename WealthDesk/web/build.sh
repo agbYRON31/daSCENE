@@ -35,6 +35,7 @@ cp web/privacy.html web/terms.html web/legal.css "$out/"
 cp web/index.html "$out/app.html"
 cp Resources/catalog.json Resources/taxdata.json Resources/statetax.json "$out/data/"
 cp -R web/media "$out/media"
+cp -R web/fonts "$out/fonts"
 touch "$out/.nojekyll"
 
 if [[ $full == 1 ]]; then

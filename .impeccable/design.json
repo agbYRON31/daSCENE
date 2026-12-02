@@ -1,0 +1,594 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T02:45:59.843283+00:00",
+  "title": "Design System: SimplyWealth",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "canonical": "#efede6",
+        "tonalRamp": [
+          "oklch(15% 0.005 95)",
+          "oklch(26% 0.007 95)",
+          "oklch(38% 0.010 95)",
+          "oklch(50% 0.012 95)",
+          "oklch(62% 0.010 95)",
+          "oklch(74% 0.007 95)",
+          "oklch(85% 0.005 95)",
+          "oklch(95% 0.003 95)"
+        ]
+      },
+      "paper-raised": {
+        "role": "neutral",
+        "displayName": "Raised Paper",
+        "canonical": "#f7f6f2",
+        "tonalRamp": [
+          "oklch(15% 0.002 95)",
+          "oklch(26% 0.004 95)",
+          "oklch(38% 0.005 95)",
+          "oklch(50% 0.006 95)",
+          "oklch(62% 0.005 95)",
+          "oklch(74% 0.004 95)",
+          "oklch(85% 0.002 95)",
+          "oklch(95% 0.002 95)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Near-Black Ink",
+        "canonical": "#1b1b18",
+        "tonalRamp": [
+          "oklch(15% 0.002 100)",
+          "oklch(26% 0.004 100)",
+          "oklch(38% 0.005 100)",
+          "oklch(50% 0.006 100)",
+          "oklch(62% 0.005 100)",
+          "oklch(74% 0.004 100)",
+          "oklch(85% 0.002 100)",
+          "oklch(95% 0.002 100)"
+        ]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Secondary Ink",
+        "canonical": "#57564f",
+        "tonalRamp": [
+          "oklch(15% 0.004 100)",
+          "oklch(26% 0.006 100)",
+          "oklch(38% 0.008 100)",
+          "oklch(50% 0.010 100)",
+          "oklch(62% 0.008 100)",
+          "oklch(74% 0.006 100)",
+          "oklch(85% 0.004 100)",
+          "oklch(95% 0.003 100)"
+        ]
+      },
+      "ink-faint": {
+        "role": "neutral",
+        "displayName": "Faint Ink",
+        "canonical": "#5f5d55",
+        "tonalRamp": [
+          "oklch(15% 0.005 100)",
+          "oklch(26% 0.007 100)",
+          "oklch(38% 0.010 100)",
+          "oklch(50% 0.012 100)",
+          "oklch(62% 0.010 100)",
+          "oklch(74% 0.007 100)",
+          "oklch(85% 0.005 100)",
+          "oklch(95% 0.003 100)"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgba(60, 50, 20, 0.16)",
+        "tonalRamp": [
+          "oklch(15% 0.012 90)",
+          "oklch(26% 0.018 90)",
+          "oklch(38% 0.024 90)",
+          "oklch(50% 0.030 90)",
+          "oklch(62% 0.024 90)",
+          "oklch(74% 0.018 90)",
+          "oklch(85% 0.012 90)",
+          "oklch(95% 0.007 90)"
+        ]
+      },
+      "ledger-green": {
+        "role": "primary",
+        "displayName": "Ledger Green",
+        "canonical": "#1e5a3e",
+        "tonalRamp": [
+          "oklch(15% 0.029 158)",
+          "oklch(26% 0.042 158)",
+          "oklch(38% 0.056 158)",
+          "oklch(50% 0.070 158)",
+          "oklch(62% 0.056 158)",
+          "oklch(74% 0.042 158)",
+          "oklch(85% 0.029 158)",
+          "oklch(95% 0.018 158)"
+        ]
+      },
+      "ledger-green-deep": {
+        "role": "primary",
+        "displayName": "Ledger Green Deep",
+        "canonical": "#17482f",
+        "tonalRamp": [
+          "oklch(15% 0.025 158)",
+          "oklch(26% 0.036 158)",
+          "oklch(38% 0.048 158)",
+          "oklch(50% 0.060 158)",
+          "oklch(62% 0.048 158)",
+          "oklch(74% 0.036 158)",
+          "oklch(85% 0.025 158)",
+          "oklch(95% 0.015 158)"
+        ]
+      },
+      "on-green": {
+        "role": "neutral",
+        "displayName": "On Green",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.002 0)",
+          "oklch(26% 0.002 0)",
+          "oklch(38% 0.002 0)",
+          "oklch(50% 0.002 0)",
+          "oklch(62% 0.002 0)",
+          "oklch(74% 0.002 0)",
+          "oklch(85% 0.002 0)",
+          "oklch(95% 0.002 0)"
+        ]
+      },
+      "selection": {
+        "role": "primary",
+        "displayName": "Selection Tint",
+        "canonical": "rgba(30, 90, 62, 0.2)",
+        "tonalRamp": [
+          "oklch(15% 0.029 158)",
+          "oklch(26% 0.042 158)",
+          "oklch(38% 0.056 158)",
+          "oklch(50% 0.070 158)",
+          "oklch(62% 0.056 158)",
+          "oklch(74% 0.042 158)",
+          "oklch(85% 0.029 158)",
+          "oklch(95% 0.018 158)"
+        ]
+      },
+      "dark-paper": {
+        "role": "neutral",
+        "displayName": "Dark Paper",
+        "canonical": "#1a1a19",
+        "tonalRamp": [
+          "oklch(15% 0.002 100)",
+          "oklch(26% 0.002 100)",
+          "oklch(38% 0.002 100)",
+          "oklch(50% 0.002 100)",
+          "oklch(62% 0.002 100)",
+          "oklch(74% 0.002 100)",
+          "oklch(85% 0.002 100)",
+          "oklch(95% 0.002 100)"
+        ]
+      },
+      "dark-paper-raised": {
+        "role": "neutral",
+        "displayName": "Dark Raised Paper",
+        "canonical": "#232322",
+        "tonalRamp": [
+          "oklch(15% 0.002 100)",
+          "oklch(26% 0.002 100)",
+          "oklch(38% 0.002 100)",
+          "oklch(50% 0.002 100)",
+          "oklch(62% 0.002 100)",
+          "oklch(74% 0.002 100)",
+          "oklch(85% 0.002 100)",
+          "oklch(95% 0.002 100)"
+        ]
+      },
+      "dark-ink": {
+        "role": "neutral",
+        "displayName": "Dark-Mode Ink",
+        "canonical": "#f2f2f2",
+        "tonalRamp": [
+          "oklch(15% 0.002 0)",
+          "oklch(26% 0.002 0)",
+          "oklch(38% 0.002 0)",
+          "oklch(50% 0.002 0)",
+          "oklch(62% 0.002 0)",
+          "oklch(74% 0.002 0)",
+          "oklch(85% 0.002 0)",
+          "oklch(95% 0.002 0)"
+        ]
+      },
+      "dark-ink-secondary": {
+        "role": "neutral",
+        "displayName": "Dark-Mode Secondary Ink",
+        "canonical": "#b4b3ad",
+        "tonalRamp": [
+          "oklch(15% 0.003 100)",
+          "oklch(26% 0.005 100)",
+          "oklch(38% 0.006 100)",
+          "oklch(50% 0.008 100)",
+          "oklch(62% 0.006 100)",
+          "oklch(74% 0.005 100)",
+          "oklch(85% 0.003 100)",
+          "oklch(95% 0.002 100)"
+        ]
+      },
+      "dark-ink-faint": {
+        "role": "neutral",
+        "displayName": "Dark-Mode Faint Ink",
+        "canonical": "#9c9b95",
+        "tonalRamp": [
+          "oklch(15% 0.003 100)",
+          "oklch(26% 0.005 100)",
+          "oklch(38% 0.006 100)",
+          "oklch(50% 0.008 100)",
+          "oklch(62% 0.006 100)",
+          "oklch(74% 0.005 100)",
+          "oklch(85% 0.003 100)",
+          "oklch(95% 0.002 100)"
+        ]
+      },
+      "dark-hairline": {
+        "role": "neutral",
+        "displayName": "Dark Hairline",
+        "canonical": "rgba(255, 255, 255, 0.12)",
+        "tonalRamp": [
+          "oklch(15% 0.002 0)",
+          "oklch(26% 0.002 0)",
+          "oklch(38% 0.002 0)",
+          "oklch(50% 0.002 0)",
+          "oklch(62% 0.002 0)",
+          "oklch(74% 0.002 0)",
+          "oklch(85% 0.002 0)",
+          "oklch(95% 0.002 0)"
+        ]
+      },
+      "dark-green-fill": {
+        "role": "primary",
+        "displayName": "Dark Green Fill",
+        "canonical": "#2a7a57",
+        "tonalRamp": [
+          "oklch(15% 0.037 160)",
+          "oklch(26% 0.054 160)",
+          "oklch(38% 0.072 160)",
+          "oklch(50% 0.090 160)",
+          "oklch(62% 0.072 160)",
+          "oklch(74% 0.054 160)",
+          "oklch(85% 0.037 160)",
+          "oklch(95% 0.022 160)"
+        ]
+      },
+      "dark-green-text": {
+        "role": "primary",
+        "displayName": "Dark Mint Text",
+        "canonical": "#6fcfa2",
+        "tonalRamp": [
+          "oklch(15% 0.046 162)",
+          "oklch(26% 0.066 162)",
+          "oklch(38% 0.088 162)",
+          "oklch(50% 0.110 162)",
+          "oklch(62% 0.088 162)",
+          "oklch(74% 0.066 162)",
+          "oklch(85% 0.046 162)",
+          "oklch(95% 0.028 162)"
+        ]
+      },
+      "dark-selection": {
+        "role": "primary",
+        "displayName": "Dark Selection Tint",
+        "canonical": "rgba(111, 207, 162, 0.25)",
+        "tonalRamp": [
+          "oklch(15% 0.046 162)",
+          "oklch(26% 0.066 162)",
+          "oklch(38% 0.088 162)",
+          "oklch(50% 0.110 162)",
+          "oklch(62% 0.088 162)",
+          "oklch(74% 0.066 162)",
+          "oklch(85% 0.046 162)",
+          "oklch(95% 0.028 162)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Landing headline only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section heads on public pages."
+      },
+      "question": {
+        "displayName": "Question",
+        "purpose": "Each client question in the question index."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Values in the worked ledger; total at 34px in green."
+      },
+      "formula": {
+        "displayName": "Formula",
+        "purpose": "Written-out calculations beside figures."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "The name in Caslon, header only."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Two-sentence intro under the headline."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text on public pages (app runs 15px/1.45)."
+      },
+      "answer": {
+        "displayName": "Answer",
+        "purpose": "Green sample answers in the question index."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Column heads, notes, footer."
+      },
+      "tag": {
+        "displayName": "Tag",
+        "purpose": "The lowercase sample marker."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "All button labels."
+      }
+    },
+    "themes": {
+      "source": "WealthDesk/web/welcome.html :root custom properties; dark applies under prefers-color-scheme: dark unless data-theme=\"light\", or when data-theme=\"dark\".",
+      "map": {
+        "--bg": [
+          "paper",
+          "dark-paper"
+        ],
+        "--surface": [
+          "paper-raised",
+          "dark-paper-raised"
+        ],
+        "--text": [
+          "ink",
+          "dark-ink"
+        ],
+        "--rule": [
+          "ink",
+          "dark-ink"
+        ],
+        "--secondary": [
+          "ink-secondary",
+          "dark-ink-secondary"
+        ],
+        "--faint": [
+          "ink-faint",
+          "dark-ink-faint"
+        ],
+        "--hair": [
+          "hairline",
+          "dark-hairline"
+        ],
+        "--accent": [
+          "ledger-green",
+          "dark-green-fill"
+        ],
+        "--accent-text": [
+          "ledger-green",
+          "dark-green-text"
+        ],
+        "--select": [
+          "selection",
+          "dark-selection"
+        ],
+        "--shot-edge": [
+          "rgba(0,0,0,.16)",
+          "rgba(255,255,255,.12)"
+        ]
+      }
+    },
+    "shadows": [
+      {
+        "name": "none-public",
+        "value": "none",
+        "purpose": "Public pages (landing, privacy, terms) carry no shadows; the video frame uses a 1px outline in --shot-edge instead."
+      },
+      {
+        "name": "control-lift",
+        "value": "0 1px 2px rgba(0, 0, 0, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.06)",
+        "purpose": "App workspace only: selected segment of a segmented control and small toolbar buttons. Dark: 0 1px 2px rgba(0,0,0,.5), 0 0 0 .5px rgba(255,255,255,.08)."
+      },
+      {
+        "name": "menu",
+        "value": "0 8px 28px rgba(0,0,0,.22), 0 0 0 .5px var(--hair)",
+        "purpose": "App workspace only: dropdown menus floating over content."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "House easing for state changes on public pages."
+      },
+      {
+        "name": "question-color",
+        "value": "color .25s cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Question turns green on hover/focus."
+      },
+      {
+        "name": "answer-slide",
+        "value": "transform .35s cubic-bezier(.16, 1, .3, 1); translateX(-6px)",
+        "purpose": "Sample answer slides toward its question on hover/focus; disabled under 560px."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transition: none",
+        "purpose": "prefers-reduced-motion removes every transition and transform; colour change remains."
+      },
+      {
+        "name": "app-state",
+        "value": ".12s–.2s ease-out",
+        "purpose": "App workspace control transitions (transform .12s, .18s ease-out, transform .2s)."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack",
+        "value": "900px",
+        "purpose": "Two-column bands stack; ledger formula moves to a second line."
+      },
+      {
+        "name": "narrow",
+        "value": "560px",
+        "purpose": "Question rows stack; primary buttons go full width."
+      },
+      {
+        "name": "legal-narrow",
+        "value": "480px",
+        "purpose": "Legal pages drop gutter to 16px."
+      }
+    ],
+    "fonts": [
+      {
+        "family": "Libre Caslon Text",
+        "weights": "400",
+        "files": [
+          "WealthDesk/web/fonts/libre-caslon-text-400-latin.woff2",
+          "WealthDesk/web/fonts/libre-caslon-text-400-latin-ext.woff2"
+        ],
+        "loading": "self-hosted, font-display: swap, latin preloaded"
+      },
+      {
+        "family": "Source Sans 3",
+        "weights": "200 900 (variable)",
+        "files": [
+          "WealthDesk/web/fonts/source-sans-3-latin.woff2",
+          "WealthDesk/web/fonts/source-sans-3-latin-ext.woff2"
+        ],
+        "loading": "self-hosted, font-display: swap"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action per view: ledger green, white Source Sans 600, 3px corners, optional trailing arrow.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Try a client scenario <svg viewBox=\"0 0 16 16\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 8h10M9 4l4 4-4 4\"/></svg></a>",
+      "css": ":host, :root { --bg:#efede6; --text:#1b1b18; --secondary:#57564f; --faint:#5f5d55; --hair:rgba(60,50,20,.16); --rule:#1b1b18; --accent:#1e5a3e; --accent-text:#1e5a3e; --on-accent:#fff; --font:'Source Sans 3',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; --serif:'Libre Caslon Text','New York',ui-serif,Georgia,serif; } .ds-btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:14px 22px; border-radius:3px; font:600 16px/1 var(--font); text-decoration:none; border:1px solid transparent; white-space:nowrap; cursor:pointer; } .ds-btn:focus-visible { outline:2px solid var(--accent-text); outline-offset:3px; } .ds-btn-primary { background:var(--accent); color:var(--on-accent); } .ds-btn-primary:hover { background:#17482f; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action: paper ground, ink text, hairline border that darkens to ink on hover.",
+      "html": "<a class=\"ds-btn ds-btn-ghost\" href=\"#\">Try a client scenario</a> <a class=\"ds-btn ds-btn-ghost ds-btn-small\" href=\"#\">Open Advisor Mode</a>",
+      "css": ":host, :root { --bg:#efede6; --text:#1b1b18; --secondary:#57564f; --faint:#5f5d55; --hair:rgba(60,50,20,.16); --rule:#1b1b18; --accent:#1e5a3e; --accent-text:#1e5a3e; --on-accent:#fff; --font:'Source Sans 3',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; --serif:'Libre Caslon Text','New York',ui-serif,Georgia,serif; } .ds-btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:14px 22px; border-radius:3px; font:600 16px/1 var(--font); text-decoration:none; border:1px solid transparent; white-space:nowrap; cursor:pointer; } .ds-btn:focus-visible { outline:2px solid var(--accent-text); outline-offset:3px; } .ds-btn-ghost { background:var(--bg); border-color:var(--hair); color:var(--text); } .ds-btn-ghost:hover { border-color:var(--text); } .ds-btn-small { padding:10px 16px; font-size:15px; }"
+    },
+    {
+      "name": "Header",
+      "kind": "nav",
+      "refersTo": "header",
+      "description": "64px bar over a hairline: Caslon wordmark left, one small ghost button right.",
+      "html": "<header class=\"ds-top\"><a class=\"ds-wordmark\" href=\"#\">SimplyWealth</a><a class=\"ds-btn ds-btn-ghost ds-btn-small\" href=\"#\">Open Advisor Mode</a></header>",
+      "css": ":host, :root { --bg:#efede6; --text:#1b1b18; --secondary:#57564f; --faint:#5f5d55; --hair:rgba(60,50,20,.16); --rule:#1b1b18; --accent:#1e5a3e; --accent-text:#1e5a3e; --on-accent:#fff; --font:'Source Sans 3',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; --serif:'Libre Caslon Text','New York',ui-serif,Georgia,serif; } .ds-btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:14px 22px; border-radius:3px; font:600 16px/1 var(--font); text-decoration:none; border:1px solid transparent; white-space:nowrap; cursor:pointer; } .ds-btn:focus-visible { outline:2px solid var(--accent-text); outline-offset:3px; } .ds-top { display:flex; align-items:center; justify-content:space-between; height:64px; padding:0 24px; background:var(--bg); border-bottom:1px solid var(--hair); } .ds-wordmark { font:400 22px/1 var(--serif); color:var(--text); text-decoration:none; } .ds-btn-ghost { background:var(--bg); border-color:var(--hair); color:var(--text); } .ds-btn-ghost:hover { border-color:var(--text); } .ds-btn-small { padding:10px 16px; font-size:15px; }"
+    },
+    {
+      "name": "Question Index",
+      "kind": "custom",
+      "refersTo": "question-row",
+      "description": "Unnumbered ruled list of client questions in Caslon, each with a green computed sample answer in a fixed right column; hover turns the question green and slides the answer 6px toward it.",
+      "html": "<div class=\"ds-qi\"><p class=\"ds-qi-note\"><span>Client questions</span><span>Sample answers</span></p><ul class=\"ds-qi-list\"><li><a href=\"#\"><span class=\"ds-q\">How much could I save?</span><span class=\"ds-a\">$396,531 in 20 years<small class=\"ds-s\">sample</small></span></a></li><li><a href=\"#\"><span class=\"ds-q\">What if markets fall?</span><span class=\"ds-a\">−14.4% on a 60/40 mix<small class=\"ds-s\">sample</small></span></a></li><li><a href=\"#\"><span class=\"ds-q\">What are markets doing right now?</span><span class=\"ds-a\">today's reading, in plain words</span></a></li></ul></div>",
+      "css": ":host, :root { --bg:#efede6; --text:#1b1b18; --secondary:#57564f; --faint:#5f5d55; --hair:rgba(60,50,20,.16); --rule:#1b1b18; --accent:#1e5a3e; --accent-text:#1e5a3e; --on-accent:#fff; --font:'Source Sans 3',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; --serif:'Libre Caslon Text','New York',ui-serif,Georgia,serif; } .ds-qi { background:var(--bg); padding:16px; font:400 17px/1.55 var(--font); color:var(--text); } .ds-qi-note { display:flex; justify-content:space-between; margin:0 0 8px; font-size:13.5px; color:var(--faint); } .ds-qi-list { margin:0; padding:0; list-style:none; border-top:2px solid var(--rule); } .ds-qi-list li { border-bottom:1px solid var(--hair); } .ds-qi-list a { display:grid; grid-template-columns:1fr minmax(180px,250px); align-items:baseline; gap:24px; padding:15px 2px; color:var(--text); text-decoration:none; } .ds-q { font:400 clamp(22px,2.2vw,31px)/1.18 var(--serif); letter-spacing:-.005em; transition:color .25s cubic-bezier(.16,1,.3,1); } .ds-a { font-size:15px; color:var(--accent-text); text-align:right; font-variant-numeric:tabular-nums lining-nums; transition:transform .35s cubic-bezier(.16,1,.3,1); } .ds-s { margin-left:8px; font-size:11.5px; letter-spacing:.04em; color:var(--faint); } .ds-qi-list a:hover .ds-q, .ds-qi-list a:focus-visible .ds-q { color:var(--accent-text); } .ds-qi-list a:hover .ds-a, .ds-qi-list a:focus-visible .ds-a { transform:translateX(-6px); } .ds-qi-list a:focus-visible { outline:2px solid var(--accent-text); outline-offset:-2px; } @media (prefers-reduced-motion: reduce) { .ds-q, .ds-a { transition:none; } }"
+    },
+    {
+      "name": "Worked Calculation Ledger",
+      "kind": "custom",
+      "refersTo": "ledger-total",
+      "description": "Three-column ruled ledger: plain term, Caslon formula, right-aligned Caslon figure; the total closes on a 2px ink rule in green at 34px.",
+      "html": "<div class=\"ds-work\"><p class=\"ds-work-head\"><span>How much could I save? · worked</span><span>Sample numbers</span></p><dl class=\"ds-rows\"><div><dt>$50,000 today, grown for 240 months</dt><dd class=\"ds-f\">50,000 × (1 + 0.06 ÷ 12)<sup>240</sup></dd><dd class=\"ds-v\">$165,510</dd></div><div><dt>$500 a month, added at each month's end</dt><dd class=\"ds-f\">500 × ((1 + 0.06 ÷ 12)<sup>240</sup> − 1) ÷ (0.06 ÷ 12)</dd><dd class=\"ds-v\">$231,020</dd></div><div class=\"ds-total\"><dt>In 20 years</dt><dd class=\"ds-f\"></dd><dd class=\"ds-v\">$396,531</dd></div></dl></div>",
+      "css": ":host, :root { --bg:#efede6; --text:#1b1b18; --secondary:#57564f; --faint:#5f5d55; --hair:rgba(60,50,20,.16); --rule:#1b1b18; --accent:#1e5a3e; --accent-text:#1e5a3e; --on-accent:#fff; --font:'Source Sans 3',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; --serif:'Libre Caslon Text','New York',ui-serif,Georgia,serif; } .ds-work { background:var(--bg); padding:16px; border-top:2px solid var(--rule); font:400 17px/1.55 var(--font); color:var(--text); } .ds-work-head { display:flex; justify-content:space-between; margin:10px 0 0; font-size:13.5px; color:var(--faint); } .ds-rows { margin:0; } .ds-rows div { display:grid; grid-template-columns:minmax(180px,1fr) minmax(0,1.3fr) 140px; gap:24px; align-items:baseline; padding:16px 0; border-bottom:1px solid var(--hair); } .ds-rows dd { margin:0; } .ds-f { font:400 17px/1.4 var(--serif); color:var(--secondary); font-variant-numeric:lining-nums; } .ds-f sup { font-size:.7em; } .ds-v { font:400 26px/1 var(--serif); text-align:right; font-variant-numeric:tabular-nums lining-nums; } .ds-total { border-bottom:2px solid var(--rule) !important; } .ds-total dt { font-weight:600; } .ds-total .ds-v { font-size:34px; color:var(--accent-text); }"
+    },
+    {
+      "name": "Privacy Ledger",
+      "kind": "card",
+      "refersTo": "ledger-row",
+      "description": "Two-column ruled definition list: 600-weight term, secondary-ink description. The system's stand-in for cards.",
+      "html": "<dl class=\"ds-ledger\"><div><dt>Nothing stored</dt><dd>Inputs live in the browser tab's memory and are cleared when you close it.</dd></div><div><dt>Nothing sent</dt><dd>Calculations run on your device.</dd></div><div><dt>No accounts or tracking</dt><dd>No sign-up, no client records and no analytics. <a href=\"#\">Privacy policy</a></dd></div></dl>",
+      "css": ":host, :root { --bg:#efede6; --text:#1b1b18; --secondary:#57564f; --faint:#5f5d55; --hair:rgba(60,50,20,.16); --rule:#1b1b18; --accent:#1e5a3e; --accent-text:#1e5a3e; --on-accent:#fff; --font:'Source Sans 3',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; --serif:'Libre Caslon Text','New York',ui-serif,Georgia,serif; } .ds-ledger { margin:0; padding:16px; background:var(--bg); border-top:2px solid var(--rule); font:400 17px/1.55 var(--font); color:var(--text); } .ds-ledger div { display:grid; grid-template-columns:200px 1fr; gap:24px; padding:16px 0; border-bottom:1px solid var(--hair); } .ds-ledger dt { font-weight:600; } .ds-ledger dd { margin:0; color:var(--secondary); } .ds-ledger a { color:var(--accent-text); text-underline-offset:.18em; text-decoration-thickness:1px; } .ds-ledger a:focus-visible { outline:2px solid var(--accent-text); outline-offset:3px; }"
+    },
+    {
+      "name": "Footer Disclaimer",
+      "kind": "custom",
+      "refersTo": "footer",
+      "description": "Hairline, faint 13.5px disclaimer paragraphs at 70ch, link row in ink.",
+      "html": "<footer class=\"ds-foot\"><p>Educational calculations and hypothetical illustrations. Not investment, tax or legal advice, and not a recommendation or a prediction.</p><p>SimplyWealth is an independent application, not affiliated with or endorsed by Morgan Stanley.</p><p class=\"ds-links\"><a href=\"#\">Privacy</a> · <a href=\"#\">Terms</a> · <a href=\"#\">Feedback</a></p></footer>",
+      "css": ":host, :root { --bg:#efede6; --text:#1b1b18; --secondary:#57564f; --faint:#5f5d55; --hair:rgba(60,50,20,.16); --rule:#1b1b18; --accent:#1e5a3e; --accent-text:#1e5a3e; --on-accent:#fff; --font:'Source Sans 3',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif; --serif:'Libre Caslon Text','New York',ui-serif,Georgia,serif; } .ds-foot { background:var(--bg); border-top:1px solid var(--hair); padding:28px 16px 48px; color:var(--faint); font:400 13.5px/1.55 var(--font); } .ds-foot p { margin:0 0 8px; max-width:70ch; } .ds-links { margin-top:14px !important; } .ds-links a { color:var(--text); text-underline-offset:.18em; text-decoration-thickness:1px; } .ds-links a:hover { color:var(--accent-text); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Ruled Ledger",
+    "overview": "SimplyWealth is set like a well-kept ledger on warm paper. Questions and figures are written in a book face, Libre Caslon Text, at regular weight; everything that explains, labels or instructs is in Source Sans 3. Structure comes from lines, not boxes: a 2px ink rule opens every list, and hairlines close each row. The single colour is a deep ledger green, and it marks only what is live: a link, a computed answer, the primary action, a total.\n\nThe public pages (landing, privacy, terms) are flat and unboxed. Depth is never simulated; grouping comes from rules, measure and alignment. Figures are typeset, not decorated: tabular, lining numerals, right-aligned in a fixed column so a reader can scan totals the way they would on a statement. Density is calm, with one idea per row and generous row padding (15–16px) between hairlines.\n\nThe app workspace (`app.html`, styled from `styles.css`) shares the palette, the fonts and the green, and carries a quieter macOS-derived dialect for working controls: segmented controls, a toolbar, flat bordered panels at 4px corners. Client Mode returns to the ledger voice, with Caslon answer heads at 40–44px.",
+    "keyCharacteristics": [
+      "Warm paper ground, near-black ink, one green for anything live.",
+      "Caslon for questions, headings and figures; Source Sans for everything else.",
+      "A 2px ink rule opens each list; 1px hairlines separate rows.",
+      "Square-ish corners (2–3px) and no shadows on public pages.",
+      "Numbers in tabular lining figures, right-aligned in a fixed column.",
+      "Light and dark themes from the same token names; dark follows the system unless `data-theme` pins it."
+    ],
+    "rules": [
+      {
+        "name": "The Live Ink Rule",
+        "body": "Green means live: something you can click, or a number the app computed. Static prose, headings and labels are never green.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Accent Rule",
+        "body": "There is no secondary or tertiary brand colour. The app's status colours (red, orange, blue, a brighter green) exist only for chart and state signals inside the workspace, never on public pages.",
+        "section": "colors"
+      },
+      {
+        "name": "The Spoken-Question Rule",
+        "body": "Anything phrased the way a client would say it, or any figure that answers it, is set in Caslon. Instructions, labels and buttons are Source Sans.",
+        "section": "typography"
+      },
+      {
+        "name": "The Regular-Weight Serif Rule",
+        "body": "Caslon is never bolded. Hierarchy comes from the clamp sizes above; only Source Sans takes weight 600 (buttons, ledger terms).",
+        "section": "typography"
+      },
+      {
+        "name": "The Lining Figures Rule",
+        "body": "Every computed number uses `font-variant-numeric: tabular-nums lining-nums`, so columns align and old-style figures never appear in data.",
+        "section": "typography"
+      },
+      {
+        "name": "The Rules-Not-Boxes Rule",
+        "body": "Content is grouped by ruled lines, never by shadowed or filled cards. Where the app needs a container, it is a flat 1px bordered panel (4px corners, no shadow).",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** open every list or table with a 2px ink rule and separate its rows with 1px hairlines.",
+      "**Do** set client questions, section heads and computed figures in Libre Caslon Text at weight 400.",
+      "**Do** keep green for live things only: links, computed answers, totals, the primary button, focus.",
+      "**Do** right-align figures in a fixed column with tabular lining numerals.",
+      "**Do** label every sample figure as a sample, with the faint lowercase `sample` tag or a column label.",
+      "**Do** define both themes from the same token names, with a separate lighter green for text on dark paper.",
+      "**Do** use the house easing `cubic-bezier(.16, 1, .3, 1)` for state motion and drop it under `prefers-reduced-motion`.",
+      "**Do** carry the disclaimer footer on every surface."
+    ],
+    "donts": [
+      "**Don't** put shadows, gradients or filled cards on public pages; group with rules and spacing.",
+      "**Don't** bold Caslon or use it for buttons, labels or instructions.",
+      "**Don't** round corners beyond 3px on public pages, and never use pill buttons there.",
+      "**Don't** introduce a second accent colour; status colours stay inside app charts and states.",
+      "**Don't** use uppercase, letter-spaced labels above headings; column labels are sentence case at 13.5px.",
+      "**Don't** use old-style or proportional figures in any computed value."
+    ]
+  }
+}
