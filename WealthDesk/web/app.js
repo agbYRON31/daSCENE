@@ -2378,6 +2378,7 @@ const SAMPLES = {
   risk: { "client.risk": { v: "2,000,000", we: "60", wb: "40", eq: "-20", dy: "1", dur: "6", infl: "0", w: "0" } },
   decisions: { "client.retirement": RETIRE_SAMPLE, "client.decisions.B": { retire: "62" } },
   taxes: { "client.inflation": { c: "80,000", i: "3", n: "20" } },
+  medicare: { [MKEY]: { magi: "120,000", status: "1", n: "1", plan: "40" } },
 };
 function route() {
   const [path, query] = location.hash.split("?");

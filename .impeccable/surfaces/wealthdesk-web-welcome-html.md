@@ -17,10 +17,12 @@ OWN-WORLD: Warm paper ground, deep green ink for anything live, near-black Libre
 
 STORY: A visitor sees the eight questions their clients really ask, notices each already has a computed answer, believes the tool can answer them live in a meeting, and clicks one to try it.
 
-FIRST VIEWPORT: Left column 400px: two-line headline, one-sentence lede, Try a client scenario, a trust line. Right column: the eight questions set at 32px Libre Caslon in a numbered ruled list, each with a green sample answer right-aligned; every row links into its tool. Open Advisor Mode sits in the header.
+FIRST VIEWPORT: Left column 400px: the headline (wraps to four lines at that measure), a two-sentence lede, Try a client scenario, a trust line. Right column: the eight questions, each phrased as the client asks it, set at up to 31px Libre Caslon in an unnumbered ruled list under a 2px ink rule (the order carries no meaning, so no numerals), each with a green answer in a fixed right column: seven computed from sample numbers and tagged "sample", and the markets row, which describes rather than shows the latest published reading (a static page would go stale) and is tagged "latest"; every row links into its tool. Open Advisor Mode sits in the header.
 
 FORM: The client's questions, position 4 of 7 on my ordered list; seed:95b10805c72a4424.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 
-Signature interaction: hovering or focusing a question turns it green and slides its sample answer to full ink; the row is the link.
+Signature interaction: hovering or focusing a question turns it green and slides its sample answer 6px toward it, staying inside the rule; the row is the link.
+
+BUILD NOTE: The recorded build path is comp-first, but no reference-capable image generation was available, so this build was code-led from the chosen decision-page sketch (`.impeccable/mocks/decision/questions.html`), which serves as the critique reference. The user was told and proceeded by choosing that sketch.

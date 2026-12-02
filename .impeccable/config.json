@@ -1,3 +1,40 @@
 {
-  "buildPath": "comp"
+  "buildPath": "comp",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [
+      "WealthDesk/dist/**"
+    ],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "WealthDesk/web/welcome.html"
+        ],
+        "createdAt": "2026-12-02T02:36:58.744Z",
+        "reason": "Claude: static-analysis false positive; every section.band has padding-block clamp(48px,7vw,80px) above its text, confirmed in the 1440 and 390 captures"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "WealthDesk/web/welcome.html"
+        ],
+        "createdAt": "2026-12-02T02:36:58.761Z",
+        "reason": "Claude: static read cannot resolve clamp() font sizes; rendered h1 54px, h2 38px over 17px body in the 1440 capture"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "WealthDesk/web/privacy.html",
+          "WealthDesk/web/terms.html",
+          "WealthDesk/web/welcome.html"
+        ],
+        "createdAt": "2026-12-02T02:36:58.778Z",
+        "reason": "user confirmed: chose 'Keep current look' (paper ground #efede6) for the site; privacy and terms share it"
+      }
+    ]
+  }
 }

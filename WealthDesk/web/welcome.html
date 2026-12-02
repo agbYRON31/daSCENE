@@ -80,19 +80,19 @@
       padding-block: clamp(40px, 6vw, 64px) clamp(48px, 7vw, 88px); align-items: start; }
     .lead h1 { font: 400 clamp(38px, 4.2vw, 54px)/1.06 var(--serif); letter-spacing: -0.015em; margin: 0 0 22px; text-wrap: balance; }
     .lead .lede { font-size: 18px; color: var(--secondary); margin: 0 0 30px; max-width: 34ch; }
-    .lead .trust { margin: 26px 0 0; font-size: 14.5px; color: var(--faint); max-width: 36ch; }
+    .lead .trust { margin: 26px 0 0; font-size: 14.5px; color: var(--faint); max-width: 36ch; text-wrap: pretty; }
     .lead .trust a { color: var(--faint); }
 
     .index { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--rule); }
     .index li { border-bottom: 1px solid var(--hair); }
-    .index a { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 24px; padding: 15px 2px;
+    .index a { display: grid; grid-template-columns: 1fr minmax(180px, 250px); align-items: baseline; gap: 24px; padding: 15px 2px;
       color: var(--text); text-decoration: none; }
-    .index .q { font: 400 clamp(22px, 2.2vw, 31px)/1.18 var(--serif); letter-spacing: -0.005em; transition: color .25s cubic-bezier(.16, 1, .3, 1); }
+    .index .q { font: 400 clamp(22px, 2.2vw, 31px)/1.18 var(--serif); letter-spacing: -0.005em; text-wrap: balance; transition: color .25s cubic-bezier(.16, 1, .3, 1); }
     .index .a { font-size: 15px; color: var(--accent-text); text-align: right; font-variant-numeric: tabular-nums lining-nums;
-      transform: translateX(6px); transition: transform .35s cubic-bezier(.16, 1, .3, 1); }
+      text-wrap: balance; transition: transform .35s cubic-bezier(.16, 1, .3, 1); }
     .index .s { margin-left: 8px; font-size: 11.5px; letter-spacing: .04em; color: var(--faint); }
     .index a:hover .q, .index a:focus-visible .q { color: var(--accent-text); }
-    .index a:hover .a, .index a:focus-visible .a { transform: none; }
+    .index a:hover .a, .index a:focus-visible .a { transform: translateX(-6px); }
     .index a:focus-visible { outline-offset: -2px; }
     .index-note { display: flex; justify-content: space-between; margin: 0 0 8px; font-size: 13.5px; color: var(--faint); }
     .index-foot { margin: 12px 0 0; font-size: 13.5px; color: var(--faint); }
@@ -105,11 +105,21 @@
     .film { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: clamp(32px, 5vw, 64px); align-items: start; }
     .film video { width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 2px; outline: 1px solid var(--shot-edge); }
 
-    .behind { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 64px); margin-top: 36px; }
-    .behind figure { margin: 0; }
-    .behind img { width: 100%; height: auto; border-radius: 2px; outline: 1px solid var(--shot-edge); }
-    .behind h3 { font: 600 18px/1.3 var(--font); margin: 20px 0 6px; }
-    .behind figcaption p { font-size: 16px; }
+    .work { margin-top: 34px; border-top: 2px solid var(--rule); }
+    .band .work-head { display: flex; justify-content: space-between; margin: 10px 0 0; font-size: 13.5px; color: var(--faint); max-width: none; }
+    .work-rows { margin: 0; }
+    .work-rows div { display: grid; grid-template-columns: minmax(220px, 1fr) minmax(0, 1.3fr) 160px; gap: 24px; align-items: baseline;
+      padding: 16px 0; border-bottom: 1px solid var(--hair); }
+    .work-rows dt { color: var(--text); }
+    .work-rows dd { margin: 0; }
+    .work-rows .f { font: 400 17px/1.4 var(--serif); color: var(--secondary); font-variant-numeric: lining-nums; }
+    .work-rows .f sup { font-size: .7em; }
+    .work-rows .v { font: 400 26px/1 var(--serif); text-align: right; font-variant-numeric: tabular-nums lining-nums; }
+    .work-rows .total { border-bottom: 2px solid var(--rule); }
+    .work-rows .total dt { font-weight: 600; }
+    .work-rows .total .v { font-size: 34px; color: var(--accent-text); }
+    .work-notes { margin-top: 14px !important; font-size: 15px; }
+    .work-after { margin-top: 26px !important; }
 
     .ledger { margin: 26px 0 0; border-top: 2px solid var(--rule); }
     .ledger div { display: grid; grid-template-columns: 240px 1fr; gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--hair); }
@@ -126,13 +136,16 @@
     footer .links a { color: var(--text); }
 
     @media (max-width: 900px) {
-      .lead, .film, .behind, .close { grid-template-columns: 1fr; }
+      .lead, .film, .close { grid-template-columns: 1fr; }
+      .work-rows div { grid-template-columns: 1fr auto; }
+      .work-rows .f { grid-column: 1 / -1; grid-row: 2; }
       .lead .lede, .lead .trust { max-width: none; }
       .ledger div { grid-template-columns: 1fr; gap: 4px; }
     }
     @media (max-width: 560px) {
       .index a { grid-template-columns: 1fr; gap: 4px; padding: 14px 0; }
-      .index .a { text-align: left; transform: none; }
+      .index .a { text-align: left; }
+      .index a:hover .a, .index a:focus-visible .a { transform: none; }
       .lead .btn.primary { width: 100%; }
       .close .actions .btn { flex: 1 1 100%; }
     }
@@ -160,18 +173,18 @@
         <p class="trust">Built for advisors. Simple for clients. Planning calculations run in your browser, with no account required. <a href="privacy.html">How privacy works</a></p>
       </div>
       <div>
-        <p class="index-note"><span>Client questions</span><span>Sample answers</span></p>
+        <p class="index-note"><span>Client questions</span><span>Answers</span></p>
         <ul class="index" aria-label="Client questions, each with a sample answer">
           <li><a href="app.html#/client/growth?sample"><span class="q">How much could I save?</span><span class="a">$396,531 in 20 years<small class="s">sample</small></span></a></li>
           <li><a href="app.html#/client/retirement?sample"><span class="q">Am I on track for retirement?</span><span class="a">lasts through age 95<small class="s">sample</small></span></a></li>
           <li><a href="app.html#/client/socialsecurity?sample"><span class="q">When should I claim Social Security?</span><span class="a">waiting to 70 catches up at 80<small class="s">sample</small></span></a></li>
           <li><a href="app.html#/client/risk?sample"><span class="q">What if markets fall?</span><span class="a">−14.4% on a 60/40 mix<small class="s">sample</small></span></a></li>
-          <li><a href="app.html#/client/decisions?sample"><span class="q">Compare two plans</span><span class="a">retire at 62 or 65<small class="s">sample</small></span></a></li>
-          <li><a href="app.html#/client/taxes?sample"><span class="q">Taxes &amp; purchasing power</span><span class="a">$80,000 today is $144,489 in 20 years<small class="s">sample</small></span></a></li>
-          <li><a href="app.html#/client/market"><span class="q">Market brief</span><span class="a">today's reading, in plain words</span></a></li>
-          <li><a href="app.html#/client/medicare"><span class="q">Going on Medicare</span><span class="a">Part B and drug costs at your income</span></a></li>
+          <li><a href="app.html#/client/decisions?sample"><span class="q">Should I retire at 62 or 65?</span><span class="a">both last; 62 retires with $658,384 less<small class="s">sample</small></span></a></li>
+          <li><a href="app.html#/client/taxes?sample"><span class="q">What will inflation do to my money?</span><span class="a">$80,000 today is $144,489 in 20 years<small class="s">sample</small></span></a></li>
+          <li><a href="app.html#/client/market"><span class="q">What are markets doing right now?</span><span class="a">opens on the latest reading and its date<small class="s">latest</small></span></a></li>
+          <li><a href="app.html#/client/medicare?sample"><span class="q">What will Medicare cost me?</span><span class="a">$338.60 a month at $120,000 income<small class="s">sample</small></span></a></li>
         </ul>
-        <p class="index-foot">Answers computed by the app from sample numbers. Each question opens with them loaded, labeled as samples.</p>
+        <p class="index-foot">Answers computed by the app from sample numbers; each question opens with them loaded, labeled as samples. The markets question opens on the latest published data, with its date.</p>
       </div>
     </section>
 
@@ -191,16 +204,16 @@
       <div class="wrap">
         <h2 id="behind-head">Behind every answer, the math is on the page</h2>
         <p>Advisor Mode is the workspace the client questions draw on. Every calculator opens blank, and Present to client carries your numbers straight into the matching question.</p>
-        <div class="behind">
-          <figure>
-            <img src="media/calcs.jpg" width="1400" height="875" loading="lazy" alt="The Calculators page in Advisor Mode: a keyword search box above calculators grouped by growth, retirement, portfolio and tax.">
-            <figcaption><h3>116 calculators</h3><p>Retirement, Monte Carlo, stress tests, Social Security, Roth conversions, federal and state tax, Medicare and IRMAA. Each shows its formula, assumptions and sources, checked against an independent audit.</p></figcaption>
-          </figure>
-          <figure>
-            <img src="media/roro_data.jpg" width="1400" height="875" loading="lazy" alt="RoRo Composite data status: where the data comes from, and every FRED and Yahoo Finance series with its latest date.">
-            <figcaption><h3>A daily market reading, sources listed</h3><p>The RoRo Composite scores conditions from −100 to +100 across three horizons, from 18 FRED series and 42 delayed Yahoo Finance closes. Context for the conversation, not a forecast.</p></figcaption>
-          </figure>
+        <div class="work" aria-label="The sample savings calculation, worked">
+          <p class="work-head"><span>How much could I save? · worked</span><span>Sample numbers</span></p>
+          <dl class="work-rows">
+            <div><dt>$50,000 today, grown for 240 months</dt><dd class="f">50,000 × (1 + 0.06 ÷ 12)<sup>240</sup></dd><dd class="v">$165,510</dd></div>
+            <div><dt>$500 a month, added at each month's end</dt><dd class="f">500 × ((1 + 0.06 ÷ 12)<sup>240</sup> − 1) ÷ (0.06 ÷ 12)</dd><dd class="v">$231,020</dd></div>
+            <div class="total"><dt>In 20 years</dt><dd class="f"></dd><dd class="v">$396,531</dd></div>
+          </dl>
+          <p class="work-notes">Assumes a steady 6% a year, compounded monthly, with no taxes or fees. The return is an assumption you choose, not a forecast. Every one of the 116 calculators shows its working like this, and an independent audit re-checks them all: about 2,000 cases, no failures.</p>
         </div>
+        <p class="work-after">The Market Brief works the same way: the RoRo Composite lists every series it draws on, 18 from FRED and 42 delayed Yahoo Finance closes, with the date each was last updated. Context for the conversation, not a forecast.</p>
       </div>
     </section>
 
