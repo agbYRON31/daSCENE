@@ -9,208 +9,222 @@
     // (the site root with #/advisor, #/client/growth and so on) go straight to it.
     if (location.hash.startsWith("#/")) location.replace("app.html" + location.hash);
   </script>
-  <meta name="description" content="Show clients what changes. 116 calculators, a plain-language client view and a daily market reading, in one browser tab. No account required.">
+  <meta name="description" content="The questions your clients ask, answered on screen. Plain-language client tools backed by 116 calculators with every formula shown. No account required.">
   <meta property="og:title" content="SimplyWealth">
-  <meta property="og:description" content="Built for advisors. Simple for clients. 116 calculators, a plain-language client view and a daily market reading, in one browser tab.">
+  <meta property="og:description" content="Built for advisors. Simple for clients. The questions your clients ask, answered on screen.">
   <meta property="og:image" content="https://www.simplywealth.website/media/walkthrough-poster.jpg">
   <meta property="og:url" content="https://www.simplywealth.website/">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="og:type" content="website">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e5a3e'/%3E%3Cpath d='M14 44 L26 30 L35 37 L50 20' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Libre+Caslon+Text:wght@400..700&display=swap">
+  <link rel="preload" href="fonts/libre-caslon-text-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <style>
+    @font-face { font-family: "Libre Caslon Text"; font-weight: 400; font-display: swap;
+      src: url("fonts/libre-caslon-text-400-latin.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: "Libre Caslon Text"; font-weight: 400; font-display: swap;
+      src: url("fonts/libre-caslon-text-400-latin-ext.woff2") format("woff2");
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4, U+2C60-2C7F, U+A720-A7FF; }
+    @font-face { font-family: "Source Sans 3"; font-weight: 200 900; font-display: swap;
+      src: url("fonts/source-sans-3-latin.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: "Source Sans 3"; font-weight: 200 900; font-display: swap;
+      src: url("fonts/source-sans-3-latin-ext.woff2") format("woff2");
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4, U+2C60-2C7F, U+A720-A7FF; }
+
     :root {
-      --bg: #efede6;
-      --surface: #f7f6f2;
-      --text: #1b1b18;
-      --secondary: rgba(27, 27, 24, 0.68);
-      --hair: rgba(60, 50, 20, 0.14);
-      --accent: #1e5a3e;
-      --accent-text: #1e5a3e;
-      --on-accent: #ffffff;
-      --shot-edge: rgba(0, 0, 0, 0.16);
+      --bg: #efede6; --surface: #f7f6f2; --text: #1b1b18; --secondary: #57564f; --faint: #5f5d55;
+      --hair: rgba(60, 50, 20, 0.16); --rule: #1b1b18; --accent: #1e5a3e; --accent-text: #1e5a3e; --on-accent: #ffffff;
+      --select: rgba(30, 90, 62, 0.2); --shot-edge: rgba(0, 0, 0, 0.16);
       --font: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
       --serif: "Libre Caslon Text", "New York", ui-serif, Georgia, serif;
       color-scheme: light;
     }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
-        --bg: #1a1a19;
-        --surface: #232322;
-        --text: #f2f2f2;
-        --secondary: rgba(255, 255, 255, 0.62);
-        --hair: rgba(255, 255, 255, 0.11);
-        --accent: #2a7a57;
-        --accent-text: #5cc495;
-        --shot-edge: rgba(255, 255, 255, 0.1);
-        color-scheme: dark;
+        --bg: #1a1a19; --surface: #232322; --text: #f2f2f2; --secondary: #b4b3ad; --faint: #9c9b95;
+        --hair: rgba(255, 255, 255, 0.12); --rule: #f2f2f2; --accent: #2a7a57; --accent-text: #6fcfa2;
+        --select: rgba(111, 207, 162, 0.25); --shot-edge: rgba(255, 255, 255, 0.12); color-scheme: dark;
       }
     }
     :root[data-theme="dark"] {
-      --bg: #1a1a19; --surface: #232322; --text: #f2f2f2; --secondary: rgba(255, 255, 255, 0.62);
-      --hair: rgba(255, 255, 255, 0.11); --accent: #2a7a57; --accent-text: #5cc495; --shot-edge: rgba(255, 255, 255, 0.1);
-      color-scheme: dark;
+      --bg: #1a1a19; --surface: #232322; --text: #f2f2f2; --secondary: #b4b3ad; --faint: #9c9b95;
+      --hair: rgba(255, 255, 255, 0.12); --rule: #f2f2f2; --accent: #2a7a57; --accent-text: #6fcfa2;
+      --select: rgba(111, 207, 162, 0.25); --shot-edge: rgba(255, 255, 255, 0.12); color-scheme: dark;
     }
+
     * { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; }
+    html { -webkit-text-size-adjust: 100%; scrollbar-color: var(--faint) var(--bg); }
     body { margin: 0; background: var(--bg); color: var(--text); font: 400 17px/1.55 var(--font); -webkit-font-smoothing: antialiased; }
-    a { color: var(--accent-text); }
+    ::selection { background: var(--select); color: var(--text); }
+    a { color: var(--accent-text); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+    :focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
     img, video { display: block; max-width: 100%; }
-    .wrap { max-width: 1120px; margin: 0 auto; padding-inline: 24px; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding-inline: clamp(16px, 4vw, 56px); }
 
-    header { border-bottom: 1px solid var(--hair); }
-    header .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
-    .wordmark { font: 400 20px/1 var(--serif); color: var(--text); text-decoration: none; }
-    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 11px 20px; border-radius: 3px; font: 600 16px/1 var(--font);
-      text-decoration: none; border: 1px solid transparent; white-space: nowrap; }
+    /* Header */
+    .top { border-bottom: 1px solid var(--hair); }
+    .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .wordmark { font: 400 22px/1 var(--serif); color: var(--text); text-decoration: none; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 22px; border-radius: 3px;
+      font: 600 16px/1 var(--font); text-decoration: none; border: 1px solid transparent; white-space: nowrap; }
     .btn.primary { background: var(--accent); color: var(--on-accent); }
-    .btn.primary:hover { filter: brightness(1.08); }
-    .btn.ghost { border-color: var(--hair); color: var(--text); background: var(--surface); }
-    .btn.ghost:hover { border-color: var(--secondary); }
-    .btn.small { padding: 8px 14px; font-size: 14.5px; }
-    .btn:focus-visible, a:focus-visible, video:focus-visible { outline: 3px solid var(--accent-text); outline-offset: 2px; }
+    .btn.primary:hover { background: #17482f; }
+    .btn.ghost { border-color: var(--hair); color: var(--text); }
+    .btn.ghost:hover { border-color: var(--text); }
+    .btn.small { padding: 10px 16px; font-size: 15px; }
+    .btn svg { width: 16px; height: 16px; }
 
-    .hero { padding-block: 72px 40px; text-align: center; }
-    .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--accent-text); margin: 0 0 14px; }
-    h1 { font: 400 clamp(36px, 6vw, 60px)/1.08 var(--serif); letter-spacing: -.015em; margin: 0 auto 18px; max-width: 14ch; }
-    .lede { font-size: clamp(17px, 2vw, 20px); color: var(--secondary); max-width: 40em; margin: 0 auto 30px; }
-    .ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    /* First viewport: headline column + the question index */
+    .lead { display: grid; grid-template-columns: minmax(300px, 400px) 1fr; gap: clamp(40px, 6vw, 88px);
+      padding-block: clamp(40px, 6vw, 64px) clamp(48px, 7vw, 88px); align-items: start; }
+    .lead h1 { font: 400 clamp(38px, 4.2vw, 54px)/1.06 var(--serif); letter-spacing: -0.015em; margin: 0 0 22px; text-wrap: balance; }
+    .lead .lede { font-size: 18px; color: var(--secondary); margin: 0 0 30px; max-width: 34ch; }
+    .lead .trust { margin: 26px 0 0; font-size: 14.5px; color: var(--faint); max-width: 36ch; }
+    .lead .trust a { color: var(--faint); }
 
-    .film { padding-block: 24px 72px; }
-    .film video { width: 100%; aspect-ratio: 16 / 9; border-radius: 2px; background: #000; outline: 1px solid var(--shot-edge); }
-    .film figcaption { text-align: center; color: var(--secondary); font-size: 14.5px; margin-top: 12px; }
+    .index { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--rule); }
+    .index li { border-bottom: 1px solid var(--hair); }
+    .index a { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 24px; padding: 15px 2px;
+      color: var(--text); text-decoration: none; }
+    .index .q { font: 400 clamp(22px, 2.2vw, 31px)/1.18 var(--serif); letter-spacing: -0.005em; transition: color .25s cubic-bezier(.16, 1, .3, 1); }
+    .index .a { font-size: 15px; color: var(--accent-text); text-align: right; font-variant-numeric: tabular-nums lining-nums;
+      transform: translateX(6px); transition: transform .35s cubic-bezier(.16, 1, .3, 1); }
+    .index .s { margin-left: 8px; font-size: 11.5px; letter-spacing: .04em; color: var(--faint); }
+    .index a:hover .q, .index a:focus-visible .q { color: var(--accent-text); }
+    .index a:hover .a, .index a:focus-visible .a { transform: none; }
+    .index a:focus-visible { outline-offset: -2px; }
+    .index-note { display: flex; justify-content: space-between; margin: 0 0 8px; font-size: 13.5px; color: var(--faint); }
+    .index-foot { margin: 12px 0 0; font-size: 13.5px; color: var(--faint); }
 
-    .feature { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: center; padding-block: 56px; border-top: 1px solid var(--hair); }
-    .feature.flip { grid-template-columns: 7fr 5fr; }
-    .feature.flip .copy { order: 2; }
-    .feature h2 { font: 400 clamp(26px, 3.2vw, 34px)/1.15 var(--serif); margin: 0 0 14px; letter-spacing: -.01em; }
-    .feature p { color: var(--secondary); margin: 0 0 12px; }
-    .feature ul { margin: 12px 0 0; padding: 0; list-style: none; }
-    .feature li { padding: 9px 0; border-top: 1px solid var(--hair); }
-    .feature li:last-child { border-bottom: 1px solid var(--hair); }
-    .shot { border-radius: 2px; outline: 1px solid var(--shot-edge); width: 100%; height: auto; }
+    /* Sections */
+    section.band { border-top: 1px solid var(--hair); padding-block: clamp(48px, 7vw, 80px); }
+    section.band h2 { font: 400 clamp(28px, 3vw, 38px)/1.12 var(--serif); letter-spacing: -0.01em; margin: 0 0 14px; text-wrap: balance; max-width: 22ch; }
+    .band p { color: var(--secondary); margin: 0 0 12px; max-width: 62ch; }
 
-    .privacy { border-top: 1px solid var(--hair); padding-block: 56px; }
-    .privacy h2, .pilot h2 { font: 400 clamp(26px, 3.2vw, 34px)/1.15 var(--serif); margin: 0 0 26px; letter-spacing: -.01em; }
-    .ledger { margin: 0; border-top: 1px solid var(--text); }
-    .ledger div { display: grid; grid-template-columns: 220px 1fr; gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--hair); }
+    .film { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: clamp(32px, 5vw, 64px); align-items: start; }
+    .film video { width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 2px; outline: 1px solid var(--shot-edge); }
+
+    .behind { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 64px); margin-top: 36px; }
+    .behind figure { margin: 0; }
+    .behind img { width: 100%; height: auto; border-radius: 2px; outline: 1px solid var(--shot-edge); }
+    .behind h3 { font: 600 18px/1.3 var(--font); margin: 20px 0 6px; }
+    .behind figcaption p { font-size: 16px; }
+
+    .ledger { margin: 26px 0 0; border-top: 2px solid var(--rule); }
+    .ledger div { display: grid; grid-template-columns: 240px 1fr; gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--hair); }
     .ledger dt { font-weight: 600; }
-    .ledger dd { margin: 0; color: var(--secondary); max-width: 46em; }
-    
-    .pilot { padding-block: 56px 64px; border-top: 1px solid var(--hair); }
-    .pilot .card { border-top: 2px solid var(--text); padding-top: 28px; display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: start; }
-    .pilot h2 { margin-bottom: 10px; }
-    .pilot p { margin: 0 0 8px; color: var(--secondary); }
-    .pilot .note { font-size: 14.5px; }
-    .pilot .actions { display: flex; flex-direction: column; gap: 10px; }
+    .ledger dd { margin: 0; color: var(--secondary); max-width: 62ch; }
 
-    footer { border-top: 1px solid var(--hair); padding-block: 28px 48px; color: var(--secondary); font-size: 13.5px; }
-    footer p { margin: 0 0 8px; max-width: 62em; }
+    .close { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end; }
+    .close .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .close .note { font-size: 14.5px; }
+
+    footer { border-top: 1px solid var(--hair); padding-block: 28px 48px; color: var(--faint); font-size: 13.5px; }
+    footer p { margin: 0 0 8px; max-width: 70ch; }
     footer .links { margin-top: 14px; }
     footer .links a { color: var(--text); }
 
-    @media (max-width: 820px) {
-      .hero { padding-block: 48px 28px; }
-      .feature, .feature.flip { grid-template-columns: 1fr; gap: 24px; padding-block: 40px; }
-      .feature.flip .copy { order: 0; }
+    @media (max-width: 900px) {
+      .lead, .film, .behind, .close { grid-template-columns: 1fr; }
+      .lead .lede, .lead .trust { max-width: none; }
       .ledger div { grid-template-columns: 1fr; gap: 4px; }
-      .pilot .card { grid-template-columns: 1fr; }
-      .film { padding-block-end: 48px; }
-      .film video { border-radius: 2px; }
     }
-    @media (max-width: 480px) {
-      .wrap { padding-inline: 16px; }
-      .eyebrow { letter-spacing: .12em; }
-      .ctas .btn { flex: 1 1 100%; justify-content: center; }
-      header .btn.small { padding: 7px 12px; }
+    @media (max-width: 560px) {
+      .index a { grid-template-columns: 1fr; gap: 4px; padding: 14px 0; }
+      .index .a { text-align: left; transform: none; }
+      .lead .btn.primary { width: 100%; }
+      .close .actions .btn { flex: 1 1 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .index .q, .index .a { transition: none; }
+      .index .a { transform: none; }
     }
   </style>
 </head>
 <body>
-  <header>
+  <header class="top">
     <div class="wrap">
       <a class="wordmark" href="./">SimplyWealth</a>
-      <a class="btn primary small" href="app.html#/advisor">Open the app</a>
+      <a class="btn ghost small" href="app.html#/advisor">Open Advisor Mode</a>
     </div>
   </header>
 
   <main>
-    <section class="hero wrap">
-      <p class="eyebrow">Built for advisors. Simple for clients.</p>
-      <h1>Show clients what changes.</h1>
-      <p class="lede">116 calculators, a plain-language view for clients and a daily market reading, in one browser tab. Planning calculations run in your browser. No account required.</p>
-      <div class="ctas">
-        <a class="btn primary" href="app.html#/client/growth?sample">Try a client scenario</a>
-        <a class="btn ghost" href="app.html#/advisor">Open Advisor Mode</a>
+    <section class="wrap lead" aria-labelledby="lead-head">
+      <div>
+        <h1 id="lead-head">The questions your clients ask, answered on screen.</h1>
+        <p class="lede">Each one opens a plain-language tool with sliders and a chart. Behind them sit 116 calculators, every formula, assumption and source shown.</p>
+        <a class="btn primary" href="app.html#/client/growth?sample">Try a client scenario
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <p class="trust">Built for advisors. Simple for clients. Planning calculations run in your browser, with no account required. <a href="privacy.html">How privacy works</a></p>
       </div>
-    </section>
-
-    <figure class="film wrap" style="margin-block:0">
-      <video controls preload="metadata" playsinline poster="media/walkthrough-poster.jpg" aria-label="One-minute walkthrough of SimplyWealth">
-        <source src="media/walkthrough-1080p.mp4" type="video/mp4">
-      </video>
-      <figcaption>A one-minute walkthrough. All numbers shown are made up.</figcaption>
-    </figure>
-
-    <section class="wrap feature" aria-labelledby="f-calcs">
-      <div class="copy">
-        <p class="eyebrow">Advisor Mode</p>
-        <h2 id="f-calcs">All the tools, with the math showing</h2>
-        <p>Every calculator opens blank: you type in the numbers. The formula, assumptions and sources sit on each one, so you can explain any result.</p>
-        <ul>
-          <li>Retirement, Monte Carlo, stress tests, fees, RMDs and Roth conversions</li>
-          <li>Federal and state income tax, capital gains, Medicare and IRMAA</li>
-          <li>Search by keyword to find a formula in seconds</li>
+      <div>
+        <p class="index-note"><span>Client questions</span><span>Sample answers</span></p>
+        <ul class="index" aria-label="Client questions, each with a sample answer">
+          <li><a href="app.html#/client/growth?sample"><span class="q">How much could I save?</span><span class="a">$396,531 in 20 years<small class="s">sample</small></span></a></li>
+          <li><a href="app.html#/client/retirement?sample"><span class="q">Am I on track for retirement?</span><span class="a">lasts through age 95<small class="s">sample</small></span></a></li>
+          <li><a href="app.html#/client/socialsecurity?sample"><span class="q">When should I claim Social Security?</span><span class="a">waiting to 70 catches up at 80<small class="s">sample</small></span></a></li>
+          <li><a href="app.html#/client/risk?sample"><span class="q">What if markets fall?</span><span class="a">−14.4% on a 60/40 mix<small class="s">sample</small></span></a></li>
+          <li><a href="app.html#/client/decisions?sample"><span class="q">Compare two plans</span><span class="a">retire at 62 or 65<small class="s">sample</small></span></a></li>
+          <li><a href="app.html#/client/taxes?sample"><span class="q">Taxes &amp; purchasing power</span><span class="a">$80,000 today is $144,489 in 20 years<small class="s">sample</small></span></a></li>
+          <li><a href="app.html#/client/market"><span class="q">Market brief</span><span class="a">today's reading, in plain words</span></a></li>
+          <li><a href="app.html#/client/medicare"><span class="q">Going on Medicare</span><span class="a">Part B and drug costs at your income</span></a></li>
         </ul>
+        <p class="index-foot">Answers computed by the app from sample numbers. Each question opens with them loaded, labeled as samples.</p>
       </div>
-      <img class="shot" src="media/calcs.jpg" width="1400" height="875" loading="lazy" alt="The Calculators page in Advisor Mode: a keyword search box above lists of calculators grouped by growth, retirement, portfolio and tax.">
     </section>
 
-    <section class="wrap feature flip" aria-labelledby="f-client">
-      <div class="copy">
-        <p class="eyebrow">Client Mode</p>
-        <h2 id="f-client">A simpler view for the person across the table</h2>
-        <p>Eight plain-language tools with sliders and charts, written as the questions clients actually ask. No jargon and no scores.</p>
-        <p>Calculators marked with a people icon open the matching client tool with the same numbers, so you can turn the screen around mid-meeting.</p>
-      </div>
-      <img class="shot" src="media/client_home.jpg" width="1400" height="875" loading="lazy" alt="Client Mode home: questions such as How much could I save, Am I on track for retirement and What if markets fall.">
-    </section>
-
-    <section class="wrap feature" aria-labelledby="f-roro">
-      <div class="copy">
-        <p class="eyebrow">Market Brief</p>
-        <h2 id="f-roro">A daily market reading, sources listed</h2>
-        <p>The RoRo Composite scores risk-on / risk-off conditions from −100 to +100 across three horizons. It's rebuilt each weekday after the US close from 60 public series:</p>
-        <ul>
-          <li>FRED: 18 economic, rate and credit series</li>
-          <li>Yahoo Finance: 42 delayed closing prices</li>
-        </ul>
-        <p style="margin-top:12px">Use it as context for the conversation. The model hasn't been tested as a predictor of returns.</p>
-      </div>
-      <img class="shot" src="media/roro_data.jpg" width="1400" height="875" loading="lazy" alt="RoRo Composite data status: where the data comes from, and every FRED and Yahoo Finance series with its latest date.">
-    </section>
-
-    <section class="wrap privacy" aria-labelledby="p-head">
-      <h2 id="p-head">Private by design</h2>
-      <dl class="ledger">
-        <div><dt>Nothing stored</dt><dd>Inputs live in the browser tab's memory and are cleared when you close it. Saving a scenario or a PDF happens only when you choose to.</dd></div>
-        <div><dt>Nothing sent</dt><dd>Calculations run on your device. Nothing you type leaves the browser, except a ticker symbol you look up in Stock research.</dd></div>
-        <div><dt>No accounts or tracking</dt><dd>No sign-up, no client records and no analytics. SimplyWealth doesn't ask for anyone's personal details. <a href="privacy.html">Privacy policy</a></dd></div>
-      </dl>
-    </section>
-
-    <section class="wrap pilot" aria-labelledby="pilot-head">
-      <div class="card">
+    <section class="band" aria-labelledby="film-head">
+      <div class="wrap film">
         <div>
-          <h2 id="pilot-head">Tried it in a meeting? Tell me how it went.</h2>
-          <p>Which tools you opened, where you got stuck, and whether the client view made sense to the client. Short notes are plenty.</p>
-          <p class="note">The form takes about two minutes and is anonymous: no sign-in, no names, no email addresses. Please leave out client names and personal details. If you work at a firm, check with your compliance team before using SimplyWealth with clients.</p>
+          <h2 id="film-head">One minute, start to finish</h2>
+          <p>From the advisor's Market Brief to the client view, using made-up numbers throughout.</p>
+        </div>
+        <video controls preload="metadata" playsinline poster="media/walkthrough-poster.jpg" aria-label="One-minute walkthrough of SimplyWealth">
+          <source src="media/walkthrough-1080p.mp4" type="video/mp4">
+        </video>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="behind-head">
+      <div class="wrap">
+        <h2 id="behind-head">Behind every answer, the math is on the page</h2>
+        <p>Advisor Mode is the workspace the client questions draw on. Every calculator opens blank, and Present to client carries your numbers straight into the matching question.</p>
+        <div class="behind">
+          <figure>
+            <img src="media/calcs.jpg" width="1400" height="875" loading="lazy" alt="The Calculators page in Advisor Mode: a keyword search box above calculators grouped by growth, retirement, portfolio and tax.">
+            <figcaption><h3>116 calculators</h3><p>Retirement, Monte Carlo, stress tests, Social Security, Roth conversions, federal and state tax, Medicare and IRMAA. Each shows its formula, assumptions and sources, checked against an independent audit.</p></figcaption>
+          </figure>
+          <figure>
+            <img src="media/roro_data.jpg" width="1400" height="875" loading="lazy" alt="RoRo Composite data status: where the data comes from, and every FRED and Yahoo Finance series with its latest date.">
+            <figcaption><h3>A daily market reading, sources listed</h3><p>The RoRo Composite scores conditions from −100 to +100 across three horizons, from 18 FRED series and 42 delayed Yahoo Finance closes. Context for the conversation, not a forecast.</p></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="p-head">
+      <div class="wrap">
+        <h2 id="p-head">Nothing about the client leaves the room</h2>
+        <dl class="ledger">
+          <div><dt>Nothing stored</dt><dd>Inputs live in the browser tab's memory and are cleared when you close it. Saving a scenario or a PDF happens only when you choose to.</dd></div>
+          <div><dt>Nothing sent</dt><dd>Calculations run on your device. Nothing you type leaves the browser, except a ticker symbol you look up in Stock research.</dd></div>
+          <div><dt>No accounts or tracking</dt><dd>No sign-up, no client records and no analytics. SimplyWealth doesn't ask for anyone's personal details. <a href="privacy.html">Privacy policy</a></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="close-head">
+      <div class="wrap close">
+        <div>
+          <h2 id="close-head">Tried it in a meeting? Tell me how it went.</h2>
+          <p>Which questions you opened, where you got stuck, and whether the client followed it. The form takes about two minutes and is anonymous: no sign-in, no names, no email addresses.</p>
+          <p class="note">Please leave out client names and personal details. If you work at a firm, check with your compliance team before using SimplyWealth with clients.</p>
         </div>
         <div class="actions">
           <a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLSd9pwNGDNPZE5okau1qjA346jg9yXmZCPUEXfle9TfNMwCfdw/viewform" target="_blank" rel="noopener">Share feedback</a>
-          <a class="btn ghost" href="app.html#/advisor">Open the app</a>
+          <a class="btn ghost" href="app.html#/client/growth?sample">Try a client scenario</a>
         </div>
       </div>
     </section>
