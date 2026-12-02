@@ -22,7 +22,7 @@ During development: `swift run WealthDesk` (app) and `swift run wdcheck` (self-t
 
 ## Web version (Windows, Linux, phones)
 
-`web/` is a browser version for people without a Mac. The site opens on a landing page (`welcome.html`, built as `index.html`) with the one-minute walkthrough; the app itself is `app.html` (`index.html` in the source), laid out like the Mac app: the start screen, Advisor Mode (sidebar, all 116 calculators, Calculator, Markets, RoRo Composite, session scenarios and history) and Client Mode. It reads the same `catalog.json` and `taxdata.json`, and `web/engine.js` is a line-by-line port of `Sources/WealthCore`.
+`web/` is a browser version for people without a Mac. The site opens on a landing page (`welcome.html`, built as `index.html`) with the one-minute walkthrough; the app itself is `app.html` (`index.html` in the source), laid out like the Mac app: the start screen, Advisor Mode (sidebar, 101 calculators listed, with 15 classroom ones such as Okun's law left out of the list and search but still reachable by link, Calculator, Markets, RoRo Composite, session scenarios and history) and Client Mode. It reads the same `catalog.json` and `taxdata.json`, and `web/engine.js` is a line-by-line port of `Sources/WealthCore`.
 
 How it's checked:
 
