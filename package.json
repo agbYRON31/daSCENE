@@ -1,4 +1,7 @@
 {
+  "scripts": {
+    "ai:hello": "node --env-file=.env.local scripts/ai-hello.mjs"
+  },
   "dependencies": {
     "ai": "^7.0.186"
   }
